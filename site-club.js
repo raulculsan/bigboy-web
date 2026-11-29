@@ -1,7 +1,9 @@
 /* Big Boy Rules · web: what members publish.
    Reads the published content for everyone. Members sign in with their app account (same session
    as the web app at /app/) to add reviews (Sitios), plans and games (Ocio); admins also add looks (Moda)
-   and photos (Fotos). Authors delete their own entries; admins delete any. */
+   and photos (Fotos). Authors delete their own entries; admins delete any.
+   Web accounts (2026-11-29): anyone can create one with an email; they are web users, who add reviews,
+   plans and games like members but never reach the app. */
 (() => {
   'use strict';
   const site = window.BBSite, config = window.BIG_BOY_CONFIG || {};
@@ -11,7 +13,7 @@
     auth: {persistSession: true, autoRefreshToken: true, storage: window.localStorage, flowType: 'pkce'},
   });
   const page = document.body.dataset.page || (location.pathname.split('/').pop() || 'index.html').replace('.html', '') || 'index';
-  let me = null; // {id, name, admin}
+  let me = null; // {id, name, admin, member}
 
   // ---------------------------------------------------------------- reading
   const day = iso => String(iso || '').slice(0, 10);
@@ -67,37 +69,113 @@
   const status = () => el('p', {className: 'form-status', role: 'status'});
 
   // ---------------------------------------------------------------- sign in
+  const accounts = (body, extra = {}) => window.BBCaptcha.postJSON(`${config.supabaseUrl}/functions/v1/account-requests`,
+    {apikey: config.supabasePublishableKey}, body, {siteKey: config.turnstileSiteKey, ...extra});
+  // Members: their app account; a member with a second step answers the code of their authenticator app.
+  // Web users: the email and password of their web account.
   async function signIn(username, password) {
     // Cloudflare Turnstile only when the server sees an attack (/app/captcha.js).
-    const {response, result} = await window.BBCaptcha.postJSON(`${config.supabaseUrl}/functions/v1/account-requests`,
-      {apikey: config.supabasePublishableKey},
-      {action: 'login', username: String(username || '').trim().toLowerCase().replace(/^@/, ''), password},
-      {siteKey: config.turnstileSiteKey});
+    const {response, result} = await accounts({action: 'login', scope: 'site', username: String(username || '').trim().toLowerCase().replace(/^@/, ''), password});
     if (!response.ok || !result.session) throw new Error(result.error || 'No se pudo entrar. Revisa el usuario y la contraseña.');
     const {error} = await db.auth.setSession(result.session);
     if (error) throw new Error('No se pudo entrar. Inténtalo de nuevo.');
+    if (result.web_user) return {done: true};
+    const {data: level} = await db.auth.mfa.getAuthenticatorAssuranceLevel();
+    if (level?.nextLevel === 'aal2' && level.currentLevel !== 'aal2') return {code: true};
+    return checkMember();
+  }
+  async function enterCode(code) {
+    const {data: factors, error} = await db.auth.mfa.listFactors();
+    const factor = (factors?.totp || []).find(f => f.status === 'verified');
+    if (error || !factor) throw new Error('No se pudo comprobar el código. Vuelve a entrar.');
+    const {error: wrong} = await db.auth.mfa.challengeAndVerify({factorId: factor.id, code: String(code || '').replace(/\s+/g, '')});
+    if (wrong) throw new Error('Código incorrecto o caducado. Prueba con el código actual.');
+    return checkMember();
+  }
+  // The club only lets members in once their account passed its security checks (verified contact).
+  async function checkMember() {
+    const {data, error} = await db.rpc('account_security_status');
+    if (!error && data?.access_allowed) return {done: true};
+    await db.auth.signOut();
+    throw new Error('Tu cuenta tiene pendiente la verificación de seguridad (vincular tu correo). Complétala en la app y vuelve a entrar aquí.');
   }
   function openSignIn() {
     const note = status();
+    const code = field('Código de tu app de autenticación', input('code', {inputMode: 'numeric', autocomplete: 'one-time-code', pattern: '[0-9 ]{6,7}', maxLength: 7}));
+    code.hidden = true;
     const form = el('form', {className: 'panel-form'}, [
-      el('p', {className: 'muted', textContent: 'Con tu cuenta de la app.'}),
-      field('Usuario', input('username', {required: true, autocomplete: 'username', autocapitalize: 'none', spellcheck: false})),
+      el('p', {className: 'muted', textContent: 'Miembros: con tu cuenta de la app. Si creaste una cuenta en la web, con tu correo.'}),
+      field('Usuario o correo', input('username', {required: true, autocomplete: 'username', autocapitalize: 'none', spellcheck: false})),
       field('Contraseña', input('password', {type: 'password', required: true, autocomplete: 'current-password'})),
+      code,
       el('button', {type: 'submit', className: 'btn btn-solid', textContent: 'Entrar'}),
       note,
+      el('p', {className: 'muted'}, ['¿No tienes cuenta? ', el('button', {type: 'button', className: 'link-btn', textContent: 'Crear cuenta', onclick: () => { dialog.close(); openSignUp(); }})]),
     ]);
     const dialog = panel('Entrar', form);
+    let step = 'password';
     form.addEventListener('submit', async event => {
       event.preventDefault();
       const button = $('button[type=submit]', form);
-      button.disabled = true; note.textContent = 'Entrando…';
-      try { await signIn(form.username.value, form.password.value); await whoAmI(); dialog.close(); }
+      button.disabled = true; note.textContent = step === 'code' ? 'Comprobando…' : 'Entrando…';
+      try {
+        const next = step === 'code' ? await enterCode(form.code.value) : await signIn(form.username.value, form.password.value);
+        if (next.code) {
+          step = 'code'; code.hidden = false; form.code.required = true; form.username.readOnly = true; form.password.readOnly = true;
+          note.textContent = 'Escribe el código de 6 cifras de tu app de autenticación.'; button.textContent = 'Comprobar'; button.disabled = false; form.code.focus();
+          return;
+        }
+        await whoAmI(); dialog.close();
+      }
       catch (error) { note.textContent = error.message; button.disabled = false; }
     });
+    dialog.addEventListener('close', () => { if (step === 'code' && !me) db.auth.signOut().catch(() => {}); });
+  }
+  // Web accounts: a name, an email and a password; the account opens once the email is confirmed.
+  function openSignUp() {
+    const note = status();
+    const honeypot = input('website', {tabIndex: -1, autocomplete: 'off'});
+    const trap = el('label', {className: 'field', hidden: true}, ['Web', honeypot]);
+    trap.setAttribute('aria-hidden', 'true');
+    const form = el('form', {className: 'panel-form'}, [
+      el('p', {className: 'muted', textContent: 'Con una cuenta de la web puedes dejar reseñas de sitios y publicar planes y juegos. La app del club es solo para miembros.'}),
+      field('Nombre', input('displayName', {required: true, maxLength: 60, autocomplete: 'name'}), 'Es el nombre que verá la gente en lo que publiques.'),
+      field('Correo', input('email', {type: 'email', required: true, maxLength: 254, autocomplete: 'email', autocapitalize: 'none', spellcheck: false})),
+      field('Contraseña', input('password', {type: 'password', required: true, minLength: 8, maxLength: 128, autocomplete: 'new-password'}), 'Mínimo 8 caracteres, con algún símbolo, y sin tu nombre.'),
+      trap,
+      el('button', {type: 'submit', className: 'btn btn-solid', textContent: 'Crear cuenta'}),
+      note,
+    ]);
+    const dialog = panel('Crear cuenta', form);
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const button = $('button[type=submit]', form);
+      button.disabled = true; note.textContent = 'Creando la cuenta…';
+      try {
+        const {response, result} = await accounts({action: 'web-signup', displayName: form.displayName.value.trim(), email: form.email.value.trim().toLowerCase(), password: form.password.value, website: honeypot.value});
+        if (!response.ok) throw new Error(result.error || 'No se pudo crear la cuenta. Inténtalo más tarde.');
+        form.replaceChildren(el('p', {textContent: result.message || 'Te hemos enviado un correo para confirmar la cuenta.'}),
+          el('button', {type: 'button', className: 'btn', textContent: 'Cerrar', onclick: () => dialog.close()}));
+      } catch (error) { note.textContent = error.message; button.disabled = false; }
+    });
+  }
+  // The confirmation email opens the website with #cuenta-web=<id>.<token>.
+  async function confirmWebAccount() {
+    const match = /^#cuenta-web=([0-9a-f-]{36})\.([0-9a-f-]{72})$/i.exec(location.hash);
+    if (!match) return;
+    history.replaceState(null, '', location.pathname + location.search);
+    const note = el('p', {textContent: 'Confirmando tu cuenta…'});
+    const dialog = panel('Tu cuenta', el('div', {className: 'panel-form'}, [note]));
+    try {
+      const {response, result} = await accounts({action: 'web-verify', id: match[1], token: match[2]});
+      if (!response.ok) throw new Error(result.error || 'No se pudo confirmar la cuenta.');
+      note.textContent = result.message;
+      note.after(el('button', {type: 'button', className: 'btn btn-solid', textContent: 'Entrar', onclick: () => { dialog.close(); openSignIn(); }}));
+    } catch (error) { note.textContent = error.message; }
   }
   function openAccount() {
     const body = el('div', {className: 'panel-form'}, [
-      el('p', {textContent: `Has entrado como ${me.name}${me.admin ? ' (administración)' : ''}.`}),
+      el('p', {textContent: `Has entrado como ${me.name}${me.admin ? ' (administración)' : me.member ? '' : ' (cuenta de la web)'}.`}),
       el('p', {className: 'muted', textContent: me.admin ? 'Puedes añadir reseñas, planes, juegos, looks y fotos, y borrar cualquier cosa.' : 'Puedes añadir reseñas en Sitios y planes y juegos en Ocio, y borrar lo tuyo.'}),
       el('div', {className: 'account-actions'}, [
         el('button', {type: 'button', className: 'btn', textContent: me.admin ? 'Fallos reportados' : 'Reportar un fallo', onclick: () => { dialog.close(); openReport(); }}),
@@ -255,7 +333,7 @@
     const note = status(), place = placeField('Opcional. Dónde es, para que salga en el mapa del club.');
     const form = el('form', {className: 'panel-form'}, [
       field('Plan', input('plan', {required: true, maxLength: 80})),
-      field('Fecha', input('fecha', {type: 'date', required: true, value: new Date().toISOString().slice(0, 10)})),
+      field('Fecha', input('fecha', {type: 'date', required: true, value: new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10)})),
       field('Tipo', select('tipo', ['Cena', 'Airsoft', 'Escapada', 'Concierto', 'Fiesta', 'Deporte', 'Otro'])),
       field('Notas', area('nota', {maxLength: 300})),
       place.node,
@@ -378,7 +456,7 @@
   function openReport() {
     if (!me) {
       const dialog = panel('Reportar un fallo', el('div', {className: 'panel-form'}, [
-        el('p', {textContent: 'Entra con tu usuario del club para reportar un fallo a la administración.'}),
+        el('p', {textContent: 'Entra con tu cuenta (del club o de la web) para reportar un fallo a la administración.'}),
         el('p', {className: 'muted'}, ['Si no puedes entrar, escríbenos a ', el('a', {href: 'mailto:thebigboyrulesapp@gmail.com', textContent: 'thebigboyrulesapp@gmail.com'}), '.']),
         el('button', {type: 'button', className: 'btn btn-solid', textContent: 'Entrar', onclick: () => { dialog.close(); openSignIn(); }}),
       ]));
@@ -467,7 +545,7 @@
     const {data: {session}} = await db.auth.getSession();
     if (!session) { me = null; paintAccount(); return; }
     const {data, error} = await db.rpc('site_my_role');
-    me = !error && data?.member ? {id: session.user.id, name: data.name || 'Socio', admin: Boolean(data.admin)} : null;
+    me = !error && (data?.member || data?.web_user) ? {id: session.user.id, name: data.name || 'Socio', admin: Boolean(data.admin), member: Boolean(data.member)} : null;
     paintAccount();
     site.renderAll();
     load().catch(() => {}); // members also get the invite links
@@ -476,5 +554,6 @@
   mountAccount();
   paintAccount();
   whoAmI().catch(() => {});
+  confirmWebAccount().catch(() => {});
   load().catch(() => {});
 })();

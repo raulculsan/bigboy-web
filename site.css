@@ -244,6 +244,9 @@ html { -webkit-tap-highlight-color: transparent; }
 .panel-form { display: grid; gap: 16px; }
 .panel-form p { margin: 0; }
 .panel-form .btn { justify-self: start; cursor: pointer; font: 600 15px/1 Archivo, sans-serif; }
+.field[hidden] { display: none; }
+.link-btn { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.link-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .panel-form .btn:disabled { opacity: .5; cursor: default; }
 .field { display: grid; gap: 6px; }
 .field small { color: var(--ink-2); font-size: 13px; }

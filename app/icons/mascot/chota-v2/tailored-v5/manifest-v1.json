@@ -146,6 +146,20 @@
       "contextual": "icons/mascot/chota-v2/tailored-v5/original-jordan-chicago-contextual.webp",
       "room": "icons/mascot/chota-v2/tailored-v5/original-jordan-chicago-room.webp",
       "talk": "icons/mascot/chota-v2/tailored-v5/original-jordan-chicago-talk.webp"
+    },
+    "club-grey": {
+      "base": "icons/mascot/chota-v2/tailored-v5/club-grey-base.webp",
+      "directional": "icons/mascot/chota-v2/tailored-v5/club-grey-directional.webp",
+      "contextual": "icons/mascot/chota-v2/tailored-v5/club-grey-contextual.webp",
+      "room": "icons/mascot/chota-v2/tailored-v5/club-grey-room.webp",
+      "talk": "icons/mascot/chota-v2/tailored-v5/club-grey-talk.webp"
+    },
+    "club-olive": {
+      "base": "icons/mascot/chota-v2/tailored-v5/club-olive-base.webp",
+      "directional": "icons/mascot/chota-v2/tailored-v5/club-olive-directional.webp",
+      "contextual": "icons/mascot/chota-v2/tailored-v5/club-olive-contextual.webp",
+      "room": "icons/mascot/chota-v2/tailored-v5/club-olive-room.webp",
+      "talk": "icons/mascot/chota-v2/tailored-v5/club-olive-talk.webp"
     }
   },
   "files": [
@@ -251,36 +265,36 @@
       "name": "original-jeans",
       "sheet": "base",
       "file": "icons/mascot/chota-v2/tailored-v5/original-jeans-base.webp",
-      "bytes": 128370,
-      "sha256": "812a951f7f69f78517fa0e0d58fbf99d1291fd23ae752691d48dcfbdfbb0a049"
+      "bytes": 128672,
+      "sha256": "73ebbf979655559bbcd332729be946da6757553e1990a778e887a92b5af57821"
     },
     {
       "name": "carhartt-marron",
       "sheet": "base",
       "file": "icons/mascot/chota-v2/tailored-v5/carhartt-marron-base.webp",
-      "bytes": 93708,
-      "sha256": "622da0ff892d17008f41db775a6ac435efa1075cf7181cb3b9c692b675ac194f"
+      "bytes": 93736,
+      "sha256": "dea26af6b74c023a5e7c0472ec779aa91866bb44575e8be50bf07340190501bd"
     },
     {
       "name": "carhartt-marron-flip",
       "sheet": "base",
       "file": "icons/mascot/chota-v2/tailored-v5/carhartt-marron-flip-base.webp",
-      "bytes": 93978,
-      "sha256": "f12960b6b02d0fc184d52eb12cca96258e59a5b440eda2bbb89d7de070f614d8"
+      "bytes": 94046,
+      "sha256": "b7df63bac1e4731007be88f235d215e9cbe3586dc9156288f7ee0af30b76b61b"
     },
     {
       "name": "carhartt-azul-oscuro",
       "sheet": "base",
       "file": "icons/mascot/chota-v2/tailored-v5/carhartt-azul-oscuro-base.webp",
-      "bytes": 85624,
-      "sha256": "cb00f840ecad05e5fb81b85809a0a3c4308451b1e44f7eb3ac78c28451e4737f"
+      "bytes": 85694,
+      "sha256": "c0abadd45f805e67cfec06ca9a510157f4b68501513bb86be815ddd1010ecdd6"
     },
     {
       "name": "carhartt-azul-oscuro-flip",
       "sheet": "base",
       "file": "icons/mascot/chota-v2/tailored-v5/carhartt-azul-oscuro-flip-base.webp",
-      "bytes": 85834,
-      "sha256": "9fdccad84ddbea0cd25bc2a809a83780fc36b98edaf6fb304ee08db6052049ed"
+      "bytes": 85860,
+      "sha256": "88bc4cbb34cb6723e41c5280d784487c641ad1525f1dca02333eed5b4c505019"
     },
     {
       "name": "original-jordan-chicago",
@@ -293,29 +307,29 @@
       "name": "anatomy",
       "sheet": "directional",
       "file": "icons/mascot/chota-v2/tailored-v5/anatomy-directional.webp",
-      "bytes": 92716,
-      "sha256": "e1348f4ac80c86121bb18410face654c030ed728e5db5b8cb5ce0cd0337eaa12"
+      "bytes": 92804,
+      "sha256": "3f77720b28c409fc3d6c8922b64654768f87598d6a10a3dd0653f59adc2679ca"
     },
     {
       "name": "foreground",
       "sheet": "directional",
       "file": "icons/mascot/chota-v2/tailored-v5/foreground-directional.webp",
-      "bytes": 64218,
-      "sha256": "57e0a31e2b003f638c3e7a700a617b75c93deed709a262ba3f48bf7150aff516"
+      "bytes": 64576,
+      "sha256": "52206d076be82faa71b5fc4bbec58ffed38724893b311ec1cfcc405392ebee97"
     },
     {
       "name": "bare-topwear",
       "sheet": "directional",
       "file": "icons/mascot/chota-v2/tailored-v5/bare-topwear-directional.webp",
-      "bytes": 141786,
-      "sha256": "09a4c75e6eea35061c4e90665c5dfcdf71ad417fe810f3a73315dc7eb1291814"
+      "bytes": 141158,
+      "sha256": "7016cbfc6dbe86270b6184a4945a4e8d8d2843514d45b31dfdab82aad2b5b6f6"
     },
     {
       "name": "bare-bottomwear",
       "sheet": "directional",
       "file": "icons/mascot/chota-v2/tailored-v5/bare-bottomwear-directional.webp",
-      "bytes": 97326,
-      "sha256": "54521ccebc6d00d13fbb3374cced43d58d89f9e694a7c762d79a95e3a4494ea2"
+      "bytes": 97144,
+      "sha256": "424ca5f6c001e78a698e1c2ef41f35c718329202e5ffe0b35359164f1fb52428"
     },
     {
       "name": "bare-footwear",
@@ -328,99 +342,99 @@
       "name": "original-stussy",
       "sheet": "directional",
       "file": "icons/mascot/chota-v2/tailored-v5/original-stussy-directional.webp",
-      "bytes": 34260,
-      "sha256": "48fb14d61cb392b7d0e4f4a50c647cddd5e37676d87e82491fa58f8c2773650a"
+      "bytes": 34254,
+      "sha256": "e7d5ad693a207e2b84d25b7fd281f9b381987d95e9e2190fafd91f0069ca686a"
     },
     {
       "name": "carhartt-crudo",
       "sheet": "directional",
       "file": "icons/mascot/chota-v2/tailored-v5/carhartt-crudo-directional.webp",
-      "bytes": 35904,
-      "sha256": "301b681b5a2a2635a0fa769caa88733bfc6b214547d0c7e0ae2cb684338c0dfe"
+      "bytes": 35876,
+      "sha256": "cc69f5e45893f2ea0d273c51de0e5a7c90544a6499407b6aa1fc0afa920e0623"
     },
     {
       "name": "carhartt-oliva",
       "sheet": "directional",
       "file": "icons/mascot/chota-v2/tailored-v5/carhartt-oliva-directional.webp",
-      "bytes": 32798,
-      "sha256": "4ce9f6f0ccf99e0f23139948ecffcc84135069b50a6ed9f0a471513abe691e78"
+      "bytes": 32786,
+      "sha256": "8844c0f23dfa5364837e51dec31a1fa23db03833128fbba78ab2596e7f9b3cc6"
     },
     {
       "name": "supreme-negra",
       "sheet": "directional",
       "file": "icons/mascot/chota-v2/tailored-v5/supreme-negra-directional.webp",
-      "bytes": 25836,
-      "sha256": "80ac72e022eedee2d932e059ee568b2831eaf7743cd84dffbb2fad01e7a69adf"
+      "bytes": 25826,
+      "sha256": "969561762568bae13e03d4af957114e521ed2367cd23d37edb6be518ed2e78c4"
     },
     {
       "name": "supreme-negra-flip",
       "sheet": "directional",
       "file": "icons/mascot/chota-v2/tailored-v5/supreme-negra-flip-directional.webp",
-      "bytes": 25876,
-      "sha256": "719b86f87d8c96b59d2395922a080e4c49b33ee5d5128d1e14af25ccc402cdb6"
+      "bytes": 25850,
+      "sha256": "b0c1d40a5b9094e9646c74737301c474bcdd7f197e46f709d31b67561e5ece71"
     },
     {
       "name": "supreme-roja",
       "sheet": "directional",
       "file": "icons/mascot/chota-v2/tailored-v5/supreme-roja-directional.webp",
-      "bytes": 33890,
-      "sha256": "c0b15f44f4631e804acd9f06ffade98a63c4375f30ee125b103942c0df6ecbe4"
+      "bytes": 33872,
+      "sha256": "07dc3c33435896524487e9e282f3affe951fd5aa98ed4726076358dd1c98f007"
     },
     {
       "name": "supreme-roja-flip",
       "sheet": "directional",
       "file": "icons/mascot/chota-v2/tailored-v5/supreme-roja-flip-directional.webp",
-      "bytes": 33920,
-      "sha256": "0917140a3574bc8f608844ed4d97e7f5b8a13c8f078b4a1bac303e6625b2a7b5"
+      "bytes": 33934,
+      "sha256": "109d1efd5de98d69e578ba6efcb160594c412da45735daf4bbc1fcdeafb95065"
     },
     {
       "name": "stussy-blanca",
       "sheet": "directional",
       "file": "icons/mascot/chota-v2/tailored-v5/stussy-blanca-directional.webp",
-      "bytes": 30260,
-      "sha256": "27bcbc5448cda761a57fb37c55f5f07d57c74f6a5250214dd3f59e7ff8a7f93b"
+      "bytes": 30246,
+      "sha256": "fa7a2e6244f5cc3ac6d011b99e9ad8ddad52a39635f29101fdbfebff85c10d01"
     },
     {
       "name": "stussy-azul",
       "sheet": "directional",
       "file": "icons/mascot/chota-v2/tailored-v5/stussy-azul-directional.webp",
-      "bytes": 36212,
-      "sha256": "50e9de38e6ee9a046d4b6285d8fdc975d868d0100989b7cc6666bb1c783c86ea"
+      "bytes": 36196,
+      "sha256": "d7a7ebe5f2982471ffd4efedeedb3b32e31f80f802b633218405fa2351da552b"
     },
     {
       "name": "original-jeans",
       "sheet": "directional",
       "file": "icons/mascot/chota-v2/tailored-v5/original-jeans-directional.webp",
-      "bytes": 41492,
-      "sha256": "91b19ad866f76409f487310238c59a9ce7e8d726754d06caf8d8c35b72a3534d"
+      "bytes": 41808,
+      "sha256": "79f68f55ccc7a6910934355cf0f81db9022a944c87e248b391db952bd8ef2ac1"
     },
     {
       "name": "carhartt-marron",
       "sheet": "directional",
       "file": "icons/mascot/chota-v2/tailored-v5/carhartt-marron-directional.webp",
-      "bytes": 44304,
-      "sha256": "ca87b709449158859b0df300f9f60fb648a14d29d1634833eeffed9b803e4e93"
+      "bytes": 44908,
+      "sha256": "84040ea661d3f2f57aec2f72f8707deb9890a9679b74a0333a4016cf8bcc4bd9"
     },
     {
       "name": "carhartt-marron-flip",
       "sheet": "directional",
       "file": "icons/mascot/chota-v2/tailored-v5/carhartt-marron-flip-directional.webp",
-      "bytes": 44672,
-      "sha256": "b07a6d96d1c4b20f3d2b72a1f37b81f278a4dd75062b72d5dd25d79d1fbcd023"
+      "bytes": 45208,
+      "sha256": "50da545a6d9f84f51d8157ff68e24bcb53df040e14cd636cf71a95f7ed67a8e1"
     },
     {
       "name": "carhartt-azul-oscuro",
       "sheet": "directional",
       "file": "icons/mascot/chota-v2/tailored-v5/carhartt-azul-oscuro-directional.webp",
-      "bytes": 39754,
-      "sha256": "2c59210d4aabedd2c14203465aa32be28948b292222c73ab6017103819789743"
+      "bytes": 40086,
+      "sha256": "cd7ea6d2fede94baff4e582d4fef60e0ef2da388330eae69ceb143c61cf2cb71"
     },
     {
       "name": "carhartt-azul-oscuro-flip",
       "sheet": "directional",
       "file": "icons/mascot/chota-v2/tailored-v5/carhartt-azul-oscuro-flip-directional.webp",
-      "bytes": 39986,
-      "sha256": "99a76472124027d474ae2be9b1944db9ffd5ce063ec9db5b5f5cf2901e9da593"
+      "bytes": 40476,
+      "sha256": "8260e15d678c31cd124b1ad633b859bab3b6a60435eb0f08a21dc56561392338"
     },
     {
       "name": "original-jordan-chicago",
@@ -433,22 +447,22 @@
       "name": "anatomy",
       "sheet": "contextual",
       "file": "icons/mascot/chota-v2/tailored-v5/anatomy-contextual.webp",
-      "bytes": 76466,
-      "sha256": "0290226ea240560a50705fe80b5af3b537d2e5738fb797ce01e810bfe5622c5c"
+      "bytes": 76464,
+      "sha256": "9ef3c6d9e08730ca183213630cce30d485fc0e21ce55dac7bba8cf5c099f5338"
     },
     {
       "name": "foreground",
       "sheet": "contextual",
       "file": "icons/mascot/chota-v2/tailored-v5/foreground-contextual.webp",
-      "bytes": 61170,
-      "sha256": "9ce54b4cb655fe29188b12b71fa6a5a3d6d1fb27d1a62dc877ba73a973d75271"
+      "bytes": 61182,
+      "sha256": "2135fddfcfde4ca6ee1d53123d0eea7aac8b54d0a4a8eae81946a9bc212323f6"
     },
     {
       "name": "bare-topwear",
       "sheet": "contextual",
       "file": "icons/mascot/chota-v2/tailored-v5/bare-topwear-contextual.webp",
-      "bytes": 104444,
-      "sha256": "d05aacba485b9680be2f6cc2e206954062885317d01bfd558566275f0c7ec51a"
+      "bytes": 104436,
+      "sha256": "45dce30d5694e326887c2db18866af51ccc1f7347f20c6e4c44de346e69f149d"
     },
     {
       "name": "bare-bottomwear",
@@ -468,99 +482,99 @@
       "name": "original-stussy",
       "sheet": "contextual",
       "file": "icons/mascot/chota-v2/tailored-v5/original-stussy-contextual.webp",
-      "bytes": 17284,
-      "sha256": "2488c645204358283d9f6d6b3418fc67797104a20a1ebdce839bc8b19e50cb3a"
+      "bytes": 17280,
+      "sha256": "21e1b472edbc5bf20fe73d447d0796c53a5c57a8bb256ab751646e0f9e6de5c6"
     },
     {
       "name": "carhartt-crudo",
       "sheet": "contextual",
       "file": "icons/mascot/chota-v2/tailored-v5/carhartt-crudo-contextual.webp",
-      "bytes": 21292,
-      "sha256": "f32d6997ee07866a5f72dcae7edd5773ed8da7b58b8ad357d44b814d3fa1d35b"
+      "bytes": 21266,
+      "sha256": "c513df5083e8a2c40158768549f385bb3a8adc334418dfa613ab09df3faac519"
     },
     {
       "name": "carhartt-oliva",
       "sheet": "contextual",
       "file": "icons/mascot/chota-v2/tailored-v5/carhartt-oliva-contextual.webp",
-      "bytes": 18172,
-      "sha256": "562837a565adab47922e27f8969ea4175aeef98647252020cc27d719cf43edb0"
+      "bytes": 18168,
+      "sha256": "214a601dacf74eae3fb1aa8083a922b79122dc88ceaa784e6f4cb56ef4d15eb2"
     },
     {
       "name": "supreme-negra",
       "sheet": "contextual",
       "file": "icons/mascot/chota-v2/tailored-v5/supreme-negra-contextual.webp",
-      "bytes": 16676,
-      "sha256": "3b40af9a10575f11a4fb0b1dfb8ba06c8d29d3894e3607aa58f833b996ad1ea0"
+      "bytes": 16672,
+      "sha256": "e51d3343d2e0d247d92d940c49cb1fa8ae92f61c1e3c7cd4d5d90a941f00e25b"
     },
     {
       "name": "supreme-negra-flip",
       "sheet": "contextual",
       "file": "icons/mascot/chota-v2/tailored-v5/supreme-negra-flip-contextual.webp",
-      "bytes": 16668,
-      "sha256": "a2f0232c896571dc90f76444e545a2dd92d1a2567139041a404bbb8002f798a4"
+      "bytes": 16664,
+      "sha256": "23c2f0719fdae646451a2f6385c6069ecb26a81f1ea27f8781eea64ea23ecae6"
     },
     {
       "name": "supreme-roja",
       "sheet": "contextual",
       "file": "icons/mascot/chota-v2/tailored-v5/supreme-roja-contextual.webp",
-      "bytes": 22902,
-      "sha256": "d1e9f8c819eebd23ffceb2091dfc13bafb4ac83a1b37b0cdcc8ba2636b3f9281"
+      "bytes": 22900,
+      "sha256": "4d12dfb236df5592ab672d462c54d536bd6fe90a87bcfaeb6aa726e101b279bc"
     },
     {
       "name": "supreme-roja-flip",
       "sheet": "contextual",
       "file": "icons/mascot/chota-v2/tailored-v5/supreme-roja-flip-contextual.webp",
-      "bytes": 23746,
-      "sha256": "59cc01cd39c85d6f92233bd6020ae8b7bc9b71a6d1bd73a49cfa2110059a36bd"
+      "bytes": 23752,
+      "sha256": "c30bfe005647a7351347e7840bb4191276f7d05321e5225f5314eccf777203f3"
     },
     {
       "name": "stussy-blanca",
       "sheet": "contextual",
       "file": "icons/mascot/chota-v2/tailored-v5/stussy-blanca-contextual.webp",
-      "bytes": 15698,
-      "sha256": "021d418e7a342a54c28a1fa181dec2afc9f349a44eccdb95f3f86105ed249930"
+      "bytes": 15696,
+      "sha256": "4b195718b3500d5503a41f5a010bca85ef586b310727ab867251cd7af4f0b42c"
     },
     {
       "name": "stussy-azul",
       "sheet": "contextual",
       "file": "icons/mascot/chota-v2/tailored-v5/stussy-azul-contextual.webp",
-      "bytes": 21020,
-      "sha256": "834abe9a342f07d0f79900e16e37d27358ae318d4712d1dde74e39d6a9d1ce4b"
+      "bytes": 21016,
+      "sha256": "0aa1a776fd3ba85f70ec4a331f4162aa279cbe3c8277a182fc1b654d2c0fbad2"
     },
     {
       "name": "original-jeans",
       "sheet": "contextual",
       "file": "icons/mascot/chota-v2/tailored-v5/original-jeans-contextual.webp",
-      "bytes": 16468,
-      "sha256": "e75a0ca1706e2c91c25126d5210cb137787c4d1deb0e07d327ad1c999eb09c71"
+      "bytes": 16442,
+      "sha256": "f8d08649b205ee215d8b3121d4a88d2eb20483c1a61b8f954c1cd354af9e56ca"
     },
     {
       "name": "carhartt-marron",
       "sheet": "contextual",
       "file": "icons/mascot/chota-v2/tailored-v5/carhartt-marron-contextual.webp",
-      "bytes": 15934,
-      "sha256": "18379c59115ad8c0feb03bce51650a124382cc88ce867afb97e1dad45b4b136b"
+      "bytes": 15960,
+      "sha256": "321ffd618b64cdb48b24d944159b60b51dcba9b264201153399aba1a337c7445"
     },
     {
       "name": "carhartt-marron-flip",
       "sheet": "contextual",
       "file": "icons/mascot/chota-v2/tailored-v5/carhartt-marron-flip-contextual.webp",
-      "bytes": 16020,
-      "sha256": "4be1ec171b2f7d6a036a4d7ceeb6668ce2e537cd6ee698bc331bb765482c39f5"
+      "bytes": 16046,
+      "sha256": "c86e8a65a5d43e4c13675083352159e0ce882bff895c9de1408b5b2daed0a16f"
     },
     {
       "name": "carhartt-azul-oscuro",
       "sheet": "contextual",
       "file": "icons/mascot/chota-v2/tailored-v5/carhartt-azul-oscuro-contextual.webp",
-      "bytes": 16186,
-      "sha256": "810d3dd85e100c29da58d200f6e27371bd16fdfa29d0bd3289bb8cbe1c9574e9"
+      "bytes": 16206,
+      "sha256": "11fec3325468be6e38955db61f5924ae80d034cb1a554640a3fdb4c5186ff13a"
     },
     {
       "name": "carhartt-azul-oscuro-flip",
       "sheet": "contextual",
       "file": "icons/mascot/chota-v2/tailored-v5/carhartt-azul-oscuro-flip-contextual.webp",
-      "bytes": 16530,
-      "sha256": "be6b6b4fffeb5198fce55095024c7587570996a6eb22acb7809bba98607188e3"
+      "bytes": 16544,
+      "sha256": "9c5befad69e6f9242d3985606cd93cabcb0bda70c27cfcfb7681e10f69a6516e"
     },
     {
       "name": "original-jordan-chicago",
@@ -671,36 +685,36 @@
       "name": "original-jeans",
       "sheet": "room",
       "file": "icons/mascot/chota-v2/tailored-v5/original-jeans-room.webp",
-      "bytes": 10610,
-      "sha256": "063c927a16bc4b7171dc2c476c32d6c934009147d548554e5158317c8087035c"
+      "bytes": 10682,
+      "sha256": "c31c4db688d48d6307e667aea7908678e1b42f4f9ba8a5be5c97512f7960710c"
     },
     {
       "name": "carhartt-marron",
       "sheet": "room",
       "file": "icons/mascot/chota-v2/tailored-v5/carhartt-marron-room.webp",
-      "bytes": 11276,
-      "sha256": "54ed8eb266829f8c026ca36f041e72056a3d2b5906f42b986e6c9507c737ddcd"
+      "bytes": 11358,
+      "sha256": "0a039f67c4bfff4f6f032507e0f74e1a6405d734f3d3c4b8d40e40aaf8c11410"
     },
     {
       "name": "carhartt-marron-flip",
       "sheet": "room",
       "file": "icons/mascot/chota-v2/tailored-v5/carhartt-marron-flip-room.webp",
-      "bytes": 11184,
-      "sha256": "9730ec1d8e46fa6857d3d7071568cc6a6d19964d475705ebd75259d58afbc331"
+      "bytes": 11360,
+      "sha256": "0d0f8d8c017512a5ff5eeb1bd1390fa6d1d2d03ddeaf2e4b794249e68e3cd23e"
     },
     {
       "name": "carhartt-azul-oscuro",
       "sheet": "room",
       "file": "icons/mascot/chota-v2/tailored-v5/carhartt-azul-oscuro-room.webp",
-      "bytes": 10186,
-      "sha256": "352a8efcba3ee817e0752aa37df033349f802ef3b6531da8dab1f0cde6b7962a"
+      "bytes": 10234,
+      "sha256": "90a6a52e0b0c7de2293666ca5365715976add64eebc159cf23391633b8ebc6b1"
     },
     {
       "name": "carhartt-azul-oscuro-flip",
       "sheet": "room",
       "file": "icons/mascot/chota-v2/tailored-v5/carhartt-azul-oscuro-flip-room.webp",
-      "bytes": 10106,
-      "sha256": "799215602a91b447325f889ffd3dac41caa981f8eae0683d5143a2a1fd7cfaad"
+      "bytes": 10262,
+      "sha256": "afc024168db75e88dbd094d56ddfd2851eed07208ed3e0338184d7af5b9fac3c"
     },
     {
       "name": "original-jordan-chicago",
@@ -848,6 +862,76 @@
       "file": "icons/mascot/chota-v2/tailored-v5/original-jordan-chicago-talk.webp",
       "bytes": 13072,
       "sha256": "0d0b34e4593c7b3088ddad48e2ec4d6c9f654e3746e68e2313b0fd9ad9b0fb03"
+    },
+    {
+      "name": "club-grey",
+      "sheet": "base",
+      "file": "icons/mascot/chota-v2/tailored-v5/club-grey-base.webp",
+      "bytes": 87854,
+      "sha256": "e5cc4f393e42914d20c34fe34f24060bcec6884a50cd60066cb6a2ebb8e68133"
+    },
+    {
+      "name": "club-grey",
+      "sheet": "directional",
+      "file": "icons/mascot/chota-v2/tailored-v5/club-grey-directional.webp",
+      "bytes": 30970,
+      "sha256": "99231e26dc3bd1994d7a3406bce051a95c9f478d00eff5d211a7b8cecdc4f4e5"
+    },
+    {
+      "name": "club-grey",
+      "sheet": "contextual",
+      "file": "icons/mascot/chota-v2/tailored-v5/club-grey-contextual.webp",
+      "bytes": 16884,
+      "sha256": "56502579a4fb9daef4612bcec382b859879b212ad5d8d6289e90743ae8c80710"
+    },
+    {
+      "name": "club-grey",
+      "sheet": "room",
+      "file": "icons/mascot/chota-v2/tailored-v5/club-grey-room.webp",
+      "bytes": 7320,
+      "sha256": "ab62860fc7c03a6bbf6ffe81fc4351f89378f33cc992f644060a40e80ad6d98d"
+    },
+    {
+      "name": "club-grey",
+      "sheet": "talk",
+      "file": "icons/mascot/chota-v2/tailored-v5/club-grey-talk.webp",
+      "bytes": 6964,
+      "sha256": "0f2c7f8dfad3a909b214ae89b02bb4ba9e5b5ae5b27a73a030376d286c300f66"
+    },
+    {
+      "name": "club-olive",
+      "sheet": "base",
+      "file": "icons/mascot/chota-v2/tailored-v5/club-olive-base.webp",
+      "bytes": 91602,
+      "sha256": "d303b809a16afe3bc23bd6ae48019ee370a1a7d318f02cb65fcd872af447db94"
+    },
+    {
+      "name": "club-olive",
+      "sheet": "directional",
+      "file": "icons/mascot/chota-v2/tailored-v5/club-olive-directional.webp",
+      "bytes": 40300,
+      "sha256": "039bb18a2384055d8a77b36f24222118d8bed3edd7df3f7211e1821d7664573a"
+    },
+    {
+      "name": "club-olive",
+      "sheet": "contextual",
+      "file": "icons/mascot/chota-v2/tailored-v5/club-olive-contextual.webp",
+      "bytes": 16216,
+      "sha256": "141e15cc26720b8e942a5d3fee3fa7f77b4fa9f814c3e90b69a068482a33c622"
+    },
+    {
+      "name": "club-olive",
+      "sheet": "room",
+      "file": "icons/mascot/chota-v2/tailored-v5/club-olive-room.webp",
+      "bytes": 10224,
+      "sha256": "816334a0324c8a269a9b3cc817e14f8d37dfd380eca4f22dba22d9d90e6d1f67"
+    },
+    {
+      "name": "club-olive",
+      "sheet": "talk",
+      "file": "icons/mascot/chota-v2/tailored-v5/club-olive-talk.webp",
+      "bytes": 7162,
+      "sha256": "eff96d297f4fcd3bfd52cef5be1da117aa860d746df7dca69ac83df0a5d7e8a2"
     }
   ]
 }
