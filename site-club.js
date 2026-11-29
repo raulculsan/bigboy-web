@@ -111,6 +111,7 @@
       el('button', {type: 'submit', className: 'btn btn-solid', textContent: 'Entrar'}),
       note,
       el('p', {className: 'muted'}, ['¿No tienes cuenta? ', el('button', {type: 'button', className: 'link-btn', textContent: 'Crear cuenta', onclick: () => { dialog.close(); openSignUp(); }})]),
+      el('p', {className: 'muted'}, [el('button', {type: 'button', className: 'link-btn', textContent: '¿Has olvidado la contraseña?', onclick: () => { dialog.close(); openRecover(); }})]),
     ]);
     const dialog = panel('Entrar', form);
     let step = 'password';
@@ -156,6 +157,52 @@
         if (!response.ok) throw new Error(result.error || 'No se pudo crear la cuenta. Inténtalo más tarde.');
         form.replaceChildren(el('p', {textContent: result.message || 'Te hemos enviado un correo para confirmar la cuenta.'}),
           el('button', {type: 'button', className: 'btn', textContent: 'Cerrar', onclick: () => dialog.close()}));
+      } catch (error) { note.textContent = error.message; button.disabled = false; }
+    });
+  }
+  // A forgotten password: the email gets a link (web accounts back to the website, members to the app).
+  function openRecover() {
+    const note = status();
+    const form = el('form', {className: 'panel-form'}, [
+      el('p', {className: 'muted', textContent: 'Escribe el correo de tu cuenta y te enviaremos un enlace para elegir una contraseña nueva.'}),
+      field('Correo', input('email', {type: 'email', required: true, maxLength: 254, autocomplete: 'email', autocapitalize: 'none', spellcheck: false})),
+      el('button', {type: 'submit', className: 'btn btn-solid', textContent: 'Enviar enlace'}),
+      note,
+    ]);
+    const dialog = panel('Recuperar contraseña', form);
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const button = $('button[type=submit]', form);
+      button.disabled = true; note.textContent = 'Enviando…';
+      try {
+        const {response, result} = await accounts({action: 'web-recover', email: form.email.value.trim().toLowerCase()});
+        if (!response.ok) throw new Error(result.error || 'No se pudo enviar el enlace. Inténtalo más tarde.');
+        form.replaceChildren(el('p', {textContent: result.message || 'Si el correo es de una cuenta, recibirás un enlace.'}),
+          el('button', {type: 'button', className: 'btn', textContent: 'Cerrar', onclick: () => dialog.close()}));
+      } catch (error) { note.textContent = error.message; button.disabled = false; }
+    });
+  }
+  // The recovery email opens the website with #cuenta-web-clave=<token>.
+  function resetWebPassword() {
+    const match = /^#cuenta-web-clave=([0-9a-f-]{72})$/i.exec(location.hash);
+    if (!match) return;
+    history.replaceState(null, '', location.pathname + location.search);
+    const note = status();
+    const form = el('form', {className: 'panel-form'}, [
+      field('Contraseña nueva', input('password', {type: 'password', required: true, minLength: 8, maxLength: 128, autocomplete: 'new-password'}), 'Mínimo 8 caracteres, con algún símbolo, y sin tu nombre.'),
+      el('button', {type: 'submit', className: 'btn btn-solid', textContent: 'Guardar contraseña'}),
+      note,
+    ]);
+    const dialog = panel('Nueva contraseña', form);
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const button = $('button[type=submit]', form);
+      button.disabled = true; note.textContent = 'Guardando…';
+      try {
+        const {response, result} = await accounts({action: 'web-reset', token: match[1], password: form.password.value});
+        if (!response.ok) throw new Error(result.error || 'No se pudo cambiar la contraseña.');
+        form.replaceChildren(el('p', {textContent: result.message}),
+          el('button', {type: 'button', className: 'btn btn-solid', textContent: 'Entrar', onclick: () => { dialog.close(); openSignIn(); }}));
       } catch (error) { note.textContent = error.message; button.disabled = false; }
     });
   }
@@ -555,5 +602,6 @@
   paintAccount();
   whoAmI().catch(() => {});
   confirmWebAccount().catch(() => {});
+  resetWebPassword();
   load().catch(() => {});
 })();
