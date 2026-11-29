@@ -1,0 +1,26 @@
+/* Account quiet hours and the compact pack goal share the app's neutral palette. */
+.quiet-hours-settings { border-top:1px solid var(--border); margin-top:8px; padding-top:8px; min-width:0; }
+.quiet-hours-times { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; padding:4px 12px; }
+.quiet-hours-times[hidden] { display:none; }
+.quiet-hours-times label { display:grid; gap:6px; min-width:0; font-size:13px; }
+.quiet-hours-times input { width:100%; min-width:0; box-sizing:border-box; font:inherit; font-size:16px; color:inherit; background:var(--surface, #fff); border:1px solid var(--border); border-radius:8px; padding:10px 8px; color-scheme:light dark; }
+.quiet-hours-status { padding:0 12px; font-size:12px; line-height:1.5; color:var(--muted, #777); }
+.month-goal { box-sizing:border-box; width:100%; min-width:0; margin:12px 0; padding:14px; text-align:left; border:1px solid var(--border); border-radius:12px; color:var(--text, inherit); background:var(--surface, transparent); }
+.month-goal[hidden] { display:none; }
+.month-goal-heading { display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px 12px; align-items:baseline; font-size:13px; }
+.month-goal-heading small,.month-goal-status { font-size:12px; color:var(--muted, #777); }
+.month-goal-title { margin:8px 0; font-size:14px; overflow-wrap:anywhere; }
+.month-goal-progress { display:flex; align-items:center; gap:10px; font-size:12px; font-variant-numeric:tabular-nums; }
+.month-goal-progress progress { flex:1; min-width:0; height:7px; accent-color:#7c8490; border:0; border-radius:9px; overflow:hidden; }
+.month-goal-progress progress::-webkit-progress-bar { background:#7773; }
+.month-goal-progress progress::-webkit-progress-value { background:#7c8490; border-radius:9px; }
+.month-goal-progress progress::-moz-progress-bar { background:#7c8490; }
+.month-goal button,.quiet-hours-settings > button { max-width:100%; min-height:44px; margin-top:10px; padding:8px 12px; border:1px solid var(--border); border-radius:9px; color:inherit; background:var(--surface, transparent); font:inherit; font-size:13px; white-space:normal; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+.month-goal button:disabled { opacity:.55; }
+.month-goal button:focus-visible,.quiet-hours-settings :focus-visible { outline:2px solid #89919d; outline-offset:3px; box-shadow:none; }
+.month-goal button:focus:not(:focus-visible),.quiet-hours-settings :focus:not(:focus-visible) { outline:none; box-shadow:none; }
+.month-goal-done { margin:10px 0 0; font-size:13px; }
+.month-goal-status:empty { display:none; }
+#notificationsDropdown .quiet-hours-settings .notification-preference-copy strong { color:var(--text); }
+#notificationsDropdown .quiet-hours-settings .notification-preference-copy small { color:var(--muted); }
+#notificationsDropdown .quiet-hours-settings .notification-preference-symbol { color:var(--muted); border-color:var(--border); background:transparent; }

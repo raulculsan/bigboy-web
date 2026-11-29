@@ -1,0 +1,224 @@
+/* ChotaJobs: an original, quiet phone interface. */
+.career-dialog{--cj-bg:#f3f5f3;--cj-surface:#fff;--cj-ink:#202a26;--cj-muted:#59655f;--cj-line:#d9dfdb;--cj-brand:#194e3e;box-sizing:border-box;padding:0;border:0;background:transparent;color:var(--cj-ink);width:min(440px,100%);max-width:100%;height:min(860px,94dvh);max-height:100dvh;overflow:hidden;border-radius:30px;box-shadow:0 24px 80px #0005;font:15px/1.5 system-ui,-apple-system,sans-serif;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+.career-dialog::backdrop{background:#101b18b8}
+.career-dialog *{box-sizing:border-box}.career-dialog [hidden]{display:none!important}
+.career-app{height:100%;display:flex;flex-direction:column;background:var(--cj-bg);position:relative;overflow:hidden}
+.career-statusbar{display:flex;justify-content:space-between;background:var(--cj-brand);color:#fff;padding:12px 24px 4px;font-size:12px;font-weight:650;font-variant-numeric:tabular-nums}
+.career-head{display:flex;align-items:center;gap:6px;background:var(--cj-brand);color:#fff;padding:12px 16px 18px;flex-shrink:0}
+.career-head h2{display:flex;align-items:center;gap:8px;margin:0 auto 0 0;font-size:21px;letter-spacing:-.6px;color:inherit}.career-head h2 svg{width:31px;height:31px}
+.career-dialog button,.career-dialog input,.career-dialog select{font:inherit;touch-action:manipulation}.career-dialog button{min-height:44px;border:1px solid var(--cj-line);border-radius:9px;padding:9px 13px;background:var(--cj-surface);color:var(--cj-ink);cursor:pointer;box-shadow:none}.career-dialog button:active{background:#e1e5e3}.career-dialog button:disabled{opacity:.48;cursor:default}.career-dialog :focus{outline:none}.career-dialog :focus-visible{outline:2px solid #858e89;outline-offset:3px}.career-dialog input,.career-dialog select{accent-color:#626b66;font-size:16px;background:var(--cj-surface);color:var(--cj-ink);border:1px solid var(--cj-line);border-radius:8px;min-height:44px;padding:9px;max-width:100%;user-select:text;-webkit-user-select:text}.career-dialog ::selection{background:#ced5d1;color:#16201b}
+.career-head button{position:relative;display:grid;place-items:center;padding:8px;border:0;background:transparent;color:#fff;min-width:40px}.career-head button:active{background:#ffffff24}.career-head button svg{width:22px;height:22px}.career-badge{position:absolute;top:5px;right:6px;width:8px;height:8px;border-radius:50%;background:#fff;border:2px solid var(--cj-brand)}
+.career-content{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:22px 20px 12px;scrollbar-color:#9aa49e transparent;scrollbar-width:thin}.career-content h3{font-size:23px;line-height:1.2;letter-spacing:-.5px;margin:0 0 12px}.career-content h4{font-size:17px;line-height:1.3;margin:24px 0 8px}.career-content h5{font-size:15px;margin:0 0 6px}.career-content p{margin:8px 0 14px}.career-muted,.career-company,.career-footer{color:var(--cj-muted);font-size:13px}.career-search{display:grid;gap:7px;font-weight:600;margin:20px 0 12px}.career-search input{width:100%;padding:13px}.career-filters{display:grid;grid-template-columns:1fr 1fr;gap:12px}.career-filters label{display:grid;gap:5px;font-size:12px;color:var(--cj-muted)}.career-check{display:flex;align-items:center;gap:8px;font-size:13px;margin:8px 0}.career-check input{width:18px;height:18px;min-height:18px}
+.career-offers{display:grid;gap:12px}.career-offer{background:var(--cj-surface);border:1px solid var(--cj-line);border-radius:12px;overflow:hidden}.career-offer .career-offer-head{display:flex}.career-offer .career-card-title{font-size:18px}.career-offer button.career-card-link{width:100%;text-align:left;border:0;border-radius:0;padding:18px}.career-offer h4{margin:0 0 4px;font-size:18px}.career-offer p{margin:0 0 12px}.career-chip{display:inline-block;padding:3px 8px;background:var(--cj-bg);color:var(--cj-muted);border-radius:5px;font-size:12px}.career-pay{font-size:19px;font-weight:700;margin:16px 0 10px}.career-pay small{font-size:12px;font-weight:400;display:block;color:var(--cj-muted)}.career-state{display:block;margin-top:12px;font-size:13px}.career-card-link>.career-muted{display:block}.career-trend{font-size:12px!important;text-align:left}.career-requirements{list-style:none;padding:0;margin:10px 0 22px}.career-requirements li{padding:6px 0}.career-requirements li span{display:inline-block;width:20px}.career-passed{font-weight:650}.career-detail{position:relative}.career-sticky-action{position:sticky;bottom:-12px;background:var(--cj-bg);padding:14px 0 10px;margin-top:25px}.career-sticky-action button{width:100%}.career-dialog .career-primary{background:var(--cj-brand);color:#fff;border-color:transparent}.career-dialog .career-primary:active{background:#263e34}
+.career-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--cj-line);background:var(--cj-surface);padding:8px 8px 14px;flex-shrink:0}.career-tabs button{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;border:0;background:transparent;border-radius:8px;padding:8px 1px;font-size:10px;color:var(--cj-muted)}.career-tabs button svg{width:22px;height:22px}.career-tabs button[aria-pressed=true]{background:#e8ece9;color:#202a26;font-weight:750}
+.career-status{margin:0;padding:12px 20px;background:#e1e6e2;color:#202a26;font-size:13px;border-bottom:1px solid var(--cj-line);flex-shrink:0}.career-status[role=alert]{background:#f1e3e2;color:#6b2929}.career-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:28px;padding:14px 0 4px}.career-footer small{font-size:10px}.career-footer button{font-size:12px;min-height:36px}.career-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.career-section-heading span{font-size:11px;color:var(--cj-muted)}.career-section-heading h3{margin:0}.career-section-heading p{font-size:13px;color:var(--cj-muted)}.career-course{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;border-bottom:1px solid var(--cj-line)}.career-course p{font-size:12px;color:var(--cj-muted);margin:0}.career-course button{font-size:12px;flex-shrink:0}.career-tier h4,.career-short h4{margin-top:28px}.career-overview{display:flex;align-items:center;gap:16px;background:var(--cj-surface);border-radius:12px;padding:16px;margin:16px 0 24px;min-height:160px}.career-overview>div:last-child{flex:1;min-width:0}.career-scene{width:150px;height:145px;flex-shrink:0;overflow:hidden;position:relative}.career-wallet{font-weight:700}.career-job dl>div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--cj-line)}.career-job dt{font-size:12px;color:var(--cj-muted)}.career-job dd{margin:0;font-size:14px;text-align:right}.career-progress{display:grid;gap:8px;font-size:12px}.career-progress progress{width:100%;accent-color:#66726a}.career-shift{padding:20px 0}.career-shift>.career-primary{width:100%}.career-quit{margin-top:12px}.career-application{padding:18px 0;border-bottom:1px solid var(--cj-line)}.career-application h4{margin:4px 0 12px}.career-application p{font-size:13px;margin:0 0 8px}.career-pipeline{display:flex;flex-wrap:wrap;gap:6px 12px;padding:0;list-style:none;font-size:11px;color:var(--cj-muted)}.career-empty{padding:24px 0;color:var(--cj-muted)}
+.career-confirm{position:absolute;inset:auto 12px 16px;max-height:90%;overflow:auto;z-index:4;background:var(--cj-surface);border:1px solid var(--cj-line);box-shadow:0 -20px 70px #0004;border-radius:18px;padding:24px}.career-confirm h3{font-size:22px;line-height:1.25;margin:0 0 14px}.career-confirm>div:last-child{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}.career-confirm p{font-size:14px}.career-splash{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:var(--cj-brand);color:#fff;pointer-events:none}.career-splash svg{width:78px;height:78px}.career-splash strong{font-size:30px;letter-spacing:-1px}.career-splash span{font-size:13px}.career-pushed{animation:career-push .22s cubic-bezier(.16,1,.3,1)}@keyframes career-push{from{transform:translateX(24px);opacity:.5}to{transform:none;opacity:1}}
+@media(hover:hover) and (pointer:fine){.career-dialog button:hover{background:#e5e9e6}.career-head button:hover{background:#ffffff24}.career-dialog .career-primary:hover{background:#263e34}}
+@media(max-width:600px){.career-dialog{width:100%;height:100dvh;max-height:100dvh;margin:0;border-radius:0;box-shadow:none}.career-statusbar{padding-top:calc(8px + env(safe-area-inset-top))}.career-head,.career-content{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}.career-tabs{padding-bottom:calc(10px + env(safe-area-inset-bottom))}.career-confirm{bottom:calc(12px + env(safe-area-inset-bottom))}}
+@media(prefers-color-scheme:dark){.career-dialog{--cj-bg:#17201c;--cj-surface:#202b25;--cj-ink:#edf2ee;--cj-muted:#b1bdb5;--cj-line:#3b4940;--cj-brand:#174333}.career-tabs button[aria-pressed=true]{background:#39453d;color:#fff}.career-dialog button:active{background:#414d45}.career-status{background:#3b4940;color:#fff}.career-status[role=alert]{background:#4a2e2d;color:#ffe3e0}}
+@media(prefers-reduced-motion:reduce){.career-dialog *, .career-dialog *::before,.career-dialog *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* App setting overrides the OS setting; interaction colours stay neutral. */
+[data-theme="dark"] .career-dialog{--cj-bg:#17201c;--cj-surface:#202b25;--cj-ink:#edf2ee;--cj-muted:#b8c4bd;--cj-line:#3d4b42}
+[data-theme="light"] .career-dialog{--cj-bg:#f3f5f3;--cj-surface:#fff;--cj-ink:#202a26;--cj-muted:#59655f;--cj-line:#d9dfdb}
+.career-dialog .career-card-link:active{background:var(--cj-bg)}
+@media(hover:hover) and (pointer:fine){.career-dialog button:hover{background:var(--cj-bg)}.career-dialog .career-primary:hover{background:#263e34}.career-head button:hover{background:#ffffff24}}
+.career-dialog button:active{filter:brightness(.9);background:var(--cj-bg)}.career-dialog .career-primary:active{background:#263e34}.career-head button:active{background:#ffffff24}
+@media(prefers-reduced-motion:reduce){.career-dialog *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.career-statusbar svg{width:48px;height:16px;display:block}
+/* The phone belongs to the club; each installed app keeps its own identity. */
+.career-app.campus-app{--cj-bg:#f2f4f8;--cj-surface:#fff;--cj-ink:#202c40;--cj-muted:#56647a;--cj-line:#d9dfe8;--cj-brand:#294b7d}
+.career-tabs{grid-template-columns:repeat(3,minmax(0,1fr));padding-bottom:6px}.campus-app .career-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.career-dialog .phone-home-control{flex-shrink:0;display:flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:0;min-height:36px;padding:6px 16px calc(6px + env(safe-area-inset-bottom));background:var(--cj-surface);color:var(--cj-muted);font-size:11px}.phone-home-control>span{width:56px;height:4px;border-radius:4px;background:currentColor}
+.career-app.phone-home{background:#263e46;color:#f4f6f6}.phone-home .career-statusbar{background:transparent}.phone-home-head{display:flex;align-items:center;padding:14px 22px;gap:10px}.phone-home-head h2{font-size:17px;font-weight:550;margin:0;flex:1}.career-dialog .phone-home-head button{background:transparent;color:inherit;border:0;padding:8px}.phone-home-head svg{height:22px;width:22px}.phone-home-content{flex:1;min-height:0;overflow:auto;padding:28px 28px 12px;display:flex;flex-direction:column}.phone-home-greeting{font-size:30px;line-height:1.18;letter-spacing:-.7px;margin:0 0 36px;color:#eef3f3}.phone-app-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 14px}.career-dialog .phone-app-grid button{display:flex;flex-direction:column;align-items:center;gap:10px;padding:0;background:transparent;border:0;color:#fff;font-size:12px;font-weight:550;overflow:visible}.phone-app-icon{display:grid;place-items:center;width:64px;height:64px;border-radius:16px;position:relative;box-shadow:0 5px 12px #0002}.phone-app-icon>svg{width:38px;height:38px}.phone-jobs-icon{background:#194e3e}.phone-campus-icon{background:#345b94}.phone-app-badge{position:absolute;right:-3px;top:-3px;background:#d9e1e5;border:3px solid #263e46;border-radius:50%;width:15px;height:15px}.career-dialog .phone-home .phone-home-control{background:#263e46;color:#e0e7e8}
+.career-dialog .campus-course-link{display:block;border:0;background:transparent;padding:18px 0;text-align:left;width:100%;border-radius:0}.campus-app .career-course{padding:0}.campus-course-link h5{font-size:18px;margin:5px 0 8px}.campus-course-link p{margin:5px 0}.campus-course-link .campus-doors{margin-top:10px;font-size:12px}.campus-path{font-size:13px;color:var(--cj-muted);padding:12px 0;border-bottom:1px solid var(--cj-line)}.campus-facts{display:flex;gap:36px;padding:16px 0;margin:20px 0;border-block:1px solid var(--cj-line)}.campus-facts dt{font-size:12px;color:var(--cj-muted)}.campus-facts dd{margin:6px 0 0;font-weight:600}.campus-current{padding:12px 0 22px;border-bottom:1px solid var(--cj-line)}.campus-current .career-scene{width:100%;height:180px}.campus-result{padding:18px 0;border-bottom:1px solid var(--cj-line)}.campus-exam{text-align:center}.campus-exam .career-scene{width:100%;height:200px}.campus-exam .campus-grade{font-size:72px;line-height:1.1;font-weight:750;margin:20px 0;animation:campus-grade-in .4s ease-out}.campus-grade small{font-size:20px;font-weight:400;color:var(--cj-muted)}.career-dialog .career-study-link{display:block;min-height:40px;margin-left:20px;font-size:12px;padding:7px 10px}.campus-app .career-status{background:#e2e8f1;color:#263950}.campus-app .career-status[role=alert]{background:#ede1e5;color:#682c3f}.career-dialog .campus-app .career-primary:active{background:#364253}
+@keyframes campus-grade-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(hover:hover) and (pointer:fine){.career-dialog .phone-app-grid button:hover{background:transparent;filter:brightness(1.12)}.career-dialog .campus-app .career-primary:hover{background:#364253}}
+@media(prefers-color-scheme:dark){.career-app.campus-app{--cj-bg:#18202d;--cj-surface:#222e40;--cj-ink:#edf1f8;--cj-muted:#b5c1d4;--cj-line:#3a485d;--cj-brand:#294b7d}.campus-app .career-status{background:#2c3a50;color:#edf1f8}.campus-app .career-status[role=alert]{background:#482e39;color:#f5dce5}}
+[data-theme="dark"] .career-app.campus-app{--cj-bg:#18202d;--cj-surface:#222e40;--cj-ink:#edf1f8;--cj-muted:#b5c1d4;--cj-line:#3a485d}
+[data-theme="light"] .career-app.campus-app{--cj-bg:#f2f4f8;--cj-surface:#fff;--cj-ink:#202c40;--cj-muted:#56647a;--cj-line:#d9dfe8}
+@media(max-width:600px){.career-tabs{padding-bottom:6px}.phone-home-head{padding-left:max(22px,env(safe-area-inset-left));padding-right:max(22px,env(safe-area-inset-right))}}
+@media(prefers-reduced-motion:reduce){.campus-exam .campus-grade{animation:none}}
+.career-splash{animation:phone-app-launch .35s cubic-bezier(.16,1,.3,1) both;transform-origin:center}@keyframes phone-app-launch{0%{opacity:1;transform:scale(.94)}60%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.career-splash{animation:none}}
+/* ChotaCampus keeps its own neutral blue-grey states (not ChotaJobs' green). */
+.campus-app .career-tabs button[aria-pressed=true]{background:#e6ebf3;color:#202c40}
+.campus-app button:active{background:#dfe5ee}
+@media(prefers-color-scheme:dark){.campus-app{--cj-bg:#171c26;--cj-surface:#1f2633;--cj-ink:#eef1f6;--cj-muted:#b3bccb;--cj-line:#3a4456;--cj-brand:#294b7d}.campus-app .career-tabs button[aria-pressed=true]{background:#343e52;color:#fff}.campus-app button:active{background:#3d475b}}
+/* Phone preferences resolve independently of the club's theme. */
+.career-dialog .career-app[data-phone-theme="light"]{color-scheme:light;--cj-bg:#f3f5f3;--cj-surface:#fff;--cj-ink:#202a26;--cj-muted:#59655f;--cj-line:#d9dfdb;--cj-brand:#194e3e;--phone-state:#e4e8e5}
+.career-dialog .career-app[data-phone-theme="dark"]{color-scheme:dark;--cj-bg:#17201c;--cj-surface:#202b25;--cj-ink:#edf2ee;--cj-muted:#b8c4bd;--cj-line:#3d4b42;--cj-brand:#174333;--phone-state:#39453d}
+.career-dialog .campus-app[data-phone-theme="light"]{--cj-bg:#f2f4f8;--cj-surface:#fff;--cj-ink:#202c40;--cj-muted:#56647a;--cj-line:#d9dfe8;--cj-brand:#294b7d;--phone-state:#e6ebf3}
+.career-dialog .campus-app[data-phone-theme="dark"]{--cj-bg:#18202d;--cj-surface:#222e40;--cj-ink:#edf1f8;--cj-muted:#b5c1d4;--cj-line:#3a485d;--cj-brand:#294b7d;--phone-state:#343e52}
+.career-dialog .settings-app[data-phone-theme]{--cj-brand:#3f4b51}
+.career-dialog .career-app{color:var(--cj-ink)}
+.career-dialog .career-app .career-tabs button[aria-pressed=true]{background:var(--phone-state);color:var(--cj-ink)}
+.career-dialog .career-app .career-status{background:var(--phone-state);color:var(--cj-ink)}
+.career-dialog .career-app .career-status[role=alert]{background:var(--cj-surface);color:var(--cj-ink)}
+.career-dialog .career-app button:active{background:var(--phone-state)}
+.career-dialog .career-app .career-primary:active{background:var(--cj-brand)}
+.career-dialog .phone-settings-icon{background:#566269}
+.phone-settings-content h4{font-size:13px;color:var(--cj-muted);font-weight:600;margin:26px 0 8px}
+.phone-settings-group{padding:0;margin:0;border:1px solid var(--cj-line);border-radius:12px;overflow:hidden;background:var(--cj-surface)}
+.career-dialog .phone-setting-row{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--cj-line);border-radius:0;padding:15px 14px;min-height:56px;background:var(--cj-surface);color:var(--cj-ink);font-size:14px}
+.phone-setting-row:last-child{border-bottom:0}.phone-setting-row svg{width:17px;height:17px;flex-shrink:0}.phone-setting-value{display:flex;align-items:center;gap:7px;color:var(--cj-muted);font-size:12px;text-align:right}.phone-switch{display:flex;align-items:center;gap:8px;color:var(--cj-muted);font-size:12px;flex-shrink:0}.phone-switch>span{width:34px;height:20px;border:1px solid var(--cj-muted);border-radius:12px;background:var(--cj-bg);position:relative}.phone-switch>span::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:var(--cj-muted);top:3px;left:3px}.phone-setting-row[aria-checked=true] .phone-switch>span{background:var(--cj-ink)}.phone-setting-row[aria-checked=true] .phone-switch>span::after{background:var(--cj-surface);left:17px}
+.career-dialog .phone-settings-group input{min-height:18px;width:18px;height:18px;flex-shrink:0;margin:0;accent-color:#717a76}
+.phone-wallpapers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;border:0;padding:8px 0;margin:0}.phone-wallpapers label{display:grid;grid-template-columns:20px 1fr;align-items:center;gap:8px;font-size:13px;cursor:pointer}.career-dialog .phone-wallpapers input{width:18px;height:18px;min-height:18px;margin:0;grid-row:2}.phone-wallpaper-preview{grid-column:1/-1;display:block;width:100%;aspect-ratio:3/4;border-radius:12px;overflow:hidden;position:relative}.phone-wallpapers label:has(input:checked) .phone-wallpaper-preview{outline:2px solid var(--cj-muted);outline-offset:3px}
+.phone-about{margin:24px 0}.phone-about>div{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--cj-line)}.phone-about dt{color:var(--cj-muted)}.phone-about dd{margin:0;text-align:right;overflow-wrap:anywhere}.phone-storage{width:100%;height:14px;accent-color:#717a76}.phone-visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Static authored portrait artwork; the same image is used in picker and home.
+   Raster scenes stay at native 480 × 960 CSS px: centered crops, never fractional sprite scaling. */
+.phone-wallpaper-club,.phone-home[data-wallpaper="club"]{--phone-art:url("icons/chota-phone-wallpapers-v1/club.svg")}
+.phone-wallpaper-sede,.phone-home[data-wallpaper="sede"]{--phone-art:url("icons/chota-phone-wallpapers-v1/sede.webp")}
+.phone-wallpaper-madrid,.phone-home[data-wallpaper="madrid"]{--phone-art:url("icons/chota-phone-wallpapers-v1/madrid.webp")}
+.phone-wallpaper-chota,.phone-home[data-wallpaper="chota"]{--phone-art:url("icons/chota-phone-wallpapers-v1/chota.webp")}
+.phone-wallpaper-vice-city,.phone-home[data-wallpaper="vice-city"]{--phone-art:url("icons/chota-phone-wallpapers-v1/vice-city.svg")}
+.phone-wallpaper-minimal,.phone-home[data-wallpaper="minimal"]{--phone-art:url("icons/chota-phone-wallpapers-v1/minimal.svg")}
+.phone-wallpaper-preview{background:#263e49 var(--phone-art) center/100% 100% no-repeat;aspect-ratio:1/2}
+.phone-wallpaper-sede,.phone-wallpaper-madrid,.phone-wallpaper-chota{image-rendering:pixelated}
+.career-dialog .phone-home[data-wallpaper]{background:#263e49}
+.phone-home::before{content:"";position:absolute;pointer-events:none;left:50%;bottom:0;width:480px;height:960px;transform:translateX(-50%);background:var(--phone-art) center/100% 100% no-repeat}
+.phone-home[data-wallpaper="sede"]::before,.phone-home[data-wallpaper="madrid"]::before,.phone-home[data-wallpaper="chota"]::before{image-rendering:pixelated}
+.phone-home::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#12222c38 0%,#12222c38 45%,#12222c00 63%)}
+.phone-home[data-phone-theme="dark"]::after{background:linear-gradient(#0b17254d 0%,#0b17254d 45%,#0b172526 70%)}
+.phone-home-content,.phone-home-head,.phone-home .career-statusbar,.phone-home .phone-home-control{z-index:1}
+.phone-wallpaper-state{display:block;min-height:18px;margin-top:3px;font-size:10px;font-weight:400;color:var(--cj-muted)}
+.phone-wallpapers label:has(input:focus-visible) .phone-wallpaper-preview{outline:2px solid var(--cj-ink);outline-offset:3px}
+.career-dialog .phone-home[data-phone-theme]{color:#f4f6f6}.career-dialog .phone-home .phone-home-control{background:#20343b;color:#e0e7e8}.phone-home-content,.phone-home-head,.phone-home .career-statusbar{position:relative}.phone-app-badge{border-color:#263e46}
+.career-dialog[data-phone-motion="reduced"] *,.career-dialog[data-phone-motion="reduced"] *::before,.career-dialog[data-phone-motion="reduced"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(hover:hover) and (pointer:fine){.career-dialog .career-app button:hover{background:var(--phone-state)}.career-dialog .career-app .career-primary:hover{background:var(--cj-brand)}.career-dialog .phone-home .phone-app-grid button:hover{background:transparent}}
+.career-dialog .career-app .career-head button:active,.career-dialog .phone-home .phone-home-head button:active{background:#ffffff24}
+.career-dialog .phone-home .phone-home-control:active{background:#344a52;color:#fff}
+@media(hover:hover) and (pointer:fine){.career-dialog .career-app .career-head button:hover,.career-dialog .phone-home .phone-home-head button:hover{background:#ffffff24}.career-dialog .phone-home .phone-home-control:hover{background:#344a52;color:#fff}}
+.career-dialog .phone-home[data-phone-theme] .phone-home-control{background:var(--cj-surface);color:var(--cj-muted)}
+.career-dialog .phone-home[data-phone-theme] .phone-home-control:active{background:var(--phone-state);color:var(--cj-ink)}
+@media(hover:hover) and (pointer:fine){.career-dialog .phone-home[data-phone-theme] .phone-home-control:hover{background:var(--phone-state);color:var(--cj-ink)}}
+
+@media(max-height:700px){.phone-home::after{background:linear-gradient(#12222c38 0%,#12222c38 60%,#12222c00 78%)}.phone-home[data-phone-theme="dark"]::after{background:linear-gradient(#0b17254d 0%,#0b17254d 60%,#0b172526 85%)}}
+
+/* Illustration at the sofa's right armrest; the larger target remains invisible. */
+.tigreton-character.is-phone-pose{background-image:var(--chota-phone-pose)!important;background-size:600% 400%}
+.tigreton-character.is-phone-pose> *{display:none!important}
+/* Corro BB is the club's own stock app, inside the same phone chrome. */
+.phone-bolsa-icon,.bolsa-app{--cj-brand:#344b61}.phone-bolsa-icon{background:#344b61;color:#fff}.bolsa-app .career-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.bolsa-app .career-head small{display:block;font-size:11px;font-weight:400;letter-spacing:0}.phone-bolsa-content{padding:18px 16px}.phone-bolsa-content .bolsa-dialog{--ds-text:var(--cj-ink);--ds-text-2:var(--cj-muted);--ds-line:var(--cj-line);--ds-line-strong:var(--cj-line);--ds-surface:var(--cj-surface);--ds-raised:var(--cj-surface);--bb2-canvas:var(--cj-bg);--ds-radius-sm:8px;--bolsa-up:#157254;--bolsa-down:#b53431;width:100%;min-height:0;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--cj-ink);overflow:visible;font:inherit}.phone-bolsa-content .bolsa-dialog>.bolsa-head{display:none}.phone-bolsa-content .bolsa-inline-sheet>.bolsa-head{display:flex}.phone-bolsa-content .bolsa-inline-sheet h2{font:700 22px/1.2 system-ui,sans-serif}.phone-bolsa-content .bolsa-overview{display:block}.phone-bolsa-content .bolsa-news{margin:0}.phone-bolsa-content .bolsa-news ol{max-height:none;overflow:visible}.phone-bolsa-content .bolsa-portfolio dl{display:grid;grid-template-columns:1fr}.phone-bolsa-content .bolsa-portfolio dl>div{display:flex}.phone-bolsa-content .bolsa-portfolio dd{font-size:15px;text-align:right;margin:0}.phone-bolsa-content .bolsa-quote>strong{font-family:inherit}.phone-bolsa-content .bolsa-sector{padding-top:16px;border-top:1px solid var(--cj-line)}.phone-bolsa-content .bolsa-row{grid-template-columns:32px minmax(0,1fr) auto;gap:8px}.phone-bolsa-content .bolsa-row img{width:32px}.phone-bolsa-content .bolsa-row-price{font-size:13px;max-width:110px}.phone-bolsa-content .bolsa-portfolio{margin-top:0;padding-top:0;border-top:0}.phone-bolsa-content .bolsa-dialog .bolsa-primary{color:var(--cj-bg)}.phone-bolsa-content .bolsa-confirm{position:sticky;bottom:0;background:var(--cj-surface);padding:18px 8px}.bolsa-app[data-phone-theme=dark] .bolsa-dialog{--bolsa-up:#7ad8b5;--bolsa-down:#f49b96}
+
+/* A complete phone rests inside the sede; the inset also contains its tilt and shadow. */
+.clubhouse-room .chota-corner-phone{position:absolute;z-index:6;left:5%;bottom:4%;width:clamp(68px,18%,92px);aspect-ratio:9/19;padding:0;margin:0;border:0;background:transparent;overflow:visible;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.clubhouse-room .chota-corner-phone[hidden]{display:none}
+.clubhouse-room .chota-corner-phone:is(:hover,:active,:focus){background:transparent;outline:none;box-shadow:none}
+.clubhouse-room .chota-corner-phone:focus-visible{outline:2px solid #c3cdce;outline-offset:-2px;border-radius:10px}
+.chota-corner-phone .ccp-phone{position:absolute;inset:0;width:100%;height:100%;container-type:inline-size;box-sizing:border-box;padding:4%;border-radius:16% / 7.5%;background:#121316;box-shadow:0 -1px 0 #ffffff22 inset,3px 6px 10px #0008;transform:rotate(-4deg);transform-origin:50% 100%}
+.chota-corner-phone .ccp-screen,.ccp-ghost{background-color:#1d2330;background-image:linear-gradient(180deg,#000b 0%,#0006 34%,#0000 70%),var(--phone-art,none);background-size:cover;background-position:center}
+.chota-corner-phone .ccp-screen{position:relative;display:flex;flex-direction:column;align-items:center;height:100%;border-radius:13% / 6%;overflow:hidden;color:#fff;text-align:center}
+.chota-corner-phone .ccp-island{width:30%;height:3%;margin-top:4%;border-radius:99px;background:#000}
+.chota-corner-phone .ccp-time{margin-top:5%;font:700 clamp(18px,27cqi,30px)/1 system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px #0008}
+.chota-corner-phone .ccp-date{margin-top:2.5%;max-width:92%;font:600 clamp(7px,10cqi,11px)/1.2 system-ui,sans-serif;text-shadow:0 1px 2px #000a}
+.chota-corner-phone .ccp-date span{display:block;white-space:nowrap}
+.chota-corner-phone .ccp-pill{margin-top:6%;box-sizing:border-box;max-width:94%;padding:4% 5%;border-radius:9px;background:#f4f6f8e6;color:#1b2027;font:600 clamp(7px,10cqi,11px)/1.2 system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 6px #0006}
+.chota-corner-phone .ccp-pill[hidden]{display:none}
+.clubhouse-room.is-sleeping .chota-corner-phone{filter:brightness(.75)}
+.ccp-ghost-frame{position:fixed;inset:0;z-index:2147483000;pointer-events:none}
+.ccp-ghost{position:absolute;pointer-events:none;box-shadow:0 10px 40px #0008;transform-origin:top left}
+@media(prefers-reduced-motion:reduce){.chota-corner-phone .ccp-phone{transition:none}}
+/* Elecciones: a quiet ballot book, with colour reserved for party identifiers and results. */
+.career-dialog .elections-app[data-phone-theme="light"]{--cj-bg:#f3f3f0;--cj-surface:#fff;--cj-ink:#272b30;--cj-muted:#62676f;--cj-line:#d5d7da;--cj-brand:#343b45;--phone-state:#e1e3e6}
+.career-dialog .elections-app[data-phone-theme="dark"]{--cj-bg:#1b1e23;--cj-surface:#252930;--cj-ink:#f0f1f3;--cj-muted:#b9bec7;--cj-line:#414751;--cj-brand:#343b45;--phone-state:#414751}
+.phone-elections-icon{background:#ececea;color:#343b45}.elections-content{overflow-wrap:anywhere}.elections-government{background:var(--cj-surface);border:1px solid var(--cj-line);padding:20px 16px}.elections-government h3{font-family:Georgia,serif;font-weight:500;font-size:27px;line-height:1.18}.elections-party-title,.elections-content h3:has(.elections-party-color){display:flex;align-items:center;gap:9px}.elections-party-title small,.elections-parties small{display:block;font-size:11px;color:var(--cj-muted)}.elections-party-color{display:inline-block;flex-shrink:0;width:8px;height:24px;background:var(--party-color,#8a8f98)}.elections-measures{padding-left:18px;margin:14px 0 20px;font-size:13px;line-height:1.6}.elections-measures li{padding:3px 0}.elections-voting,.elections-tax{margin-top:30px;padding-top:24px;border-top:1px solid var(--cj-line)}.elections-voting>h3,.elections-tax>h3{font-size:20px}.elections-parties,.elections-results{list-style:none;padding:0;margin:22px 0}.elections-parties>li{border-top:1px dashed var(--cj-line);padding:16px 0 4px}.elections-parties button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;min-height:58px}.elections-parties button>span:nth-child(2){flex:1;min-width:0}.elections-parties p{font-size:13px;margin-top:12px}.elections-chosen{font-size:11px;white-space:nowrap}.elections-results li{margin:18px 0}.elections-results li>div{font-size:13px;display:flex;flex-direction:column;gap:3px}.elections-results strong{font-variant-numeric:tabular-nums;font-size:12px}.elections-results meter{display:block;width:100%;height:16px;margin-top:6px;accent-color:var(--party-color)}.elections-results meter::-webkit-meter-bar{background:var(--cj-line);border:0;border-radius:0}.elections-results meter::-webkit-meter-optimum-value{background:var(--party-color);border-radius:0}.elections-results meter::-moz-meter-bar{background:var(--party-color)}.elections-tax dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid var(--cj-line)}.elections-tax dt{font-size:12px;color:var(--cj-muted)}.elections-tax dd{margin:0;text-align:right;font-size:13px}.elections-app .career-primary{background:var(--cj-brand)}.career-dialog .elections-app .career-primary:active{background:#444c58}
+/* Government notices borrow the hierarchy of a gazette, without another action surface. */
+.elections-decree{margin:24px 0 20px;padding:14px 0 0;border-top:3px double var(--cj-muted);color:var(--cj-ink)}
+.elections-decree>.elections-decree-kind{margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid var(--cj-line);font-size:12px;line-height:1.4;font-weight:650;letter-spacing:.02em;color:var(--cj-muted)}
+.elections-content .elections-decree>h4{margin:0 0 10px;font:500 21px/1.25 Georgia,serif;letter-spacing:-.02em;text-wrap:balance}
+.elections-decree>p:not(.elections-decree-kind){margin:0 0 14px;font-size:14px;line-height:1.6}
+.elections-decree>p.career-muted:last-child{margin:16px 0 0;padding-top:10px;border-top:1px solid var(--cj-line);font-size:12px;line-height:1.5;font-variant-numeric:tabular-nums}
+/* A scandal reads as a newspaper front page, not a warning or a primary control. */
+.elections-scandal{border-top:3px solid var(--cj-ink)}
+.elections-scandal>.elections-decree-kind{font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--cj-ink)}
+.elections-content .elections-scandal>h4{font-size:24px;line-height:1.14;font-weight:700}
+.elections-government>h4:has(+.elections-decrees){margin:24px 0 8px;font-size:13px;font-weight:650;color:var(--cj-muted)}
+.elections-decrees{list-style:none;margin:0 0 24px;padding:0;border-top:1px solid var(--cj-line)}
+.elections-decrees>li{padding:11px 0;border-bottom:1px solid var(--cj-line);font-size:13px;line-height:1.45}
+.elections-decrees strong{display:block;font-weight:550}
+.elections-decrees small{display:block;margin-top:3px;font-size:12px;line-height:1.4;color:var(--cj-muted);font-variant-numeric:tabular-nums}
+/* Personal comparisons are a neutral ledger, separate from programme bullets. */
+.elections-impact{list-style:none;margin:12px 0 24px;padding:0 14px;background:var(--cj-surface);border-block:1px solid var(--cj-line);font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+.elections-impact>li{margin:0;padding:13px 0;font-weight:500}
+.elections-impact>li+li{border-top:1px solid var(--cj-line)}
+@media(hover:hover) and (pointer:fine){.career-dialog .elections-app .career-primary:hover{background:#444c58}}
+@media(max-width:350px){.elections-content{padding-inline:16px}.elections-government{padding:16px 12px}.elections-government h3{font-size:25px}.elections-parties button{padding-inline:9px}.elections-chosen{white-space:normal}}
+
+/* The pay and «por turno» stay on one line (Gemini review). */
+.career-pay{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 6px}.career-pay small{white-space:nowrap}
+
+/* Elecciones: the last lines never sit under the phone's bottom bar (Gemini review). */
+.career-dialog .elections-content{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+
+/* ChotaStore: the same phone, with app identities on icons and bank cards only.
+   At 375px: 16 + (48 + 10 + 203 + 10 + 72) + 16 = 375. */
+.career-dialog .career-app.store-app[data-phone-theme="light"]{--cj-bg:#f3f4f6;--cj-surface:#fff;--cj-ink:#20242b;--cj-muted:#606671;--cj-line:#dce0e5;--cj-brand:#303944;--phone-state:#e4e7eb;--bank-credit:#16714b;--bank-debit:#a63d39}
+.career-dialog .career-app.store-app[data-phone-theme="dark"]{--cj-bg:#17191d;--cj-surface:#23262c;--cj-ink:#f2f3f5;--cj-muted:#b5bbc5;--cj-line:#3b4049;--cj-brand:#303944;--phone-state:#373d46;--bank-credit:#7dd8ad;--bank-debit:#f1a39c}
+.career-app.store-app .career-statusbar,.career-app.store-app .career-head{background:var(--cj-bg);color:var(--cj-ink)}
+.career-app.store-app .career-head{padding-bottom:16px;border-bottom:1px solid var(--cj-line)}
+.career-app.store-app .career-head h2{font-size:21px;letter-spacing:-.5px;min-width:0}
+.career-app.store-app .career-head h2>svg{width:27px;height:27px;flex-shrink:0}
+.career-dialog .career-app.store-app .career-head button{color:var(--cj-ink)}
+.career-dialog .career-app.store-app .career-head button:active{background:var(--phone-state)}
+.phone-store-content{padding:22px 16px 24px;overflow-wrap:anywhere}
+.phone-store-content>h3{font-size:23px;margin:0 0 6px;letter-spacing:-.5px}
+.phone-store-content>.store-list+h3{margin-top:30px}
+.phone-store-content>.career-muted{line-height:1.5;margin:8px 0 12px}
+.phone-store-content .store-list{list-style:none;padding:0;margin:0}
+.phone-store-content .store-list>li.store-app{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;column-gap:10px;padding:16px 0;margin:0;border-bottom:1px solid var(--cj-line)}
+.store-app-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;color:#fff;align-self:start;margin-top:2px;flex-shrink:0}
+.store-app-icon>svg{display:block;width:29px;height:29px}
+.store-icon-jobs{background:#194e3e}.store-icon-campus{background:#345b94}.store-icon-bolsa{background:#344b61}.store-icon-elecciones{background:#ececea;color:#343b45}
+.phone-store-icon{background:#405d8d;color:#fff}
+.store-icon-chotander,.phone-bank-chotander{background:#b62836;color:#fff}
+.store-icon-bbchota,.phone-bank-bbchota{background:#17345e;color:#fff}
+.store-icon-chotabank,.phone-bank-chotabank{background:#a9d8ee;color:#173e59}
+.store-icon-revochota,.phone-bank-revochota{background:#202124;color:#fff}
+.store-icon-suizo,.phone-bank-suizo{background:#3d4855;color:#dfce9d}
+.store-app-text{display:block;min-width:0}
+.store-app-text>strong{display:block;font-size:14px;line-height:1.3;font-weight:650;letter-spacing:-.15px}
+.store-app-text>small{display:block;font-size:12px;line-height:1.45;color:var(--cj-muted);margin-top:4px}
+.store-app-text>.store-app-perk{color:var(--cj-ink);font-size:11px;line-height:1.5;margin-top:7px}
+.career-dialog .store-list>li.store-app>button{border:0;border-radius:20px;min-height:44px;min-width:72px;padding:8px 10px;background:var(--phone-state);color:var(--cj-ink);font-size:12px;line-height:1.2;font-weight:650;white-space:nowrap}
+.store-app-state{font-size:11px;line-height:1.3;text-align:center;font-weight:650;min-width:72px;color:var(--cj-muted)}
+.career-dialog .store-list>li.store-app>button:disabled{opacity:.45}
+.bank-card{position:relative;isolation:isolate;overflow:hidden;min-height:164px;padding:22px 20px;border-radius:16px;color:#fff;background:#17345e;margin:0 0 22px}
+.bank-card.bank-chotander{background:#a82031}.bank-card.bank-bbchota{background:#17345e}.bank-card.bank-chotabank{background:#b4ddf0;color:#173b53}.bank-card.bank-revochota{background:#26272c}.bank-card.bank-suizo{background:#3c4652;color:#f1ead8}
+.bank-card-mark{position:absolute;right:18px;top:19px;display:block;width:36px;height:36px;opacity:.9}
+.bank-card-mark>svg{width:100%;height:100%;display:block}.bank-suizo .bank-card-mark{color:#dfce9d}
+.phone-store-content .bank-card .bank-account{font-size:13px;font-weight:500;margin:0 50px 9px 0;line-height:1.4;opacity:.9}
+.phone-store-content .bank-card h3{font-size:24px;line-height:1.15;letter-spacing:-.6px;font-weight:700;margin:0 30px 8px 0;color:inherit}
+.phone-store-content .bank-card>p:not(.bank-account){font-size:13px;line-height:1.45;margin:24px 0 0;color:inherit;max-width:27ch}
+.bank-terms{margin:0 0 22px;padding:0}
+.bank-terms>div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--cj-line);font-size:13px;line-height:1.5}
+.bank-terms dt{color:var(--cj-muted)}.bank-terms dd{margin:0;text-align:right;font-weight:550}
+.bank-balance{padding:16px;background:var(--cj-surface);border-radius:12px;margin:14px 0 18px}
+.phone-store-content .bank-balance p{margin:0}
+.phone-store-content .bank-balance-label{font-size:13px;font-weight:650;opacity:.72}
+.phone-store-content .bank-balance-amount{font-size:15px;font-variant-numeric:tabular-nums;margin:4px 0 6px}
+.phone-store-content .bank-balance-amount strong{font-size:30px;line-height:1.1;letter-spacing:-.01em}
+.phone-store-content .bank-balance-next{font-size:13px;opacity:.72;font-variant-numeric:tabular-nums}
+.phone-store-content .bank-balance-hint{margin:14px 0 18px}
+.bank-week{padding:16px;background:var(--cj-surface);border-radius:12px;margin:0 0 18px}
+.phone-store-content .bank-week h4{font-size:16px;margin:0 0 8px}
+.phone-store-content .bank-week p{font-size:15px;font-weight:650;font-variant-numeric:tabular-nums;margin:0 0 5px}
+.bank-week>small{font-size:12px}
+.career-dialog .phone-store-content>.bank-join{display:block;width:100%;border:0;border-radius:12px;background:var(--cj-ink);color:var(--cj-bg);min-height:48px;padding:12px 16px;font-size:14px;font-weight:650}
+.career-dialog .phone-store-content>[data-bank-leave]{width:100%;border:1px solid var(--cj-line);background:transparent;color:var(--cj-muted);min-height:44px;border-radius:12px;font-size:13px}
+.bank-moves{list-style:none;padding:0;margin:0}
+.bank-moves>li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--cj-line);font-size:13px;line-height:1.4}
+.bank-moves>li>span{min-width:0}.bank-moves small{display:block;font-size:12px;color:var(--cj-muted);margin-top:4px}
+.bank-moves strong{flex-shrink:0;text-align:right;font-size:15px;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bank-moves .bank-credit{color:var(--bank-credit)}.bank-moves .bank-debit{color:var(--bank-debit)}
+.phone-store-content .career-confirm{position:absolute;inset:auto 12px 74px;padding:22px;border:0;border-radius:16px;box-shadow:0 -16px 56px #0005;max-height:calc(100% - 110px)}
+.phone-store-content .career-confirm h3{font-size:21px;line-height:1.25;margin:0 0 14px}
+.phone-store-content .career-confirm p{font-size:14px;line-height:1.6;margin:0 0 20px}
+.phone-store-content .career-confirm>div:last-child{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.career-dialog .phone-store-content .career-confirm button{min-height:44px;padding:10px;border:0;background:var(--phone-state);color:var(--cj-ink);border-radius:10px;font-size:13px}
+.career-dialog .phone-store-content .career-confirm [data-bank-confirm]{background:var(--cj-ink);color:var(--cj-bg)}
+/* Touch focus never persists; keyboard focus stays neutral and visible. */
+.career-dialog .career-app.store-app button:focus:not(:focus-visible){outline:none;box-shadow:none}
+.career-dialog .career-app.store-app button:focus-visible{outline:2px solid var(--cj-muted);outline-offset:3px;box-shadow:none}
+@media(hover:hover) and (pointer:fine){.career-dialog .career-app.store-app .career-head button:hover{background:var(--phone-state)}.career-dialog .phone-store-content>.bank-join:hover,.career-dialog .phone-store-content .career-confirm [data-bank-confirm]:hover{background:var(--cj-ink);opacity:.85}}
+.career-dialog .career-app.store-app .bank-join:active,.career-dialog .phone-store-content .career-confirm [data-bank-confirm]:active{background:var(--cj-ink);opacity:.75}
+@media(max-width:600px){.phone-store-content{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}}

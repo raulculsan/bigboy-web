@@ -1,0 +1,97 @@
+/* Warm darkness, real club artwork and a single scroll-driven release journey. */
+html.app-update-required,html.app-update-required body{overflow:hidden!important}
+.app-update-gate{--u-bg:#100e0d;--u-text:#f4eee6;--u-muted:#c7bab0;position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--u-bg);color:var(--u-text);font-family:var(--ds-font,system-ui),sans-serif;overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;isolation:isolate}
+.app-update-gate::backdrop{background:#100e0d}
+.app-update-gate *{box-sizing:border-box}
+.app-update-gate button{appearance:none;color:var(--u-text);background:transparent;border:0;border-radius:4px;font:inherit;cursor:pointer;min-height:44px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:opacity .18s ease}
+.app-update-gate button:hover{opacity:.8}
+.app-update-gate button:active{opacity:.65}
+.app-update-gate :focus{outline:none}
+.app-update-gate.has-keyboard-focus :focus-visible{outline:2px solid #eee7df;outline-offset:4px}
+.app-update-gate button:disabled{opacity:.3;cursor:default}
+.app-update-gate svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.app-update-top,.app-update-bottom{position:absolute;z-index:5;left:max(24px,env(safe-area-inset-left));right:max(24px,env(safe-area-inset-right));display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:12px;letter-spacing:.025em}
+.app-update-top{top:max(14px,env(safe-area-inset-top));padding:0 8px;background:transparent}
+.app-update-top>span{font-weight:600}
+.app-update-top button{text-decoration:underline;text-underline-offset:5px;white-space:nowrap;padding:8px 0}
+.app-update-bottom{bottom:max(16px,env(safe-area-inset-bottom));color:var(--u-muted);font-variant-numeric:tabular-nums}
+.app-update-bottom>span{min-width:48px}
+.app-update-bottom button{display:grid;place-items:center;width:44px}
+.app-update-track{width:100px;height:1px;background:#f4eee633;overflow:hidden}
+.app-update-track i{display:block;width:100%;height:100%;background:var(--u-text);transform-origin:left;transition:transform .5s ease}
+.app-update-scroll{position:relative;height:100%;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;outline-offset:-5px!important}
+.app-update-scroll::-webkit-scrollbar{display:none}
+.app-update-notes{display:contents;margin:0;padding:0;list-style:none}
+.app-update-notes[hidden]{display:none}
+.app-update-scene{position:relative;min-height:100%;min-height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:flex-end;justify-content:center;padding:100px 28px 110px;isolation:isolate;list-style:none;overflow:hidden;overflow:clip}
+.app-update-scene::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,#100e0d15 10%,#100e0d00 27%,#100e0dbd 62%,#100e0d 100%);pointer-events:none}
+.app-update-copy{position:relative;width:min(100%,760px);z-index:2}
+.app-update-copy h1,.app-update-copy h2{position:relative;margin:0;color:var(--u-text);font:400 clamp(38px,8vw,88px)/1.1 Anton,sans-serif;letter-spacing:.085em;text-transform:uppercase;overflow-wrap:anywhere;text-wrap:balance}
+.app-update-copy .app-update-note-title{font-size:clamp(29px,5.8vw,60px);letter-spacing:.035em;line-height:1.2;max-width:20ch}
+.app-update-copy p{max-width:52ch;margin:22px 0 0;color:var(--u-muted);font-size:15px;line-height:1.65;overflow-wrap:anywhere}
+.app-update-copy [data-update-version]{letter-spacing:.2em;font-size:13px;color:var(--u-text)}
+.app-update-copy .app-update-message[hidden]{display:none}
+.app-update-echo::before,.app-update-echo::after{content:attr(data-echo);position:absolute;inset:0;pointer-events:none;opacity:0;color:inherit}
+.app-update-scene.is-visible .app-update-echo{animation:app-update-title-clarity 1.2s ease-out both}
+.app-update-scene.is-visible .app-update-echo::before{animation:app-update-echo-top 1.2s cubic-bezier(.22,.6,.3,1) both}
+.app-update-scene.is-visible .app-update-echo::after{animation:app-update-echo-bottom 1.2s cubic-bezier(.22,.6,.3,1) both}
+.app-update-discover{display:flex;align-items:center;gap:18px;margin:30px 0 0;padding:0;font-size:13px!important}
+.app-update-art{position:absolute;inset:-8%;z-index:-2;background-position:center;background-repeat:no-repeat;background-size:cover;transform:translate3d(0,var(--drift,0px),0) scale(var(--art-scale,1.12));will-change:auto}
+.app-update-art-chota{background-image:url('icons/mascot/tigreton.png');background-size:min(65vw,340px) auto;background-position:50% 26%;image-rendering:pixelated;filter:drop-shadow(0 24px 24px #0008)}
+.app-update-art-chat{background-image:url('icons/chat-backgrounds/golden-era-v2.webp');background-position:50% 22%}
+.app-update-art-trophies{background-image:url('icons/clubhouse/club-room-v1.webp');background-size:auto 260%;background-position:36% 11%}
+.app-update-art-west-coast{background-image:url('icons/chat-backgrounds/west-coast-v2.webp');background-position:50% 18%}
+.app-update-art-throne{background-image:url('icons/chat-backgrounds/aura-del-rey-v2.webp');background-position:50% 14%}
+.app-update-art-pirate{background-image:url('icons/chat-backgrounds/rey-pirata-v2.webp');background-position:50% 16%}
+.app-update-art-room{background-image:url('icons/clubhouse/club-room-v1.webp');background-position:50% 40%}
+.app-update-art-room-close{background-image:url('icons/clubhouse/club-room-v1.webp');background-size:auto 140%;background-position:75% 10%}
+.app-update-art-packs,.app-update-art-vice,.app-update-art-fullart,.app-update-art-retro,.app-update-art-objects{background-size:auto 49%;background-position:50% 20%;transform:translate3d(0,var(--drift,0px),0) scale(var(--art-scale,1.12)) rotate(var(--pack-turn,0deg));filter:drop-shadow(18px 28px 20px #0009)}
+.app-update-art-packs{--pack-mask:url('icons/cards/sobre-los-nuestros-recortado-v2.png');background-image:url('icons/cards/sobre-los-nuestros-recortado-v2.png');transform:translate3d(0,var(--drift,0px),0) scale(var(--art-scale,1.12)) rotate(calc(-9deg + var(--pack-turn,0deg)))}
+.app-update-art-vice{--pack-mask:url('icons/cards/sobre-tema-vice-city-v1.png');background-image:url('icons/cards/sobre-tema-vice-city-v1.png');transform:translate3d(0,var(--drift,0px),0) scale(var(--art-scale,1.12)) rotate(calc(7deg + var(--pack-turn,0deg)))}
+.app-update-art-fullart{--pack-mask:url('icons/cards/sobre-tema-full-art-v1.png');background-image:url('icons/cards/sobre-tema-full-art-v1.png')}
+.app-update-art-retro{--pack-mask:url('icons/cards/sobre-tema-retro-v1.png');background-image:url('icons/cards/sobre-tema-retro-v1.png');background-position:65% 18%}
+.app-update-scene .app-update-art-retro::after{mask-position:65% 18%;-webkit-mask-position:65% 18%}
+.app-update-scene .app-update-art-objects::after{mask-position:35% 18%;-webkit-mask-position:35% 18%}
+.app-update-art-objects{--pack-mask:url('icons/cards/sobre-tema-objects-v1.png');background-image:url('icons/cards/sobre-tema-objects-v1.png');background-position:35% 18%}
+.app-update-atmosphere{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.app-update-atmosphere canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.95;transform:translate3d(0,var(--dust-parallax,0px),0)}
+.app-update-rays{position:absolute;inset:-20% -15%;background:linear-gradient(99deg,transparent 12%,#ffe2b840 15%,#ffe4c026 18%,transparent 22%,transparent 38%,#f8ddb44d 41%,#ffe4c026 44%,transparent 49%,transparent 66%,#ffe2b838 69%,transparent 75%);filter:blur(9px);transform:rotate(12deg);animation:app-update-light 8s ease-in-out infinite alternate;opacity:.85}
+.app-update-mist{position:absolute;inset:-20% -40%;background:radial-gradient(ellipse at 25% 70%,#ccb39499,transparent 46%),radial-gradient(ellipse at 75% 42%,#b9a08480,transparent 42%);filter:blur(22px);opacity:calc(.15 + var(--cover-mist,1)*.6);animation:app-update-fog 12s ease-in-out infinite alternate}
+/* These broad, overlapping banks sweep at the actual scroll midpoint, never on a timer. */
+.app-update-transition-mist{position:absolute;inset:-25% -45%;opacity:var(--transition-fog,0);transform:translate3d(var(--fog-sweep,-18%),0,0);background:radial-gradient(ellipse at 35% 35%,#d9c3a7 0%,#c6ae92e8 25%,transparent 64%),radial-gradient(ellipse at 75% 65%,#d4bda0 0%,#b29a80e6 28%,transparent 66%);filter:blur(18px)}
+.app-update-transition-mist::before,.app-update-transition-mist::after{content:"";position:absolute;inset:-15%;background:radial-gradient(ellipse at 65% 30%,#e1cdb3eb,transparent 52%),radial-gradient(ellipse at 20% 75%,#b69b7ef5,transparent 58%)}
+.app-update-transition-mist::before{transform:translate3d(-9%,12%,0) rotate(-12deg)}
+.app-update-transition-mist::after{transform:translate3d(12%,-9%,0) rotate(18deg);opacity:.7}
+.app-update-scene.is-visible .app-update-art{will-change:transform}
+.app-update-cover::before{content:"";position:absolute;inset:0;z-index:-3;pointer-events:none;background:radial-gradient(ellipse at 50% 30%,#efc48866,transparent 43%);animation:app-update-halo 6s ease-in-out infinite alternate}
+.app-update-cover.is-visible .app-update-art-chota{animation:app-update-chota-reveal 2s ease-out both}
+.app-update-cover .app-update-art::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 30% 35%,#cfb497d9,transparent 42%),radial-gradient(ellipse at 75% 43%,#b79c7dbf,transparent 45%);opacity:calc(var(--cover-mist,1)*.65);transform:translate3d(var(--cover-parting,0%),0,0);animation:app-update-cover-clear 2.4s ease-out both}
+.app-update-art-packs::after,.app-update-art-vice::after,.app-update-art-fullart::after,.app-update-art-retro::after,.app-update-art-objects::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 38%,#fff1d366 48%,#fff5e699 50%,transparent 61%);background-size:250% 100%;background-position:100% 0;mask-image:var(--pack-mask);mask-size:auto 49%;mask-position:50% 20%;mask-repeat:no-repeat;-webkit-mask-image:var(--pack-mask);-webkit-mask-size:auto 49%;-webkit-mask-position:50% 20%;-webkit-mask-repeat:no-repeat;opacity:0;transform:translateX(-65%)}
+.app-update-scene.is-visible :is(.app-update-art-packs,.app-update-art-vice,.app-update-art-fullart,.app-update-art-retro,.app-update-art-objects)::after{animation:app-update-pack-sheen 2.4s .3s ease-in-out both}
+.app-update-finish::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 55% 25%,#f1cd9299,transparent 65%);opacity:.55}
+.app-update-finish.is-visible::before{animation:app-update-room-light 2.2s ease-out both}
+.app-update-actions{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:30px}
+.app-update-actions button{padding:15px 24px;font-weight:600;min-height:52px}
+.app-update-actions button:first-child{background:#f4eee6;color:#100e0d}
+.app-update-actions [data-update-recheck]{padding-left:0;color:var(--u-muted)}
+.app-update-copy .app-update-feedback{font-size:13px;margin-top:14px;min-height:22px;color:var(--u-text)}
+.app-update-feedback:empty{display:none}
+.app-update-steps{margin:24px 0 0;padding-left:20px;color:var(--u-muted);font-size:13px;line-height:1.8}
+.app-update-copy .app-update-minimum{font-size:11px;margin-top:20px;color:var(--u-muted)}
+.app-update-finish .app-update-art{opacity:.8}
+.app-update-finish.is-visible .app-update-art{animation:app-update-room-reveal 2.2s ease-out both}
+.app-update-scene:not(.is-visible) *,.app-update-scene:not(.is-visible)::before,.app-update-scene:not(.is-visible) *::after,.app-update-gate.is-paused *,.app-update-gate.is-paused *::before,.app-update-gate.is-paused *::after{animation-play-state:paused!important;will-change:auto!important}
+@keyframes app-update-fog{from{transform:translate3d(-6%,5%,0)}to{transform:translate3d(7%,-4%,0)}}
+@keyframes app-update-light{from{transform:translateX(-4%) rotate(12deg);opacity:.6}to{transform:translateX(5%) rotate(9deg);opacity:1}}
+@keyframes app-update-halo{from{opacity:.55}to{opacity:1}}
+@keyframes app-update-chota-reveal{from{opacity:0;filter:blur(14px) drop-shadow(0 24px 24px #0008)}to{opacity:1;filter:blur(0) drop-shadow(0 24px 24px #0008)}}
+@keyframes app-update-cover-clear{from{filter:blur(4px)}to{filter:blur(22px)}}
+@keyframes app-update-title-clarity{from{filter:blur(2px)}to{filter:blur(0)}}
+@keyframes app-update-echo-top{0%,12%{opacity:.5;transform:translate(-12px,-36px);filter:blur(2px)}65%{opacity:.3}100%{opacity:0;transform:translate(0,0);filter:blur(0)}}
+@keyframes app-update-echo-bottom{0%,12%{opacity:.45;transform:translate(14px,32px);filter:blur(2px)}65%{opacity:.3}100%{opacity:0;transform:translate(0,0);filter:blur(0)}}
+@keyframes app-update-pack-sheen{0%{opacity:0;transform:translateX(0);background-position:100% 0}35%,60%{opacity:.8}100%{opacity:0;transform:translateX(0);background-position:0% 0}}
+@keyframes app-update-room-reveal{from{opacity:.2}to{opacity:.8}}
+@keyframes app-update-room-light{from{opacity:0}to{opacity:.55}}
+@media(min-width:800px){.app-update-scene .app-update-art::after{mask-size:auto 65%;mask-position:80% 45%;-webkit-mask-size:auto 65%;-webkit-mask-position:80% 45%}.app-update-scene{padding-right:10vw;padding-left:10vw;align-items:center;justify-content:flex-start}.app-update-copy{width:55%}.app-update-art-chota{background-position:80% 45%;background-size:min(36vw,430px) auto}.app-update-art-packs,.app-update-art-vice,.app-update-art-fullart,.app-update-art-retro,.app-update-art-objects{background-position:80% 45%;background-size:auto 65%}.app-update-scene::after{background:linear-gradient(90deg,#100e0df5,#100e0d99 45%,#100e0d11)}.app-update-top,.app-update-bottom{left:5vw;right:5vw}}
+@media(max-height:650px){.app-update-scene{padding-top:90px;padding-bottom:85px}.app-update-copy h1{font-size:40px}.app-update-copy .app-update-note-title{font-size:30px}.app-update-art-chota{background-size:auto 42%;background-position:80% 25%}.app-update-copy p{margin-top:12px}.app-update-actions{margin-top:16px}.app-update-steps{margin-top:12px}}
+@media(prefers-reduced-motion:reduce){.app-update-gate *,.app-update-gate *::before,.app-update-gate *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.app-update-art{transform:none!important;will-change:auto}.app-update-echo::before,.app-update-echo::after,.app-update-cover .app-update-art::after,.app-update-transition-mist,.app-update-atmosphere canvas{display:none}.app-update-mist{opacity:.12}.app-update-rays{opacity:.65}.app-update-art-chota{opacity:1;filter:drop-shadow(0 24px 24px #0008)}.app-update-scroll{scroll-snap-type:y proximity}}

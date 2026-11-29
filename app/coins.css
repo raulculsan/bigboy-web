@@ -1,0 +1,29 @@
+/* BB currency: quiet brass engraving, neutral figures, independent of card rarity. */
+.bb-money{display:inline-flex;align-items:center;gap:.28em;vertical-align:baseline;white-space:nowrap;color:inherit;line-height:1.2;user-select:none;-webkit-user-select:none}
+.bb-money .bb-coin-mark{display:block;flex:0 0 auto;width:1.1em;height:1.1em;min-width:12px;min-height:12px;max-width:64px;max-height:64px;overflow:visible}
+.bb-money .bb-money-amount{display:inline-block;font:inherit;font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:-.025em;color:inherit}
+.bb-money .bb-money-unit{font-size:.78em;font-weight:400;letter-spacing:0;color:inherit;opacity:.7}
+.bb-money--wallet{gap:.35em}.bb-money--reward{font-size:1.35em;gap:.35em}
+.bb-coin-effects{position:fixed;inset:0;z-index:2147483000;pointer-events:none!important;overflow:hidden;contain:strict}
+.bb-coin-effects *{pointer-events:none!important}.bb-coin-delta{position:absolute;color:var(--ds-text,var(--text-primary,#333));background:var(--ds-raised,var(--surface-raised,#faf9f7));border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:6px;padding:3px 7px;font-size:12px;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bb-coin-particle{position:absolute;width:16px;height:16px}.bb-coin-particle svg{width:100%;height:100%}
+.profile-coin-balance>svg,.shop-wallet>strong>svg{display:none}.profile-coin-balance .bb-coin-mark{stroke:none}
+.coin-missions-mark>.bb-coin-mark{width:48px;height:48px;stroke:none}.coin-missions-mark{background:none!important;border:0!important;color:inherit!important}
+.coin-mission-reward strong .bb-money-unit{display:inline;font-size:.65em}.checkout-receipt .bb-money{justify-content:flex-end}
+@media(prefers-reduced-motion:reduce){.bb-coin-effects{display:none!important}}
+html[data-motion-quality="low"] .bb-coin-effects{display:none!important}
+/* Retire the earlier coin dots and currency tint; brass belongs to the seal only. */
+.profile-coin-balance{color:var(--ds-text,var(--text-primary,#fff));background:var(--ds-raised,#2c2c2e);border-color:transparent}
+#bannerShopDialog .shop-wallet strong,#bannerShopDialog .shop-price{color:var(--shop-text,var(--ds-text,#fff))}
+#bannerShopDialog .shop-wallet .bb-coin-mark,.profile-coin-balance .bb-coin-mark{display:block;fill:none;stroke:none;stroke-width:1}
+#bannerShopDialog .shop-wallet .bb-money-amount{display:inline-block;font:inherit;font-weight:650}
+.eco-price::before{content:none}
+.coin-mission-reward .bb-money{flex-wrap:wrap;justify-content:flex-end;max-width:145px;white-space:normal}
+.coin-mission-reward .bb-money-unit{flex-basis:100%;text-align:right}
+.coin-mission-reward .bb-money-amount{font-size:inherit}
+.bb-money--wallet{padding:2px 0}
+.bb-money--reward .bb-coin-mark{width:1.35em;height:1.35em}
+.chd-reward{background:var(--ds-raised,#2c2c2e);color:var(--ds-text,#fff);border:0;box-shadow:none;animation-duration:900ms;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.chd-reward{animation:none}}
+html[data-motion-quality="low"] .chd-reward{animation:none}
+.bb-coin-prize-wallet{padding:10px 14px;border-radius:12px;background:var(--ds-raised,#2c2c2e);color:var(--ds-text,#fff);font-size:16px;pointer-events:none}

@@ -1,0 +1,15 @@
+/* Automatic outage screen: same look as the login, shown only while the server is down. */
+#clubOutage{position:fixed;inset:0;z-index:2147483646;display:none;flex-direction:column;align-items:center;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#100e0d;color:#f4eee6;font-family:var(--ds-font,-apple-system,system-ui,sans-serif);text-align:left;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#clubOutage.is-shown{display:flex}
+#clubOutage .outage-gaze{position:relative;flex:none;width:100%;height:clamp(150px,34vh,360px);margin-top:0;overflow:hidden}
+#clubOutage .outage-gaze img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 48%;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 34%,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 34%,#000 62%,transparent 100%);filter:saturate(.75) brightness(.85);animation:outage-in 1.6s cubic-bezier(.16,1,.3,1) both}
+#clubOutage .outage-copy{flex:none;width:min(100% - 48px,390px);display:grid;gap:12px}
+#clubOutage h1{margin:0;font:400 clamp(28px,7.9vw,38px)/1.15 Anton,sans-serif;letter-spacing:.015em;text-transform:uppercase}
+#clubOutage p{margin:0;color:#c7bab0;font-size:15px;line-height:1.5}
+#clubOutage button{margin-top:14px;min-height:52px;border:0;border-radius:14px;background:#f4eee6;color:#171412;font:600 16px/1 var(--ds-font,system-ui),system-ui,sans-serif;cursor:pointer}
+#clubOutage button:disabled{opacity:.6}
+#clubOutage button:focus{outline:none}#clubOutage button:focus-visible{outline:2px solid #e4e4e7;outline-offset:3px}
+#clubOutage [data-outage-status]{min-height:20px;color:#8f857c;font-size:13px}
+#clubOutage .outage-foot{flex:none;margin-top:auto;padding:14px 0 max(16px,env(safe-area-inset-bottom));color:#8f857c;font-size:12px}
+@keyframes outage-in{from{opacity:0;filter:blur(6px) saturate(.75) brightness(.85)}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#clubOutage .outage-gaze img{animation:none}}

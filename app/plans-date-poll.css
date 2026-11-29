@@ -1,0 +1,25 @@
+.plan-date-editor,.plan-date-poll{min-width:0;margin-block:16px;color:inherit}
+.plan-date-editor[hidden],.plan-date-editor [hidden]{display:none!important}
+.plan-date-toggle{display:flex!important;align-items:center;gap:12px;min-height:44px}
+.plan-date-toggle input{width:22px!important;height:22px;accent-color:#737373}
+.plan-date-editor p,.plan-date-poll p{font-size:14px;line-height:1.45;color:var(--bb2-secondary,#85858a)}
+.plan-date-input{display:flex;align-items:end;gap:8px;min-width:0;margin-block:12px}
+.plan-date-input label{min-width:0;flex:1}
+.plan-date-input input{min-width:0;width:100%;font-size:16px;box-sizing:border-box}
+.plan-date-input button{flex:none;min-height:44px}
+.plan-date-options{display:grid;gap:12px}
+.plan-date-option{min-width:0;padding-block:8px;border-bottom:1px solid var(--bb2-line,#7775)}
+.plan-date-option button{color:inherit;white-space:normal;overflow-wrap:anywhere;min-height:44px;max-width:100%;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.plan-date-option [data-plan-date-vote]{display:flex;flex-direction:column;align-items:start;gap:6px;width:100%;padding:12px;text-align:left;border:0;border-radius:12px;background:var(--bb2-raised,#7771);font:inherit}
+.plan-date-option [data-plan-date-vote][aria-pressed=true]{background:var(--bb2-raised,#7773);font-weight:600}
+.plan-date-option strong{font-size:13px}
+.plan-date-voters{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.plan-date-voters>span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;overflow:hidden;background:#7773;font-size:13px}
+.plan-date-voters .avatar,.plan-date-voters img{width:28px;height:28px;object-fit:cover}
+.plan-date-option button:focus-visible,.plan-date-editor button:focus-visible,.plan-date-editor input:focus-visible{outline:2px solid #8e8e93;outline-offset:3px}
+.plan-date-option button:focus:not(:focus-visible),.plan-date-editor button:focus:not(:focus-visible){outline:none;box-shadow:none}
+
+/* «Elegir este día» is a real button (Gemini review). */
+.plan-date-choose{min-height:44px;margin-top:8px;padding:10px 16px;border:1px solid #ffffff2e;border-radius:12px;background:#ffffff12;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+body.light .plan-date-choose{border-color:#16203026;background:#16203010}
+.plan-date-choose:focus-visible{outline:2px solid #9aa1ab;outline-offset:2px}

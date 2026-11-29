@@ -1,0 +1,100 @@
+/* La mirada del Chota: a complete horizontal band above the single-viewport form. */
+html.login-viewport, html.login-viewport body { overflow: hidden; overscroll-behavior: none; }
+#loginScreen.bb-login {
+  --login-ink: #f4eee6;
+  --login-muted: #c7bab0;
+  --login-bottom: max(16px, env(safe-area-inset-bottom));
+  position: fixed; inset: auto 0 auto; top: var(--login-viewport-top, 0px);
+  width: 100%; height: 100vh; height: var(--login-viewport-height, 100dvh);
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  padding: max(12px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) var(--login-bottom) max(24px, env(safe-area-inset-left));
+  overflow: hidden; overscroll-behavior: none; background: #100e0d; color: var(--login-ink);
+  user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+}
+#loginScreen *, #loginScreen *::before, #loginScreen *::after { box-sizing: border-box; }
+/* The gaze opens the screen from the very top edge; the form follows right under it and any spare room stays at the bottom. */
+#loginScreen .bb-login-gaze { position: relative; z-index: 0; flex: none; display: grid; align-items: end; width: 100vw; margin-top: calc(-1 * max(12px, env(safe-area-inset-top))); overflow: hidden; pointer-events: none; }
+/* Blend the artwork’s black into the warm screen without altering its brighter pixels. */
+#loginScreen .bb-login-gaze { mix-blend-mode: lighten; }
+/* Contain preserves both eyes on phones, wide screens and above a virtual keyboard. */
+#loginScreen .bb-login-gaze img { display: block; width: 145%; margin-left: -22.5%; height: auto; max-height: 100%; object-fit: contain; object-position: 50% 100%; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 34%, #000 62%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 34%, #000 62%, transparent 100%); animation: login-gaze-arrive 1.8s cubic-bezier(.16,1,.3,1) both; }
+#loginScreen .bb-login-gaze::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #100e0d 0%, #100e0d00 12%); }
+#loginScreen .bb-login-atmosphere { position: absolute; z-index: 1; inset: 0 0 auto; height: min(55%, var(--login-art-height, 100dvh)); overflow: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(180deg, #000 0, #000 62%, transparent 100%); mask-image: linear-gradient(180deg, #000 0, #000 62%, transparent 100%); }
+#loginScreen .app-update-rays { opacity: .22; animation-duration: 14s; }
+#loginScreen .app-update-mist { opacity: .13; animation-duration: 18s; }
+#loginScreen .bb-login-dust { position: absolute; inset: -12%; opacity: .4; background: radial-gradient(circle at 15% 17%, #f7dcb9 0 1px, transparent 2px), radial-gradient(circle at 67% 13%, #f7dcb9 0 1px, transparent 2px), radial-gradient(circle at 88% 35%, #f7dcb9 0 1px, transparent 2px), radial-gradient(circle at 34% 36%, #f7dcb9 0 .7px, transparent 1.8px), radial-gradient(circle at 9% 66%, #f7dcb9 0 .8px, transparent 2px), radial-gradient(circle at 75% 72%, #f7dcb9 0 .7px, transparent 1.8px), radial-gradient(circle at 44% 90%, #f7dcb9 0 1px, transparent 2px); animation: app-update-fog 20s ease-in-out infinite alternate; }
+#loginScreen .bb-login-shell { position: relative; z-index: 2; display: grid; flex: none; gap: clamp(18px, 3dvh, 28px); width: min(100%, 390px); margin: 0; }
+#loginScreen .bb-login-hero { display: block; text-align: left; }
+#loginScreen .bb-login-hero h1 { position: relative; margin: 0 0 8px; color: var(--login-ink); font: 400 clamp(28px, 7.9vw, 38px)/1.18 Anton, sans-serif; letter-spacing: .015em; text-transform: uppercase; white-space: nowrap; }
+#loginScreen .bb-login-hero p { margin: 0; color: var(--login-muted); font-size: 14px; line-height: 1.4; }
+#loginScreen .app-update-echo { animation: app-update-title-clarity 1.2s ease-out both; }
+#loginScreen .app-update-echo::before { animation: app-update-echo-top 1.2s cubic-bezier(.22,.6,.3,1) both; }
+#loginScreen .app-update-echo::after { animation: app-update-echo-bottom 1.2s cubic-bezier(.22,.6,.3,1) both; }
+#loginScreen .bb-login-form { gap: 10px; }
+#loginScreen .bb-field { min-height: 48px; border-radius: 12px; background: #292522; transition: background .18s; }
+#loginScreen .bb-field input { height: 48px; border-radius: 12px; color: var(--login-ink); caret-color: var(--login-ink); font-size: 16px; user-select: text; -webkit-user-select: text; }
+#loginScreen .bb-field input::placeholder { color: var(--login-muted); opacity: 1; }
+#loginScreen .bb-field input::selection { background: #dedede; color: #171717; }
+#loginScreen .bb-field-icon, #loginScreen .bb-field-action { color: var(--login-muted); stroke: currentColor; }
+#loginScreen .bb-field:focus-within { background: #323232; box-shadow: none; }
+#loginScreen .bb-field-action { border-radius: 8px; }
+#loginScreen button { touch-action: manipulation; }
+#loginScreen button:focus { outline: none; }
+#loginScreen.has-keyboard-focus button:focus-visible { outline: 2px solid #e5e5e5; outline-offset: 3px; }
+#loginScreen.has-keyboard-focus .bb-field:focus-within { outline: 2px solid #e5e5e5; outline-offset: 2px; }
+#loginScreen .bb-login-form > [data-account-recover] { min-height: 32px; margin: -4px 0 0; padding: 4px 0; color: var(--login-muted); font-size: 12px; }
+#loginScreen .login-submit { min-height: 48px; margin: 0; border-radius: 12px; background: var(--login-ink); color: #171412; box-shadow: none; font-size: 16px; }
+#loginScreen .login-submit:disabled { opacity: .55; cursor: wait; }
+#loginScreen .bb-login-divider { margin: 4px 0 0; color: var(--login-muted); font-size: 12px; }
+#loginScreen .bb-login-divider::before, #loginScreen .bb-login-divider::after { background: #655b52; }
+#loginScreen .account-request-link { min-height: 44px; border-radius: 12px; background: #292522; color: var(--login-ink); font-size: 14px; }
+#loginScreen .persistent-session-label { margin: 0; color: var(--login-muted); font-size: 11px; line-height: 1.4; }
+#loginScreen .offline-album-access { min-height: 44px; margin: 0; padding: 6px 10px; border: 1px solid #655b52; border-radius: 12px; background: #292522; color: var(--login-ink); }
+#loginScreen .offline-album-access small { color: var(--login-muted); }
+#loginScreen [hidden] { display: none !important; }
+#loginScreen .login-error { max-height: 58px; overflow: auto; margin: 0; padding: 8px 12px; font-size: 12px; line-height: 1.35; }
+@media (hover: hover) { #loginScreen button:hover { filter: brightness(1.12); } }
+/* Height, rather than device name, budgets the artwork around the real form. */
+@media (max-height: 700px) {
+  #loginScreen.bb-login { --login-bottom: max(12px, env(safe-area-inset-bottom)); }
+  #loginScreen .bb-login-shell { gap: 16px; }
+  #loginScreen .bb-login-form { gap: 8px; }
+  #loginScreen .bb-login-hero h1 { font-size: clamp(27px, 7.5vw, 34px); }
+  #loginScreen .bb-login-hero p { font-size: 13px; }
+}
+@media (min-width: 700px) and (min-height: 600px) {
+  #loginScreen .bb-login-shell { gap: 20px; }
+}
+/* Compress only the art and secondary actions while the keyboard owns the space. */
+#loginScreen.is-editing .bb-login-gaze,
+#loginScreen.is-editing .bb-login-atmosphere { height: min(25%, var(--login-art-height, 100dvh)); }
+#loginScreen.is-editing .bb-login-shell { gap: 12px; }
+#loginScreen.is-editing .bb-login-hero p,
+#loginScreen.is-editing .bb-login-divider,
+#loginScreen.is-editing .account-request-link,
+#loginScreen.is-editing .persistent-session-label,
+#loginScreen.is-editing .offline-album-access { display: none; }
+#loginScreen.is-editing .bb-login-hero h1 { font-size: 28px; margin: 0; }
+@media (max-height: 480px) {
+  #loginScreen.bb-login { padding-top: 8px; --login-bottom: 8px; }
+  #loginScreen .bb-login-shell { gap: 8px; }
+  #loginScreen .bb-login-hero h1 { font-size: 27px; margin-bottom: 0; }
+  #loginScreen .bb-login-hero p, #loginScreen .persistent-session-label { display: none; }
+  #loginScreen .bb-login-form { gap: 6px; }
+  #loginScreen .bb-login-divider { margin: 0; }
+}
+#loginScreen.motion-paused *, #loginScreen.motion-paused *::before, #loginScreen.motion-paused *::after,
+#loginScreen.login-hidden *, #loginScreen.login-hidden *::before, #loginScreen.login-hidden *::after { animation-play-state: paused !important; }
+@keyframes login-gaze-arrive { from { opacity: 0; filter: blur(6px); transform: scale(.985); } to { opacity: 1; filter: blur(0); transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  #loginScreen *, #loginScreen *::before, #loginScreen *::after { animation: none !important; transition: none !important; }
+  #loginScreen .app-update-echo::before, #loginScreen .app-update-echo::after { display: none; }
+}
+
+/* Legal links stay pinned to the very bottom; the spare room sits above them. */
+#loginScreen .bb-login-legal { position: relative; z-index: 2; flex: none; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 8px; width: min(100%, 390px); margin-top: auto; padding-top: 14px; color: #8f857c; font-size: 12px; line-height: 1.4; }
+#loginScreen .bb-login-legal a { display: inline-flex; align-items: center; min-height: 32px; color: #c7bab0; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+#loginScreen .bb-login-legal a:focus { outline: none; }
+#loginScreen .bb-login-legal a:focus-visible { outline: 2px solid #e4e4e7; outline-offset: 2px; border-radius: 4px; }
+#loginScreen.is-editing .bb-login-legal { display: none; }
+@media (max-height: 480px) { #loginScreen .bb-login-legal { display: none; } }

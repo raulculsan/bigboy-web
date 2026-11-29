@@ -1,0 +1,24 @@
+/* Pixel props deliberately use a quiet slate, paper and eucalyptus palette. */
+.chota-career-scene{position:relative;width:100%;aspect-ratio:192/112;overflow:hidden;border-radius:14px;background:#e0e6e3;isolation:isolate;user-select:none;-webkit-user-select:none;pointer-events:none}
+.career-scene-back,.career-scene-props{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.career-scene-actor{position:absolute;left:10%;bottom:9%;display:block;background-repeat:no-repeat;image-rendering:pixelated;z-index:1}
+.career-scene-props{z-index:2}
+.career-letter-page{transform:translateY(10px);animation:career-open-letter 5s steps(3,end) infinite}
+.career-pay-coin{animation:career-payday 3.8s steps(4,end) infinite;transform-origin:138px 58px}
+@keyframes career-open-letter{0%,15%,100%{transform:translateY(10px)}35%,75%{transform:translateY(-3px)}}
+@keyframes career-payday{0%,100%{transform:translateY(8px);opacity:.5}35%,70%{transform:translateY(-3px);opacity:1}}
+.chota-career-scene.is-still *{animation:none!important}
+.tigreton-sprite.has-career-scene>.tigreton-character,.tigreton-sprite.has-career-scene>.tigreton-shadow,.tigreton-sprite.has-career-scene>.tigreton-sleep-mark{visibility:hidden!important}
+/* In the room the scene has no card behind it, in light and dark themes alike. */
+.tigreton-sprite.has-career-scene>.chota-career-scene{position:absolute;inset:-20% -40%;width:180%;height:140%;aspect-ratio:auto;overflow:visible;background:transparent!important;border-radius:0}
+.tigreton-sprite.has-career-scene .career-scene-back{display:none}
+.tigreton-sprite.has-career-scene .career-scene-actor{left:9%;bottom:2%}
+.is-career-active .chota-character-row{transform:none!important;animation:none!important}
+[data-theme="dark"] .chota-career-scene{background:#283632}
+[data-theme="dark"] .career-scene-back{opacity:.65}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .chota-career-scene{background:#283632}}
+@media(prefers-reduced-motion:reduce){.chota-career-scene *{animation:none!important}}
+[data-motion-quality="low"] .chota-career-scene *{animation:none!important}
+
+.career-promotion-ribbon{position:absolute;z-index:3;left:50%;top:10%;transform:translateX(-50%);padding:5px 13px;background:#476d65;color:#f1f3ed;border:2px solid #29333e;font:700 12px/1.2 system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;animation:career-promotion 2.8s ease-in-out infinite}
+@keyframes career-promotion{0%,100%{opacity:.85}50%{opacity:1}}
