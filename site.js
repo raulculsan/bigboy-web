@@ -90,7 +90,7 @@
   // ---------------------------------------------------------------- home
   function renderHome() {
     const latest = $('[data-latest]');
-    if (latest) { const recent = allFotos().slice(0, 5); latest.replaceChildren(...(recent.length ? recent.map(f => slot(f)) : [nothing('Todavía no hay fotos.')])); }
+    if (latest) { const recent = allFotos().slice(0, 5); latest.replaceChildren(...(recent.length ? recent.map(f => slot(f, f.alto ? `1 / ${f.alto}` : '')) : [nothing('Todavía no hay fotos.')])); }
     const n = (count, one, many) => `${count} ${count === 1 ? one : many}`;
     const counts = {moda: n(allLooks().length, 'look', 'looks'), ocio: n(allPlanes().length, 'plan', 'planes'), fotos: n(allFotos().length, 'foto', 'fotos'), sitios: n(allSitios().length, 'sitio', 'sitios')};
     for (const c of $$('[data-count]')) c.textContent = counts[c.dataset.count] || '';
@@ -195,7 +195,20 @@
 
   // ---------------------------------------------------------------- fotos
   const viewer = $('.viewer');
-  if (viewer) { $('[data-viewer-close]', viewer).addEventListener('click', () => viewer.close()); viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); }); }
+  if (viewer) { viewer.addEventListener('close', () => $('audio', viewer)?.pause()); $('[data-viewer-close]', viewer).addEventListener('click', () => viewer.close()); viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); }); }
+  // Instagram does not give other sites the music of a photo. The post names its song («🎵 Artista - Canción»)
+  // and the sync finds Apple Music's 30-second preview, which plays only when asked.
+  const ICON = {play: 'M8 5v14l11-7z', pause: 'M7 5h4v14H7zM13 5h4v14h-4z'};
+  const song = m => {
+    const name = el('span', {className: 'song-name'}, [el('b', {textContent: m.titulo}), m.artista || '']);
+    if (!m.escucha) return el('span', {className: 'song'}, ['♪', name]);
+    const audio = el('audio', {src: m.escucha, preload: 'none'}), button = el('button', {type: 'button', className: 'song-play'});
+    const paint = () => { button.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="${audio.paused ? ICON.play : ICON.pause}"/></svg>`; button.setAttribute('aria-label', `${audio.paused ? 'Escuchar' : 'Parar'} ${m.titulo}`); };
+    for (const e of ['play', 'pause', 'ended']) audio.addEventListener(e, paint);
+    button.addEventListener('click', () => { if (audio.paused) audio.play().catch(paint); else audio.pause(); });
+    paint();
+    return el('span', {className: 'song'}, [button, name, el('a', {href: m.enlace, target: '_blank', rel: 'noopener', textContent: 'Apple Music'}), audio]);
+  };
   function renderFotos() {
     const masonry = $('[data-fotos]'), rolls = $('[data-carretes]');
     if (!masonry || !rolls) return;
@@ -203,13 +216,13 @@
     if (!list.length) { rolls.replaceChildren(); masonry.replaceChildren(nothing('Todavía no hay fotos.')); return; }
     chips(rolls, ['Todas', ...new Set(list.map(f => f.carrete))], 'fotos', renderFotos);
     masonry.replaceChildren(...list.filter(f => filters.fotos === 'Todas' || f.carrete === filters.fotos).map(f => {
-      const b = el('button', {type: 'button'}, [slot(f, `1 / ${f.alto}`)]);
+      const b = el('button', {type: 'button'}, [slot(f, `1 / ${f.alto}`), f.musica ? el('span', {className: 'song-tag', textContent: `♪ ${f.musica.titulo}${f.musica.artista ? ` · ${f.musica.artista}` : ''}`}) : null]);
       b.setAttribute('aria-label', `Ver ${f.label}, carrete ${f.carrete}`);
       b.addEventListener('click', () => {
         if (!viewer) return;
         $('[data-viewer-slot]', viewer).replaceChildren(slot(f));
         $('[data-viewer-cap]', viewer).replaceChildren(...(f.enlace
-          ? [f.texto ? el('span', {className: 'viewer-text', textContent: f.texto}) : '', el('a', {href: f.enlace, target: '_blank', rel: 'noopener', textContent: f.video ? 'Ver el vídeo en Instagram' : 'Ver en Instagram'})]
+          ? [f.musica ? song(f.musica) : '', f.texto ? el('span', {className: 'viewer-text', textContent: f.texto}) : '', el('a', {href: f.enlace, target: '_blank', rel: 'noopener', textContent: f.video ? 'Ver el vídeo en Instagram' : 'Ver en Instagram'})]
           : [`${f.label} · ${f.carrete}`, tools(f) || '']));
         viewer.showModal();
       });

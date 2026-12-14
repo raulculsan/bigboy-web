@@ -114,9 +114,11 @@ html { -webkit-tap-highlight-color: transparent; }
   .index a:hover .index-name { transform: translateX(14px); }
 }
 
-.strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(62%, 1fr); gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
-.strip .slot { aspect-ratio: 3 / 4; scroll-snap-align: start; }
-@media (min-width: 760px) { .strip { grid-auto-flow: row; grid-template-columns: 2fr 1fr 1fr; overflow: visible; } .strip .slot:first-child { grid-row: span 2; aspect-ratio: auto; } }
+/* every photo whole, in its own proportions: nothing runs off the screen */
+.strip { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 10px; }
+.strip .slot { aspect-ratio: 3 / 4; }
+.strip .slot:first-child { grid-column: span 2; }
+@media (min-width: 760px) { .strip { grid-template-columns: 2fr 1fr 1fr; } .strip .slot:first-child { grid-column: auto; grid-row: span 2; } }
 
 .ig { display: grid; gap: 12px; justify-items: start; }
 .ig a { max-width: 100%; font-size: clamp(20px, 6.4vw, 96px); white-space: nowrap; }
@@ -159,10 +161,18 @@ html { -webkit-tap-highlight-color: transparent; }
 @media (min-width: 900px) { .masonry { columns: 4 220px; column-gap: 14px; } }
 .masonry button { display: block; width: 100%; margin: 0 0 10px; padding: 0; border: 0; background: none; cursor: zoom-in; break-inside: avoid; }
 .masonry .slot { width: 100%; }
-.viewer { width: min(92vw, 1100px); max-height: 92vh; padding: 0; border: 0; background: transparent; }
+.viewer { width: fit-content; max-width: min(92vw, 1100px); max-height: 94dvh; padding: 0; border: 0; background: transparent; }
 .viewer::backdrop { background: #0f0f0fe6; }
 .viewer-body { display: grid; gap: 10px; color: var(--ground); }
-.viewer .slot { aspect-ratio: 4 / 3; background: #2a2a28; }
+.viewer .slot { background: none; }
+.viewer .slot img { width: auto; height: auto; max-width: 100%; max-height: calc(94dvh - 210px); margin: 0 auto; object-fit: contain; }
+.viewer:has(.song) .slot img { max-height: calc(94dvh - 270px); }
+/* the song of an Instagram photo: 30 s of it, from Apple Music */
+.song { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; padding: 8px 0; color: inherit; font: 15px/1.3 Archivo, sans-serif; letter-spacing: 0; text-transform: none; }
+.song-play { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid currentColor; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.song-play:active { opacity: .7; }
+.song-name { min-width: 0; overflow-wrap: anywhere; } .song-name b { display: block; font-weight: 650; }
+.song-tag { display: block; padding: 6px 2px 0; text-align: left; color: var(--ink-2); font: 13px/1.3 Archivo, sans-serif; overflow-wrap: anywhere; }
 .viewer-close { justify-self: end; min-height: 40px; border: 0; background: none; color: var(--ground); font: inherit; cursor: pointer; }
 
 /* ---------- sitios ---------- */
