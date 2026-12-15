@@ -1320,6 +1320,8 @@
   }
 
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const POSTCARD = new URLSearchParams(location.search).has('tarjeta');
+  if (POSTCARD) document.documentElement.classList.add('is-tarjeta');
   const startZoom = () => (box.clientWidth < 700 ? 14.9 : 15.3);
 
   // The hour in Madrid, as in the game's map.
@@ -1337,7 +1339,38 @@
     const point = list.find(p => p.kind === 'sitio' && p.data.resenas.some(same));
     if (!point) return;
     linked = '';
+    if (POSTCARD) { postcard(point.data, point.data.resenas.find(same) || point.data.resenas[0]); return; }
     openVenue(point.data);
+  }
+  // mapa.html?tarjeta#sitio-<id>: the picture a shared review shows in a chat (1200 × 630). The review on the left,
+  // the place on the map on the right with its building in our colour. .github/tarjetas.mjs takes it once
+  // <html data-tarjeta="lista">.
+  function postcard(place, r) {
+    if (!ready) { setTimeout(() => postcard(place, r), 200); return; }
+    const {el, stars, mark} = site, photo = (r.fotos || [])[0] || place.fotos[0];
+    stage.append(el('aside', {className: 'postcard'}, [
+      photo ? el('img', {className: 'postcard-photo', src: photo, alt: ''}) : null,
+      el('div', {className: 'postcard-body'}, [
+        el('p', {className: 'postcard-kind micro', textContent: [place.tipo, place.zona].filter(Boolean).join(' · ')}),
+        el('p', {className: 'postcard-name wide', textContent: place.nombre}),
+        el('div', {className: 'postcard-score'}, [el('p', {className: 'postcard-mark wide', textContent: mark(r.estrellas)}), stars(r.estrellas)]),
+        el('blockquote', {className: 'postcard-says', textContent: r.dice}),
+        el('p', {className: 'postcard-who', textContent: r.quien || 'El club'}),
+        el('img', {className: 'postcard-logo', src: 'img/bbr-logo-blanco.png', alt: 'Big Boy Rules'}),
+      ]),
+    ]));
+    for (const m of markers) if (m.spot !== spot(place)) m.remove();
+    map.resize();
+    paintOpen(place, 'sitio');
+    map.jumpTo({center: [+place.lng, +place.lat], zoom: 17.5, pitch: 60, bearing: -28, padding: {top: 70, right: 0, bottom: 0, left: 460}});
+    // Words are never cut: the name gets smaller until its longest word fits.
+    const fit = () => { const name = stage.querySelector('.postcard-name'); for (let size = 46; size > 20 && name.scrollWidth > name.clientWidth + 1; size -= 2) name.style.fontSize = `${size - 2}px`; };
+    const pictures = () => document.fonts.ready.then(fit).then(() => Promise.all([...stage.querySelectorAll('.postcard img')].map(img => img.decode().catch(() => {}))));
+    map.once('idle', () => {
+      findOurs(); if (!found.some(f => f.properties.k === spot(place))) paintOpen(place, 'sitio', true);
+      map.once('idle', () => pictures().then(() => setTimeout(() => { document.documentElement.dataset.tarjeta = 'lista'; }, 800)));
+      map.triggerRepaint();
+    });
   }
   site.renderMapa = paint;
 

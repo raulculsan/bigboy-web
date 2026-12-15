@@ -1,6 +1,7 @@
-# Keeps one share page per review (r/<name>-<id>.html) with its photo and mark, so a shared link
-# shows the review in WhatsApp and the like. Every 10 minutes it reads the public reviews and commits
-# only when something changed, which republishes GitHub Pages. No secrets: it reads app/config.js.
+# Keeps one share page per review (r/<name>-<id>.html) for WhatsApp and the like, with a picture of
+# the review beside its place on the map (r/*.jpg). Every 10 minutes it reads the public reviews,
+# takes the pictures still missing with a headless Chrome over this same site, and commits only when
+# something changed, which republishes GitHub Pages. No secrets: it reads app/config.js.
 name: Reseñas para compartir
 
 on:
@@ -18,14 +19,29 @@ concurrency:
 jobs:
   pages:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
       - name: Hacer las páginas
+        env:
+          FALTAN: ${{ runner.temp }}/faltan.json
         run: node .github/resenas.mjs
+      - name: Hacer las imágenes que falten
+        continue-on-error: true
+        env:
+          FALTAN: ${{ runner.temp }}/faltan.json
+          PW_DIR: ${{ runner.temp }}/pw
+        run: |
+          [ "$(cat "$FALTAN")" != "[]" ] || exit 0
+          npm install --silent --no-save --prefix "$PW_DIR" playwright@1.66.0
+          (cd "$PW_DIR" && npx playwright install --with-deps chromium >/dev/null)
+          python3 -m http.server 8080 --bind 127.0.0.1 >/dev/null 2>&1 &
+          sleep 1
+          node .github/tarjetas.mjs "$FALTAN"
+          node .github/resenas.mjs
       - name: Publicar cambios
         run: |
           git add r
