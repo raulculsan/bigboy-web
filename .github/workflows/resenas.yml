@@ -7,6 +7,7 @@ name: Reseñas para compartir
 on:
   schedule:
     - cron: '*/10 * * * *'
+  # Also started at once by supabase/functions/resena-aviso when a review is published.
   workflow_dispatch:
 
 permissions:
@@ -36,8 +37,8 @@ jobs:
           PW_DIR: ${{ runner.temp }}/pw
         run: |
           [ "$(cat "$FALTAN")" != "[]" ] || exit 0
-          npm install --silent --no-save --prefix "$PW_DIR" playwright@1.66.0
-          (cd "$PW_DIR" && npx playwright install --with-deps chromium >/dev/null)
+          # The runner already has Google Chrome: only the small driver is installed.
+          npm install --silent --no-save --prefix "$PW_DIR" playwright-core@1.66.0
           python3 -m http.server 8080 --bind 127.0.0.1 >/dev/null 2>&1 &
           sleep 1
           node .github/tarjetas.mjs "$FALTAN"

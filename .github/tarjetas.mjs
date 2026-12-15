@@ -6,11 +6,11 @@
 import {readFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 
-const {chromium} = createRequire(`${process.env.PW_DIR || process.cwd()}/`)('playwright');
+const {chromium} = createRequire(`${process.env.PW_DIR || process.cwd()}/`)('playwright-core');
 const base = process.env.BASE || 'http://localhost:8080';
 const list = JSON.parse(await readFile(process.argv[2], 'utf8'));
 // No graphics card on the runner: the map is drawn by the processor (SwiftShader).
-const browser = await chromium.launch({args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']});
+const browser = await chromium.launch({channel: 'chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']});
 const page = await browser.newPage({viewport: {width: 1200, height: 630}, deviceScaleFactor: 1, reducedMotion: 'reduce'});
 let made = 0;
 for (const [i, {file, key}] of list.entries()) {

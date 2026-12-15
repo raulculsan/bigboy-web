@@ -46,6 +46,7 @@
       if (!confirm('¿Borrar esto de la web? No se puede deshacer.')) return;
       const {error} = await db.from(entry.table).delete().eq('id', entry.id);
       if (error) { alert('No se pudo borrar. Inténtalo de nuevo.'); return; }
+      if (entry.table === 'site_spots') tellReviews(true);
       const files = [].concat(entry.fotos || [], entry.foto || []).map(u => String(u).split('/site-media/')[1]).filter(Boolean);
       if (files.length) db.storage.from('site-media').remove(files).catch(() => {});
       $('.viewer')?.open && $('.viewer').close();
@@ -331,6 +332,14 @@
     return {node: el('div', {className: 'field place-field'}, [el('span', {className: 'micro', textContent: 'En el mapa'}), query, results, chosen, el('small', {textContent: hint})]), get: () => picked};
   };
 
+  // A review changed: the share pages and their map pictures are made again at once
+  // (supabase/functions/resena-aviso). Nobody waits for it; if it fails, the 10-minute round does it.
+  async function tellReviews(borrada = false) {
+    const {data: {session}} = await db.auth.getSession();
+    fetch(`${config.supabaseUrl}/functions/v1/resena-aviso`, {method: 'POST', keepalive: true, body: JSON.stringify({borrada}),
+      headers: {'content-type': 'application/json', apikey: config.supabasePublishableKey, authorization: `Bearer ${session?.access_token || ''}`}}).catch(() => {});
+  }
+
   // Where a short link of Google Maps leads (supabase/functions/place-link); '' when it cannot be known.
   async function expandLink(url) {
     const {data: {session}} = await db.auth.getSession();
@@ -471,6 +480,7 @@
           nombre: form.nombre.value.trim(), tipo: form.tipo.value, estrellas_calidad: quality.get(), estrellas_precio: value.get(), estrellas_servicio: service.get(), dice: form.dice.value.trim(),
           zona: clean(form.zona.value) || clean(place.zona()?.slice(0, 40)), direccion: clean(form.direccion.value), mapa, fotos, ...(place.get() || {}),
         }));
+        tellReviews();
       });
     });
   }
