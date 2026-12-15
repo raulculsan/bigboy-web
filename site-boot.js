@@ -14,6 +14,9 @@
     l.replace('/app/' + q + h);
     return;
   }
+  // Each section makes its own entrance (site.css, «entrances»), except when going back to it.
+  var way = performance.getEntriesByType('navigation')[0];
+  if (!way || way.type !== 'back_forward') document.documentElement.classList.add('enters');
   // Page-to-page transitions only between our own pages, never on reload or arrival.
   addEventListener('pagereveal', function (e) {
     var n = performance.getEntriesByType('navigation')[0];

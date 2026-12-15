@@ -33,6 +33,9 @@
     if (looks.data) club.looks = looks.data.map(r => ({...r, table: 'site_looks', src: r.foto}));
     if (photos.data) club.fotos = photos.data.map(r => ({...r, table: 'site_photos', src: r.foto, alto: r.alto / r.ancho}));
     site.renderAll();
+    // Reviews without a point on the map find theirs by name.
+    const placed = await site.lugares?.locate(club.sitios);
+    if (placed && placed !== club.sitios) { club.sitios = placed; site.renderAll(); }
   }
 
   // ---------------------------------------------------------------- deleting
@@ -303,8 +306,7 @@
   };
 
   // Where it is, for the club map: search an address or a place (Photon, OpenStreetMap
-  // data) and tap a result. A Google Maps link with coordinates in it also works.
-  const fromMapLink = url => { const m = String(url || '').match(/[@=](-?\d{1,2}\.\d+),\s*(-?\d{1,3}\.\d+)/); return m ? {lat: +m[1], lng: +m[2]} : null; };
+  // data) and tap a result.
   const placeField = hint => {
     let picked = null, timer = 0, asked = 0;
     const query = input('lugar', {type: 'search', maxLength: 120, placeholder: 'Busca la dirección o el nombre del sitio', enterKeyHint: 'search'});
@@ -329,6 +331,95 @@
     return {node: el('div', {className: 'field place-field'}, [el('span', {className: 'micro', textContent: 'En el mapa'}), query, results, chosen, el('small', {textContent: hint})]), get: () => picked};
   };
 
+  // Where a short link of Google Maps leads (supabase/functions/place-link); '' when it cannot be known.
+  async function expandLink(url) {
+    const {data: {session}} = await db.auth.getSession();
+    try {
+      const response = await fetch(`${config.supabaseUrl}/functions/v1/place-link`, {method: 'POST', signal: AbortSignal.timeout(9000), body: JSON.stringify({url}),
+        headers: {'content-type': 'application/json', apikey: config.supabasePublishableKey, authorization: `Bearer ${session?.access_token || ''}`}});
+      return response.ok ? (await response.json()).url || '' : '';
+    } catch { return ''; }
+  }
+
+  // The place of a review: from its name, its address, a link of Google or Apple Maps pasted in
+  // any of the fields, or what there is around. With several branches it asks which one.
+  const placeDetect = form => {
+    const lugares = site.lugares, says = el('div', {className: 'place-detect', role: 'status', hidden: true});
+    const here = el('button', {type: 'button', className: 'mini-action place-here', textContent: 'Estoy aquí ahora'}), node = el('div', {className: 'place-auto'}, [here, says]);
+    let options = [], picked = null, fixed = false, refused = '', asked = 0, timer = 0, typeTouched = false, link = null, seenLink = '', busy = null, title = '';
+    const where = place => [place.calle, place.zona].filter(Boolean).join(', '), value = name => form[name].value.trim();
+    const line = text => { says.hidden = !text; says.replaceChildren(text ? el('p', {className: 'place-more', textContent: text}) : ''); };
+    const paint = () => {
+      if (!options.length && !picked) {
+        line(value('nombre').length < 3 ? '' : value('direccion') ? 'No encuentro esa dirección. Revisa la calle y el número, o pega el enlace de Google Maps.' : 'No lo tengo por el nombre. Escribe la calle y el número, o pega el enlace de Google Maps.');
+        return;
+      }
+      says.hidden = false;
+      const others = options.filter(o => o !== picked).slice(0, picked ? 3 : title ? 7 : 6);
+      says.replaceChildren(
+        el('p', {className: 'place-found'}, picked ? [el('span', {className: 'micro', textContent: picked.aprox ? 'En el mapa, más o menos' : 'En el mapa'}), el('strong', {textContent: picked.nombre}), where(picked) ? el('span', {textContent: where(picked)}) : null,
+          picked.aprox ? el('span', {textContent: 'No tengo ese número: saldrá hacia la mitad de la calle.'}) : null] : [el('span', {className: 'micro', textContent: title || '¿Cuál es?'})]),
+        others.length ? el('div', {className: 'place-options'}, [picked ? el('span', {className: 'micro', textContent: 'O es otro:'}) : null, ...others.map(place =>
+          el('button', {type: 'button', className: 'place-option', onclick: () => { fixed = true; choose(place, true); }}, [el('strong', {textContent: place.nombre}), el('span', {textContent: [where(place) || 'Madrid', place.lejos != null ? `a ${Math.max(5, Math.round(place.lejos / 5) * 5)} m` : ''].filter(Boolean).join(' · ')})]))]) : '',
+        others.length > 4 && !picked && !title ? el('p', {className: 'place-more', textContent: 'Escribe la zona o la calle y salen primero los de allí.'}) : '',
+        el('button', {type: 'button', className: 'mini-action', textContent: picked && !others.length ? 'No es este' : 'No es ninguno', onclick: () => { refused = value('nombre'); options = []; picked = null; fixed = false; link = null; title = ''; paint(); }}));
+    };
+    const choose = (place, tapped) => {
+      picked = place;
+      if (tapped && (!value('nombre') || title)) form.nombre.value = place.nombre === 'Otro sitio, justo aquí' ? value('nombre') : place.nombre;
+      if (!typeTouched && place.tipo) form.tipo.value = place.tipo;
+      paint();
+    };
+    // A link pasted in the name, the address or its own field fills in the rest.
+    async function readLink(url) {
+      for (const name of ['nombre', 'direccion']) if (lugares.linkIn(form[name].value)) form[name].value = '';
+      form.mapa.value = url; seenLink = url; link = null; line('Leyendo el enlace…');
+      const full = lugares.isShort(url) ? await expandLink(url) : url, read = full && lugares.readLink(full);
+      if (seenLink !== url) return;
+      if (!read || !(read.nombre || read.direccion || read.punto)) { paint(); if (value('nombre').length < 3) line('El enlace no dice qué sitio es. Escribe el nombre, y la calle con el número.'); return; }
+      link = read; picked = null; fixed = false; refused = '';
+      if (read.nombre) form.nombre.value = read.nombre;
+      if (read.direccion) form.direccion.value = read.direccion;
+      if (!read.nombre && read.punto && !value('nombre')) {
+        options = [...await lugares.around(read.punto, {within: 60, most: 5}).catch(() => []), {nombre: 'Otro sitio, justo aquí', calle: 'El punto del enlace', ...read.punto}];
+        title = '¿Cuál de estos es?'; paint(); return;
+      }
+      await look();
+    }
+    async function look() {
+      const mine = ++asked, name = value('nombre'), known = name && name !== refused ? name : '';
+      const result = known.length > 2 || value('direccion').length > 4 || link?.punto
+        ? await lugares.detect({nombre: known, zona: value('zona') || link?.municipio || '', direccion: value('direccion'), punto: link?.punto, vista: link?.vista}).catch(() => null) : null;
+      if (mine !== asked) return;
+      const keep = picked && fixed ? picked : null;
+      title = ''; options = result?.options || []; picked = keep;
+      if (keep) paint(); else if (result?.best) choose({...result.best, nombre: name || result.best.nombre}); else paint();
+      if (picked && result?.best && !keep) options = options.filter(o => o.lat !== picked.lat || o.lng !== picked.lng);
+      if (picked) paint();
+    }
+    const later = event => {
+      const url = lugares.linkIn(form[event.target.name].value);
+      if (url && url !== seenLink) { clearTimeout(timer); busy = readLink(url); return; }
+      if (event.target.name === 'mapa') return;
+      clearTimeout(timer);
+      // Another name or address: what was chosen or read before no longer counts.
+      if (event.target.name !== 'zona') { fixed = false; if (event.target.name === 'direccion' && link) link = null; }
+      busy = new Promise(done => { timer = setTimeout(() => look().finally(done), 300); });
+    };
+    for (const name of ['nombre', 'zona', 'direccion', 'mapa']) form[name].addEventListener('input', later);
+    form.tipo.addEventListener('change', () => { typeTouched = true; });
+    here.hidden = !navigator.geolocation;
+    here.addEventListener('click', () => {
+      line('Mirando dónde estás…');
+      navigator.geolocation.getCurrentPosition(async ({coords}) => {
+        const me = {lat: +coords.latitude.toFixed(6), lng: +coords.longitude.toFixed(6)}, near = await lugares.around(me, {within: Math.min(250, 90 + (coords.accuracy || 0)), most: 6}).catch(() => []);
+        picked = null; fixed = false; link = null; title = near.length ? 'Cerca de ti' : 'Tu posición';
+        options = [...near, {nombre: 'Otro sitio, justo aquí', calle: 'Donde estás ahora', ...me}]; paint();
+      }, () => line('No pude saber dónde estás. Escribe el nombre o pega el enlace de Google Maps.'), {enableHighAccuracy: true, timeout: 10000, maximumAge: 60000});
+    });
+    return {node, ready: () => Promise.race([busy, new Promise(r => setTimeout(r, 9000))]), pending: () => options.length > 0 && !picked, zona: () => picked?.zona || null, get: () => (picked ? {lat: picked.lat, lng: picked.lng} : null)};
+  };
+
   function addSpot() {
     const note = status(), {picker, preview} = photoPicker(true, 4);
     const overall = el('span', {className: 'rating-overall'});
@@ -338,9 +429,9 @@
     };
     const quality = starInput(paintOverall), value = starInput(paintOverall), service = starInput(paintOverall);
     paintOverall();
-    const place = placeField('Opcional. Para que salga en el mapa del club.');
     const form = el('form', {className: 'panel-form'}, [
-      field('Sitio', input('nombre', {required: true, maxLength: 80})),
+      field('Sitio', input('nombre', {required: true, maxLength: 400, placeholder: 'Nombre o enlace de Google Maps'})),
+      field('Dirección', input('direccion', {maxLength: 400, placeholder: 'Calle de Fuencarral, 73'}), 'Con la calle y el número sale en su punto del mapa.'),
       field('Tipo', select('tipo', ['Restaurante', 'Bar', 'Café', 'Tienda', 'Otro'])),
       el('div', {className: 'rating-group'}, [
         el('p', {className: 'micro', textContent: 'Estrellas'}),
@@ -352,17 +443,25 @@
       ]),
       field('Qué te pareció', area('dice', {required: true, maxLength: 400})),
       field('Zona', input('zona', {maxLength: 40, placeholder: 'Malasaña'})),
-      field('Dirección', input('direccion', {maxLength: 120})),
-      place.node,
-      field('Enlace de Google Maps', input('mapa', {type: 'url', maxLength: 300, placeholder: 'https://maps.app.goo.gl/…'})),
+      field('Enlace de Google Maps', input('mapa', {type: 'url', maxLength: 2000, placeholder: 'https://maps.app.goo.gl/…'})),
       field('Fotos', picker, 'Hasta 4.'), preview,
       el('button', {type: 'submit', className: 'btn btn-solid', textContent: 'Publicar reseña'}), note,
     ]);
+    const place = placeDetect(form);
+    form.nombre.closest('.field').after(place.node);
     panel('Nueva reseña', form);
-    form.addEventListener('submit', event => {
+    let offMap = false;
+    form.addEventListener('submit', async event => {
       event.preventDefault();
+      if (form.nombre.value.trim().length > 80 || form.direccion.value.trim().length > 120) { note.textContent = 'El nombre o la dirección son demasiado largos.'; return; }
       if (!quality.get() || !value.get() || !service.get()) { note.textContent = 'Ponle estrellas a la calidad, al precio y al servicio.'; return; }
-      const mapa = clean(form.mapa.value);
+      const button = $('button[type=submit]', form);
+      if (button.disabled) return;
+      button.disabled = true; await place.ready(); button.disabled = false;
+      if (place.pending()) { note.textContent = 'Elige cuál de los sitios es, o toca «No es ninguno».'; return; }
+      // Never left out of the map without saying so.
+      if (!place.get() && !offMap) { offMap = true; note.textContent = 'Así no saldrá en el mapa. Escribe la calle y el número, o vuelve a tocar «Publicar reseña» para dejarla fuera.'; return; }
+      const mapa = clean(form.mapa.value.slice(0, 300) === form.mapa.value ? form.mapa.value : '');
       if (mapa && !moderation.mapOk(mapa)) { note.textContent = 'El enlace tiene que ser de Google Maps o Apple Maps.'; return; }
       if (blocked(note, form.nombre.value, form.zona.value, form.direccion.value, form.dice.value)) return;
       send(form, note, async () => {
@@ -370,7 +469,7 @@
         for (const file of picker.files) fotos.push((await upload(file)).url);
         must(await db.from('site_spots').insert({
           nombre: form.nombre.value.trim(), tipo: form.tipo.value, estrellas_calidad: quality.get(), estrellas_precio: value.get(), estrellas_servicio: service.get(), dice: form.dice.value.trim(),
-          zona: clean(form.zona.value), direccion: clean(form.direccion.value), mapa, fotos, ...(place.get() || fromMapLink(mapa) || {}),
+          zona: clean(form.zona.value) || clean(place.zona()?.slice(0, 40)), direccion: clean(form.direccion.value), mapa, fotos, ...(place.get() || {}),
         }));
       });
     });

@@ -7,8 +7,8 @@
   const INSTAGRAM_URL = 'https://www.instagram.com/thebigboyrules';
 
   const LOOKS = [
-    {nombre: 'Canyon Purple', prendas: ['Air Jordan 4 · Jordan'], src: 'fotos/moda/jordan-4-canyon-purple.jpg', alt: 'Zapatilla Air Jordan 4 morada y verde dentro de su caja, entre papel de seda'},
-    {nombre: 'Recién llegadas', prendas: ['Caja Flight · Jordan'], src: 'fotos/moda/caja-jordan-flight.jpg', alt: 'Caja negra de Jordan con el logo rojo, sobre una mochila abierta'},
+    {nombre: 'Canyon Purple', tono: 272, prendas: ['Air Jordan 4 · Jordan'], src: 'fotos/moda/jordan-4-canyon-purple.jpg', alt: 'Zapatilla Air Jordan 4 morada y verde dentro de su caja, entre papel de seda'},
+    {nombre: 'Recién llegadas', tono: 356, prendas: ['Caja Flight · Jordan'], src: 'fotos/moda/caja-jordan-flight.jpg', alt: 'Caja negra de Jordan con el logo rojo, sobre una mochila abierta'},
   ];
 
   // Planes: tipo libre (Cena, Escapada, Airsoft, Concierto...).
@@ -25,7 +25,7 @@
   const SITIOS = [
     {nombre: 'Cafetería el Rincón', tipo: 'Bar', zona: 'Ciudad Lineal', direccion: 'C. de José María Cavero, 15', lat: 40.44815, lng: -3.64795, calidad: 4, precioEstrellas: 5, servicio: 4, dice: 'Mejor calidad que los otros bares.', quien: 'Kike', fecha: '2026-07-28', mapa: 'https://maps.app.goo.gl/1tcR2HNsdzG3hmbW8', fotos: ['fotos/sitios/cafeteria-el-rincon-1.jpg', 'fotos/sitios/cafeteria-el-rincon-2.jpg']},
     {nombre: 'Tierra Burrito', tipo: 'Restaurante', zona: 'Ópera', direccion: 'Plaza de Isabel II, 5', lat: 40.418481, lng: -3.709416, calidad: 4, precioEstrellas: 3.5, servicio: 4, dice: 'Te llena bien, un poco caro para solo un burrito.', quien: 'Raúl', fecha: '2026-11-25', mapa: 'https://www.google.com/maps/search/?api=1&query=Tierra+Burrito+Plaza+de+Isabel+II+5+Madrid', fotos: ['fotos/sitios/tierra-burrito-opera-1.jpg', 'fotos/sitios/tierra-burrito-opera-2.jpg']},
-    {nombre: 'Steakburger', tipo: 'Restaurante', zona: 'Malasaña', direccion: 'Calle de Fuencarral, 73', lat: 40.42487, lng: -3.70085, calidad: 5, precioEstrellas: 4, servicio: 4.5, dice: 'Buena calidad y servicio.', quien: 'Raúl', fecha: '2026-11-12', mapa: 'https://www.google.com/maps/search/?api=1&query=Steakburger+Calle+de+Fuencarral+73+Madrid', fotos: ['fotos/sitios/steakburger-fuencarral-1.jpg', 'fotos/sitios/steakburger-fuencarral-2.jpg']},
+    {nombre: 'Steakburger', tipo: 'Restaurante', zona: 'Fuencarral', direccion: 'Calle de Fuencarral, 73', lat: 40.42487, lng: -3.70085, calidad: 5, precioEstrellas: 4, servicio: 4.5, dice: 'Buena calidad y servicio.', quien: 'Raúl', fecha: '2026-11-12', mapa: 'https://www.google.com/maps/search/?api=1&query=Steakburger+Calle+de+Fuencarral+73+Madrid', fotos: ['fotos/sitios/steakburger-fuencarral-1.jpg', 'fotos/sitios/steakburger-fuencarral-2.jpg']},
     {nombre: 'Alright', tipo: 'Restaurante', zona: 'Gregorio Marañón', direccion: 'C. de López de Hoyos, 8', lat: 40.43689, lng: -3.6873, calidad: 4, precioEstrellas: 3, servicio: 4.5, dice: 'Alitas: poca cantidad para el precio. Hamburguesa pequeña para el precio, pero buen sabor.', quien: 'Kike', fecha: '2026-11-27', mapa: 'https://www.google.com/maps/search/?api=1&query=Alright+Calle+de+L%C3%B3pez+de+Hoyos+8+Madrid', fotos: ['fotos/sitios/alright-lopez-de-hoyos-1.jpg']},
   ];
 
@@ -75,6 +75,7 @@
 
   // ---------------------------------------------------------------- published content
   // site-club.js fills these with what members publish (newest first), on top of the lists above.
+  let waiting = true; // Instagram's photos are still on their way
   const club = {looks: [], planes: [], juegos: [], fotos: [], sitios: [], instagram: []};
   const byDate = list => list.sort((a, b) => String(b.fecha || b.created_at || '').localeCompare(String(a.fecha || a.created_at || '')));
   const allLooks = () => [...club.looks, ...LOOKS];
@@ -91,7 +92,7 @@
   // ---------------------------------------------------------------- home
   function renderHome() {
     const latest = $('[data-latest]');
-    if (latest) { const recent = allFotos().slice(0, 5); latest.replaceChildren(...(recent.length ? recent.map(f => slot(f, f.alto ? `1 / ${f.alto}` : '')) : [nothing('Todavía no hay fotos.')])); }
+    if (latest) { const recent = allFotos().slice(0, 5); latest.replaceChildren(...(recent.length ? recent.map(f => slot(f, f.alto ? `1 / ${f.alto}` : '')) : waiting ? [] : [nothing('Todavía no hay fotos.')])); }
     const n = (count, one, many) => `${count} ${count === 1 ? one : many}`;
     const counts = {moda: n(allLooks().length, 'look', 'looks'), ocio: n(allPlanes().length, 'plan', 'planes'), fotos: n(allFotos().length, 'foto', 'fotos'), sitios: n(allSitios().length, 'sitio', 'sitios')};
     for (const c of $$('[data-count]')) c.textContent = counts[c.dataset.count] || '';
@@ -106,14 +107,63 @@
   }
 
   // ---------------------------------------------------------------- moda
+  // A lookbook: one plate per look, as tall as the screen. Its paper takes the colour of the garment, the name
+  // runs huge behind the photo as you scroll, and the garments are on a sewn label.
+  // tono: hue (0-360) of the look; without it, the strongest colour of the photo; with none, plain paper.
+  async function toneOf(src) {
+    try {
+      const img = new Image(); img.crossOrigin = 'anonymous'; img.src = src; await img.decode();
+      const canvas = el('canvas', {width: 24, height: 30}), ctx = canvas.getContext('2d'); ctx.drawImage(img, 0, 0, 24, 30);
+      const dots = ctx.getImageData(0, 0, 24, 30).data; let x = 0, y = 0, all = 0;
+      for (let i = 0; i < dots.length; i += 4) {
+        const [r, g, b] = [dots[i], dots[i + 1], dots[i + 2]], high = Math.max(r, g, b), c = high - Math.min(r, g, b);
+        if (c < 18) continue;
+        const hue = (high === r ? ((g - b) / c + 6) % 6 : high === g ? (b - r) / c + 2 : (r - g) / c + 4) * Math.PI / 3, weight = c * c;
+        x += Math.cos(hue) * weight; y += Math.sin(hue) * weight; all += weight;
+      }
+      return all > 6e4 ? Math.round((Math.atan2(y, x) * 180 / Math.PI + 360) % 360) : null;
+    } catch { return null; }
+  }
+  const dye = (plate, tone) => { if (tone != null) { plate.style.setProperty('--tone', tone); plate.style.setProperty('--dye', 1); } };
   function renderLooks() {
-    const looks = $('[data-looks]');
-    if (looks && !allLooks().length) { looks.replaceChildren(nothing('Todavía no hay looks.')); return; }
-    if (looks) looks.replaceChildren(...allLooks().map(look => el('article', {className: 'look rise'}, [
-      slot({src: look.src, label: look.nombre, alt: look.alt}),
-      el('div', {className: 'cap micro'}, [el('span', {textContent: look.nombre}), tools(look)]),
-      el('ul', {className: 'look-items'}, (look.prendas || []).map(p => el('li', {textContent: p}))),
-    ])));
+    const box = $('[data-looks]');
+    if (!box) return;
+    const list = allLooks(), two = n => String(n).padStart(2, '0');
+    box.classList.toggle('is-empty', !list.length);
+    if (!list.length) { box.replaceChildren(nothing('Todavía no hay looks.')); return; }
+    box.replaceChildren(...list.map((look, i) => {
+      const photo = el('button', {type: 'button', className: 'plate-photo'}, [slot({src: look.src, label: look.nombre, alt: look.alt})]);
+      photo.setAttribute('aria-label', `Ver ${look.nombre} en grande`);
+      photo.addEventListener('click', () => showPhoto(look, photo, [look.nombre]));
+      const run = el('p', {className: 'plate-run wide', textContent: Array(6).fill(look.nombre).join(' ')});
+      run.setAttribute('aria-hidden', 'true');
+      const plate = el('article', {className: 'plate'}, [run, el('div', {className: 'plate-set rise'}, [photo,
+        el('div', {className: 'plate-tag'}, [
+          el('p', {className: 'plate-num micro', textContent: `${two(i + 1)} / ${two(list.length)}`}),
+          el('h2', {className: 'wide', textContent: look.nombre}),
+          el('ul', {}, (look.prendas || []).map(p => { const [what, ...brand] = p.split(' · '); return el('li', {}, [el('span', {textContent: what}), brand.length ? el('span', {textContent: brand.join(' · ')}) : null]); })),
+          tools(look),
+        ])])]);
+      if (look.tono != null) dye(plate, look.tono); else if (look.src) toneOf(look.src).then(tone => dye(plate, tone));
+      return plate;
+    }));
+    turnPlates();
+  }
+  // Each plate stays while the next one slides over it; one taller than the screen first shows its end.
+  function turnPlates() {
+    const plates = $$('.plate'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let top = plates[0] ? plates[0].parentElement.getBoundingClientRect().top : 0;
+    for (const plate of plates) {
+      const tall = plate.offsetHeight;
+      plate.style.top = `${Math.min(0, innerHeight - tall)}px`;
+      if (!calm) plate.firstChild.style.transform = `translate3d(${(-12 + Math.max(-1.1, Math.min(1.1, top / innerHeight)) * 26).toFixed(2)}vw, var(--lift), 0)`;
+      top += tall;
+    }
+  }
+  if ($('[data-looks]')) {
+    let due = false;
+    const turn = () => { if (due) return; due = true; requestAnimationFrame(() => { due = false; turnPlates(); }); };
+    addEventListener('scroll', turn, {passive: true}); addEventListener('resize', turn);
   }
 
   // ---------------------------------------------------------------- ocio
@@ -160,21 +210,46 @@
   const filters = {planes: 'Todos', juegos: 'Todas', fotos: 'Todas', sitios: 'Todos'};
   const chips = (box, names, key, again) => {
     if (!names.includes(filters[key])) filters[key] = names[0];
-    box.replaceChildren(...names.map(n => el('button', {type: 'button', className: 'chip', textContent: n, onclick: () => { filters[key] = n; again(); }})));
+    box.replaceChildren(...names.map(n => el('button', {type: 'button', className: 'chip', textContent: n, onclick: () => { filters[key] = n; again(); for (const node of $$('.rise:not(.is-in)')) node.classList.add('is-in', 'instant'); markLoaded(); }})));
     $$('button', box).forEach(b => b.setAttribute('aria-pressed', String(b.textContent === filters[key])));
   };
+  // Planes: the next one is a big sheet torn off a calendar, then the ones after it, then what is already done.
+  const isoDay = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  const dayOf = iso => new Date(`${iso}T12:00:00`);
+  const inWords = (iso, options) => dayOf(iso).toLocaleDateString('es-ES', options).replace('.', '');
+  const countdown = iso => { const n = Math.round((dayOf(iso) - dayOf(isoDay(new Date()))) / 864e5); return n === 0 ? 'Hoy' : n === 1 ? 'Mañana' : `En ${n} días`; };
+  const planFoot = p => [p.nota ? el('p', {className: 'plan-note', textContent: p.nota}) : null, el('div', {className: 'plan-foot'}, [invite(p.invitacion), p.quien ? el('span', {className: 'micro', textContent: p.quien}) : null, tools(p)])];
+  const sheetOf = (iso, corner, name, rest) => el('article', {className: 'sheet-day rise'}, [
+    el('p', {className: 'sheet-top micro'}, [el('span', {textContent: inWords(iso, {weekday: 'long'})}), el('span', {textContent: corner})]),
+    el('p', {className: 'sheet-num wide', textContent: String(dayOf(iso).getDate())}),
+    el('div', {className: 'sheet-text'}, [el('p', {className: 'sheet-month wide', textContent: inWords(iso, {month: 'long'})}), el('h3', {className: 'wide', textContent: name}), ...rest]),
+  ]);
   function renderPlanes() {
-    const log = $('[data-planes]'), planTypes = $('[data-tipos-plan]');
-    if (!log || !planTypes) return;
-    const list = allPlanes();
-    chips(planTypes, ['Todos', ...new Set(list.map(p => p.tipo))], 'planes', renderPlanes);
-    if (!list.length) { planTypes.replaceChildren(); log.replaceChildren(el('tr', {}, [el('td', {colSpan: 4}, [nothing('Todavía no hay planes. Entra y añade el primero.', 'span')])])); return; }
-    log.replaceChildren(...list.filter(p => filters.planes === 'Todos' || p.tipo === filters.planes).map(p => el('tr', {}, [
-      el('td', {textContent: date(p.fecha)}),
-      el('td', {textContent: p.plan}),
-      el('td', {textContent: p.tipo}),
-      el('td', {}, [p.nota || '', p.quien ? el('span', {className: 'by', textContent: ` · ${p.quien}`}) : null, tools(p), p.invitacion ? el('div', {className: 'plan-invite'}, [invite(p.invitacion)]) : null]),
-    ])));
+    const box = $('[data-planes]'), planTypes = $('[data-tipos-plan]');
+    if (!box || !planTypes) return;
+    const all = allPlanes(), kinds = [...new Set(all.map(p => p.tipo))], today = isoDay(new Date());
+    chips(planTypes, ['Todos', ...kinds], 'planes', renderPlanes);
+    planTypes.hidden = kinds.length < 2;
+    const list = all.filter(p => filters.planes === 'Todos' || p.tipo === filters.planes);
+    const next = list.filter(p => p.fecha >= today).reverse(), done = list.filter(p => p.fecha < today), parts = [];
+    if (next.length) parts.push(sheetOf(next[0].fecha, `${next[0].tipo} · ${countdown(next[0].fecha)}`, next[0].plan, planFoot(next[0])));
+    else if (filters.planes === 'Todos') {
+      // Nothing coming: the sheet is next Saturday's, still free.
+      const saturday = new Date(); saturday.setDate(saturday.getDate() + (6 - saturday.getDay()));
+      parts.push(sheetOf(isoDay(saturday), countdown(isoDay(saturday)), 'Sábado libre', [el('p', {className: 'plan-note', textContent: `${all.length ? 'No hay nada apuntado.' : 'Todavía no hay planes.'} ${window.BBSite?.who ? 'Añade el primero.' : 'Entra y añade el primero.'}`})]));
+      parts[0].classList.add('is-free');
+    }
+    if (next.length > 1) parts.push(el('ul', {className: 'days'}, next.slice(1).map(p => el('li', {className: 'rise'}, [
+      el('p', {className: 'day-date'}, [el('span', {className: 'wide', textContent: String(dayOf(p.fecha).getDate())}), el('span', {className: 'micro', textContent: `${inWords(p.fecha, {month: 'short'})} · ${inWords(p.fecha, {weekday: 'long'})}`})]),
+      el('div', {}, [el('h3', {className: 'wide', textContent: p.plan}), ...planFoot(p)]),
+      el('p', {className: 'day-kind micro', textContent: `${p.tipo} · ${countdown(p.fecha)}`}),
+    ]))));
+    if (done.length) parts.push(el('h3', {className: 'done-title micro', textContent: 'Ya hechos'}), el('ul', {className: 'done'}, done.map(p => el('li', {}, [
+      el('span', {className: 'done-date', textContent: date(p.fecha)}),
+      el('span', {}, [el('b', {textContent: p.plan}), p.nota ? ` ${p.nota}` : '']),
+      el('span', {className: 'done-who'}, [[p.tipo, p.quien].filter(Boolean).join(' · '), tools(p)]),
+    ]))));
+    box.replaceChildren(...parts);
   }
   function renderJuegos() {
     const box = $('[data-juegos]'), hint = $('[data-invite-hint]'), platforms = $('[data-plataformas]');
@@ -196,7 +271,85 @@
 
   // ---------------------------------------------------------------- fotos
   const viewer = $('.viewer');
-  if (viewer) { viewer.addEventListener('close', () => $('audio', viewer)?.pause()); $('[data-viewer-close]', viewer).addEventListener('click', () => viewer.close()); viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); }); }
+  // A photo grows out of its place in the wall and goes back to it: same picture, no jump.
+  const EASE = 'cubic-bezier(.2, .8, .2, 1)', still = matchMedia('(prefers-reduced-motion: reduce)');
+  let origin = null, closing = false, opening = 0;
+  // The wall behind the photo: its own average colour, taken down to almost black and never loud.
+  const shadeOf = img => {
+    try {
+      const canvas = el('canvas', {width: 12, height: 12}), ctx = canvas.getContext('2d'), sum = [0, 0, 0];
+      ctx.drawImage(img, 0, 0, 12, 12);
+      const dots = ctx.getImageData(0, 0, 12, 12).data;
+      for (let i = 0; i < dots.length; i += 4) for (let c = 0; c < 3; c++) sum[c] += dots[i + c] / 144;
+      const mean = (sum[0] + sum[1] + sum[2]) / 3 || 1;
+      return `rgb(${sum.map(v => Math.round(Math.max(10, Math.min(38, 22 + (v / mean - 1) * 26)))).join(' ')})`;
+    } catch { return ''; } // a photo from another server does not let itself be read: plain ink
+  };
+  const bigPhoto = () => $('[data-viewer-slot] img', viewer);
+  const around = () => [$('[data-viewer-close]', viewer), $('[data-viewer-cap]', viewer)];
+  // What makes the photo, laid out at `box`, look like its place in the wall: same spot, size and crop.
+  const inPlace = (box, place) => {
+    const scale = Math.max(place.width / box.width, place.height / box.height);
+    const x = place.left + place.width / 2 - box.left - box.width / 2, y = place.top + place.height / 2 - box.top - box.height / 2;
+    return {transform: `translate(${x}px, ${y}px) scale(${scale})`, clipPath: `inset(${Math.max(0, (box.height - place.height / scale) / 2)}px ${Math.max(0, (box.width - place.width / scale) / 2)}px)`};
+  };
+  const REST = {transform: 'none', clipPath: 'inset(0px 0px)'};
+  const inSight = r => r.width > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
+  const settle = () => { if (origin) origin.style.visibility = ''; origin = null; closing = false; viewer.classList.remove('is-moving', 'is-closing'); };
+  const painted = img => Promise.race([img.decode().catch(() => {}), new Promise(done => setTimeout(done, 400))]);
+  const frames = () => new Promise(done => { requestAnimationFrame(() => requestAnimationFrame(done)); setTimeout(done, 120); });
+  async function openPhoto(place) {
+    const img = bigPhoto(), turn = ++opening;
+    if (img) {
+      img.loading = 'eager';
+      img.decoding = 'sync';
+      // It is the picture of the wall, so it is there already; a slow one opens anyway.
+      await painted(img);
+      if (turn !== opening || viewer.open) return;
+      viewer.style.setProperty('--shade', shadeOf(img) || '#141413');
+    }
+    viewer.showModal();
+    if (still.matches || !img) return;
+    const box = img.getBoundingClientRect(), spot = place?.getBoundingClientRect();
+    for (const node of around()) node.animate([{opacity: 0}, {opacity: 1}], {duration: 260, delay: 160, fill: 'backwards', easing: 'ease'});
+    if (!box.width || !spot || !inSight(spot)) { img.animate([{opacity: 0}, {opacity: 1}], {duration: 260, easing: 'ease'}); return; }
+    origin = place; origin.style.visibility = 'hidden';
+    viewer.classList.add('is-moving');
+    const move = img.animate([inPlace(box, spot), REST], {duration: 460, easing: EASE});
+    move.finished.then(() => { if (!closing) viewer.classList.remove('is-moving'); }, () => {});
+  }
+  function showPhoto(photo, from, caption) {
+    if (!viewer) return;
+    $('[data-viewer-slot]', viewer).replaceChildren(slot(photo));
+    $('[data-viewer-cap]', viewer).replaceChildren(...caption);
+    openPhoto($('.slot', from));
+  }
+  async function closePhoto() {
+    if (!viewer.open || closing) return;
+    const img = bigPhoto();
+    $('audio', viewer)?.pause();
+    if (still.matches || !img) { viewer.close(); return; }
+    closing = true;
+    // It may still be opening: it turns back from wherever it is.
+    const {transform, clipPath} = getComputedStyle(img), now = {transform, clipPath: clipPath === 'none' ? REST.clipPath : clipPath};
+    for (const move of img.getAnimations()) move.cancel();
+    viewer.classList.add('is-moving', 'is-closing');
+    const spot = origin?.isConnected && origin.getBoundingClientRect(), run = {duration: 320, easing: EASE, fill: 'both'};
+    const moves = around().map(node => node.animate([{opacity: 0}], {duration: 120, fill: 'both'}));
+    moves.push(spot && inSight(spot) ? img.animate([now, inPlace(img.getBoundingClientRect(), spot)], run) : img.animate([{opacity: 1}, {opacity: 0}], {...run, duration: 200}));
+    await Promise.all(moves.map(move => move.finished)).catch(() => {});
+    // The browser lets go of hidden pictures and shows a blank until it has them again: the one in the wall
+    // comes back while the big one still covers it, and only then does the big one go.
+    if (origin) { origin.style.visibility = ''; const small = $('img', origin); if (small) await painted(small); await frames(); }
+    if (viewer.open) viewer.close();
+    for (const move of moves) move.cancel();
+  }
+  if (viewer) {
+    viewer.addEventListener('close', () => { $('audio', viewer)?.pause(); settle(); });
+    viewer.addEventListener('cancel', e => { if (e.target === viewer) { e.preventDefault(); closePhoto(); } });
+    $('[data-viewer-close]', viewer).addEventListener('click', closePhoto);
+    viewer.addEventListener('click', e => { if (e.target === viewer || e.target.closest('.viewer-back')) closePhoto(); });
+  }
   // Instagram does not give other sites the music of a photo. The post names its song («🎵 Artista - Canción»)
   // and the sync finds Apple Music's 30-second preview, which plays only when asked.
   const ICON = {play: 'M8 5v14l11-7z', pause: 'M7 5h4v14H7zM13 5h4v14h-4z'};
@@ -210,25 +363,75 @@
     paint();
     return el('span', {className: 'song'}, [button, name, el('a', {href: m.enlace, target: '_blank', rel: 'noopener', textContent: 'Apple Music'}), audio]);
   };
+  // Fotos: the latest ones are a reel that runs sideways as you scroll (by finger on the phone), in a dark room
+  // that takes the shade of the photo in the middle, with its date huge behind. Older ones go to the wall below.
+  const REEL = 10;
+  const photoButton = f => {
+    const photo = slot(f, f.alto ? `1 / ${f.alto}` : ''), img = $('img', photo);
+    // Once in, it is repainted whole at once: never a blank while the page moves around it.
+    if (img) { const keep = () => { img.decoding = 'sync'; turnReel(); }; if (img.complete && img.naturalWidth) img.decoding = 'sync'; else img.addEventListener('load', keep, {once: true}); }
+    const b = el('button', {type: 'button'}, [photo]);
+    b.setAttribute('aria-label', `Ver ${f.label}, carrete ${f.carrete}`);
+    b.addEventListener('click', () => showPhoto(f, b, f.enlace
+      ? [f.musica ? song(f.musica) : '', f.texto ? el('span', {className: 'viewer-text', textContent: f.texto}) : '', el('a', {href: f.enlace, target: '_blank', rel: 'noopener', textContent: f.video ? 'Ver el vídeo en Instagram' : 'Ver en Instagram'})]
+      : [`${f.label} · ${f.carrete}`, tools(f) || '']));
+    return b;
+  };
+  const songTag = f => (f.musica ? `♪ ${f.musica.titulo}${f.musica.artista ? ` · ${f.musica.artista}` : ''}` : '');
+  const photoDay = f => String(f.fecha || f.created_at || '').slice(0, 10);
   function renderFotos() {
-    const masonry = $('[data-fotos]'), rolls = $('[data-carretes]');
-    if (!masonry || !rolls) return;
-    const list = allFotos();
-    if (!list.length) { rolls.replaceChildren(); masonry.replaceChildren(nothing('Todavía no hay fotos.')); return; }
-    chips(rolls, ['Todas', ...new Set(list.map(f => f.carrete))], 'fotos', renderFotos);
-    masonry.replaceChildren(...list.filter(f => filters.fotos === 'Todas' || f.carrete === filters.fotos).map(f => {
-      const b = el('button', {type: 'button'}, [slot(f, `1 / ${f.alto}`), f.musica ? el('span', {className: 'song-tag', textContent: `♪ ${f.musica.titulo}${f.musica.artista ? ` · ${f.musica.artista}` : ''}`}) : null]);
-      b.setAttribute('aria-label', `Ver ${f.label}, carrete ${f.carrete}`);
-      b.addEventListener('click', () => {
-        if (!viewer) return;
-        $('[data-viewer-slot]', viewer).replaceChildren(slot(f));
-        $('[data-viewer-cap]', viewer).replaceChildren(...(f.enlace
-          ? [f.musica ? song(f.musica) : '', f.texto ? el('span', {className: 'viewer-text', textContent: f.texto}) : '', el('a', {href: f.enlace, target: '_blank', rel: 'noopener', textContent: f.video ? 'Ver el vídeo en Instagram' : 'Ver en Instagram'})]
-          : [`${f.label} · ${f.carrete}`, tools(f) || '']));
-        viewer.showModal();
-      });
-      return b;
+    const reel = $('[data-reel]'), masonry = $('[data-fotos]'), rolls = $('[data-carretes]');
+    if (!reel || !masonry || !rolls) return;
+    const list = allFotos(), names = [...new Set(list.map(f => f.carrete))];
+    chips(rolls, ['Todas', ...names], 'fotos', renderFotos);
+    rolls.hidden = names.length < 2;
+    const shown = list.filter(f => filters.fotos === 'Todas' || f.carrete === filters.fotos), old = shown.slice(REEL);
+    $('[data-archive]').hidden = !old.length;
+    masonry.replaceChildren(...old.map(f => { const b = photoButton(f); if (f.musica) b.append(el('span', {className: 'song-tag', textContent: songTag(f)})); return b; }));
+    if (!list.length) { reel.replaceChildren(...(waiting ? [] : [el('div', {className: 'wrap'}, [nothing('Todavía no hay fotos.')])])); reel.style.height = ''; return; }
+    const day = el('p', {className: 'reel-day wide'}); day.setAttribute('aria-hidden', 'true');
+    const track = el('div', {className: 'reel-track'}, shown.slice(0, REEL).map((f, i) => {
+      const day = photoDay(f), words = songTag(f) || (f.label === 'Instagram' || !/[\p{L}\d]/u.test(f.label) ? '' : f.label);
+      const frame = el('figure', {className: 'frame'}, [photoButton(f), el('figcaption', {className: 'micro'}, [el('span', {textContent: [String(shown.length - i).padStart(2, '0'), day ? date(day) : ''].filter(Boolean).join(' · ')}), words ? el('span', {textContent: words}) : null])]);
+      frame.dataset.day = day ? inWords(day, {day: 'numeric', month: 'short'}) : '';
+      return frame;
     }));
+    reel.replaceChildren(el('div', {className: 'reel-stage'}, [day, track]));
+    track.addEventListener('scroll', () => turnReel(), {passive: true});
+    // Tabbing to a photo that is still to come brings the page to it.
+    track.addEventListener('focusin', event => {
+      const travel = track.scrollWidth - innerWidth;
+      if (!wideReel.matches || travel <= 0 || !event.target.matches(':focus-visible')) return;
+      const frame = event.target.closest('.frame');
+      track.scrollLeft = 0;
+      scrollTo(0, reel.getBoundingClientRect().top + scrollY + Math.max(0, Math.min(travel, frame.offsetLeft + frame.offsetWidth / 2 - innerWidth / 2)));
+    });
+    turnReel();
+  }
+  const wideReel = matchMedia('(min-width: 900px) and (prefers-reduced-motion: no-preference)');
+  function turnReel() {
+    const reel = $('[data-reel]'), track = reel && $('.reel-track', reel);
+    if (!track) return;
+    const travel = Math.max(0, track.scrollWidth - innerWidth);
+    reel.classList.toggle('is-driven', wideReel.matches);
+    if (wideReel.matches) {
+      reel.style.height = `${innerHeight + travel}px`;
+      track.style.transform = `translate3d(${-Math.max(0, Math.min(travel, -reel.getBoundingClientRect().top)).toFixed(1)}px, 0, 0)`;
+    } else { reel.style.height = ''; track.style.transform = ''; }
+    // The photo that counts goes from the first one, at the left, to the last, at the right.
+    const gone = wideReel.matches ? -reel.getBoundingClientRect().top : track.scrollLeft, end = wideReel.matches ? travel : track.scrollWidth - track.clientWidth;
+    const eye = innerWidth * (end > 0 ? Math.max(0, Math.min(1, gone / end)) : 0);
+    let best = null, near = Infinity;
+    for (const frame of track.children) { const r = frame.getBoundingClientRect(), far = Math.abs(r.left + r.width / 2 - eye); if (far < near) { near = far; best = frame; } }
+    if (!best) return;
+    const day = $('.reel-day', reel), img = $('img', best);
+    if (day.textContent !== best.dataset.day) day.textContent = best.dataset.day;
+    if (img?.naturalWidth) document.body.style.setProperty('--room', best.dataset.shade ||= shadeOf(img) || '#171614');
+  }
+  if ($('[data-reel]')) {
+    let due = false;
+    const turn = () => { if (due) return; due = true; requestAnimationFrame(() => { due = false; turnReel(); }); };
+    addEventListener('scroll', turn, {passive: true}); addEventListener('resize', turn);
   }
 
   // ---------------------------------------------------------------- sitios
@@ -249,7 +452,7 @@
         s.calidad ? el('dl', {className: 'score-parts'}, [['Calidad', s.calidad], ['Precio', s.precioEstrellas], ['Servicio', s.servicio]].filter(([, v]) => v).map(([label, v]) =>
           el('div', {}, [el('dt', {className: 'micro', textContent: label}), el('dd', {}, [stars(v), el('span', {className: 'score-part-num', textContent: mark(v)})])]))) : null,
       ]),
-      el('h3', {className: 'spot-name wide', textContent: s.nombre}),
+      el('h3', {className: 'spot-name wide'}, [s.lat != null && s.lng != null ? el('a', {href: `mapa.html#sitio-${encodeURIComponent(s.id ?? s.nombre)}`, textContent: s.nombre}) : s.nombre]),
       el('div', {className: 'spot-meta micro'}, [el('span', {textContent: s.tipo}), s.zona ? el('span', {textContent: s.zona}) : null, s.precio ? el('span', {textContent: euros(s.precio)}) : null]),
       el('div', {className: 'spot-side'}, [
         (s.fotos || []).length ? el('div', {className: 'spot-photos'}, s.fotos.map(src => el('figure', {className: 'slot spot-photo'}, [el('img', {src, alt: `Foto de ${s.nombre}`, loading: 'lazy', decoding: 'async'})]))) : null,
@@ -266,11 +469,13 @@
   }
 
   const firstLine = text => { const line = String(text || '').split('\n')[0].trim(); return line.length > 40 ? `${line.slice(0, 39)}…` : line; };
-  fetch('instagram.json', {cache: 'no-cache'}).then(r => (r.ok ? r.json() : null)).then(data => {
-    if (!data?.posts?.length) return;
-    club.instagram = data.posts.map(p => ({...p, carrete: 'Instagram', label: firstLine(p.texto) || 'Instagram', alt: String(p.texto || '').slice(0, 200) || 'Publicación de Instagram de The Big Boy Rules', alto: p.alto / p.ancho}));
+  // One more try if the first fails (a bad moment of the phone's connection); only then is it said that there are none.
+  const loadInstagram = tries => fetch('instagram.json', {cache: 'no-cache'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
+    club.instagram = (data?.posts || []).map(p => ({...p, carrete: 'Instagram', label: firstLine(p.texto) || 'Instagram', alt: String(p.texto || '').slice(0, 200) || 'Publicación de Instagram de The Big Boy Rules', alto: p.alto / p.ancho}));
+    waiting = false;
     renderAll();
-  }).catch(() => {});
+  }).catch(() => { if (tries) setTimeout(() => loadInstagram(tries - 1), 1500); else { waiting = false; renderAll(); } });
+  loadInstagram(1);
 
   // Photos fade in once loaded instead of popping in one by one (see html.js .slot img in site.css).
   const markLoaded = () => $$('.slot img').forEach(img => { if (img.complete) img.classList.add('is-loaded'); });
@@ -281,12 +486,12 @@
   // photos makes them fade in again, which reads as a blink.
   let shown = '';
   function renderAll() {
-    const key = JSON.stringify([club, window.BBSite?.who || null]);
+    const key = JSON.stringify([club, waiting, window.BBSite?.who || null]);
     if (key === shown) return;
     shown = key;
-    renderHome(); renderLooks(); renderPlanes(); renderJuegos(); renderFotos(); renderSitios(); window.BBSite.renderMapa?.(); reveal(); markLoaded();
+    renderHome(); renderLooks(); renderPlanes(); renderJuegos(); renderFotos(); renderSitios(); window.BBSite.renderMapa?.(); reveal(); markLoaded(); arrive();
   }
-  window.BBSite = {club, renderAll, el, $, $$, stars, average, mark, plataformas: PLATAFORMAS, sitios: allSitios, planes: allPlanes, matchGame, matchGames, cover, carretes: () => [...new Set(allFotos().map(f => f.carrete))], tools: null, who: null};
+  window.BBSite = {club, renderAll, el, $, $$, stars, average, mark, plataformas: PLATAFORMAS, sitios: allSitios, planes: allPlanes, euros, date, countdown, matchGame, matchGames, cover, carretes: () => [...new Set(allFotos().map(f => f.carrete))], tools: null, who: null};
 
   // ---------------------------------------------------------------- cookie notice
   // Only technical storage is used, so this informs rather than asks. Shown once.
@@ -313,13 +518,13 @@
 
   // ---------------------------------------------------------------- the name fills its line exactly
   function fit() {
-    for (const node of $$('.hero-mark')) {
+    for (const node of $$('.hero-mark, .moda-mark')) {
       const box = node.parentElement, style = getComputedStyle(box);
       const room = Math.min(box.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight), 1520);
       node.style.fontSize = '100px';
-      node.style.display = 'inline-block';
+      node.style.display = 'inline-block'; node.style.width = 'max-content';
       const width = node.getBoundingClientRect().width;
-      node.style.display = '';
+      node.style.display = node.style.width = '';
       if (width && room) node.style.fontSize = `${Math.floor((100 * room / width) * 100) / 100}px`;
     }
   }
@@ -338,6 +543,27 @@
     if (!document.documentElement.classList.contains('ready')) for (const n of fresh) if (n.getBoundingClientRect().top < innerHeight) n.classList.add('is-in', 'instant');
     const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'});
     fresh.filter(n => !n.classList.contains('is-in')).forEach(n => io.observe(n));
+  }
+  // ---------------------------------------------------------------- entrances
+  // The part of each entrance made with content that may come from the server: once per visit, the first time it
+  // is on the page and in sight. The rest is in site.css («entrances»).
+  let arrived = false;
+  function arrive() {
+    if (arrived || still.matches || !document.documentElement.classList.contains('enters')) return;
+    if (performance.now() > 8000) { arrived = true; return; }
+    const seen = node => { const b = node.getBoundingClientRect(); return b.bottom > 0 && b.top < innerHeight && b.left < innerWidth; };
+    const sheet = $('.sheet-day'), spots = $$('.spot').filter(seen), frames = $$('.reel .frame').filter(seen).slice(0, 4);
+    if (!sheet && !spots.length && !frames.length) return;
+    arrived = true;
+    if (sheet && seen(sheet)) {
+      const torn = el('div', {className: 'sheet-torn'}, [el('p', {className: 'sheet-num wide', textContent: String(new Date().getDate())})]);
+      torn.setAttribute('aria-hidden', 'true');
+      sheet.append(torn);
+      const fall = torn.animate([{transform: 'none'}, {transform: 'rotate(5deg) translateY(4%)', offset: 0.3}, {transform: 'rotate(24deg) translateY(130%)'}], {duration: 1000, delay: 450, fill: 'both', easing: 'cubic-bezier(.5, 0, .8, .6)'});
+      fall.onfinish = () => torn.replaceWith();
+    }
+    spots.forEach((spot, s) => $$('.stars', spot).forEach((row, r) => row.animate([{clipPath: 'inset(0 100% 0 0)'}, {clipPath: 'inset(0)'}], {duration: 450, delay: 550 + s * 120 + r * 90, fill: 'backwards', easing: 'steps(5)'})));
+    frames.forEach((frame, i) => $('.slot', frame)?.animate([{filter: 'brightness(2.6) contrast(.15)'}, {filter: 'brightness(1.3) contrast(.7)', offset: 0.6}, {filter: 'none'}], {duration: 1500, delay: i * 130, fill: 'backwards', easing: 'ease-out'}));
   }
   renderAll();
 })();

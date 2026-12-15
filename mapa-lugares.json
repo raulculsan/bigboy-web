@@ -1,5 +1,5 @@
 {
-  "nota": "Tiendas y campos que salen en el mapa del club, además de las reseñas y los planes. Posiciones del localizador oficial de The North Face, de OpenStreetMap y de las fichas de plairsoft.com (noviembre de 2026). Para añadir uno: tipo tienda o airsoft, marca si es tienda, nombre, dirección, lat y lng; después, python3 scripts/build-map-tiles.py para el detalle de calle alrededor.",
+  "nota": "Tiendas y campos que salen en el mapa del club, además de las reseñas y los planes. Posiciones de los localizadores oficiales de The North Face y Carhartt WIP (Augusto Figueroa), de OpenStreetMap y de las fichas de plairsoft.com (noviembre de 2026). Para añadir uno: tipo tienda o airsoft, marca si es tienda, nombre, dirección, lat y lng; después, subir el número de mapa-lugares.json?v= en site/site-mapa.js y python3 scripts/build-map-tiles.py para el detalle de calle alrededor.",
   "lugares": [
     {
       "tipo": "tienda",
@@ -44,10 +44,10 @@
     {
       "tipo": "tienda",
       "marca": "Carhartt WIP",
-      "nombre": "Carhartt WIP Xanadú",
-      "direccion": "Centro Comercial Madrid Xanadú, planta 1, local 234, 28939 Arroyomolinos",
-      "lat": 40.29815,
-      "lng": -3.92674
+      "nombre": "Carhartt WIP Augusto Figueroa",
+      "direccion": "Calle de Augusto Figueroa, 11, 28004 Madrid",
+      "lat": 40.422974,
+      "lng": -3.699793
     },
     {
       "tipo": "tienda",
