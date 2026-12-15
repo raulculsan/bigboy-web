@@ -596,6 +596,7 @@
           ...place.resenas.map(r => el('figure', {className: 'venue-review'}, [
             el('blockquote', {textContent: r.dice}),
             el('figcaption', {textContent: [r.quien, r.fecha && site.date(r.fecha), many ? `${mark(r.estrellas)} de 5` : null].filter(Boolean).join(' · ')}),
+            site.shareButton?.(r),
           ])),
           place.direccion ? el('p', {className: 'venue-address', textContent: place.direccion}) : null,
           links(place, 'sitio', 'sitios.html', 'Todas las reseñas'),
@@ -1331,7 +1332,9 @@
   let linked = decodeURIComponent(location.hash.match(/^#sitio-(.+)$/)?.[1] || '');
   function focusLinked(list) {
     if (!linked || !map) return;
-    const point = list.find(p => p.kind === 'sitio' && p.data.resenas.some(r => String(r.id ?? r.nombre) === linked));
+    // A shared review whose page was not made yet comes with only the start of its id (ir.js).
+    const same = r => String(r.id ?? r.nombre) === linked || (/^[0-9a-f]{8}$/.test(linked) && String(r.id || r.clave).replace(/-/g, '').startsWith(linked));
+    const point = list.find(p => p.kind === 'sitio' && p.data.resenas.some(same));
     if (!point) return;
     linked = '';
     openVenue(point.data);
@@ -1442,7 +1445,9 @@
     const landing = !linked && !calm() && document.documentElement.classList.contains('enters');
     map = new maplibregl.Map({
       container: box, style, center: CENTRO, zoom: startZoom() - (landing ? 1.5 : 0), ...(landing ? {pitch: 0, bearing: 0} : VISTA), minZoom: 9.5, maxZoom: 17.8, maxPitch: 66,
-      maxBounds: AREA, fadeDuration: 350, renderWorldCopies: false,
+      maxBounds: AREA,
+      // Labels appear at once: with a fade, the ones that flicker in 3D kept the whole map redrawing 120 times a second.
+      fadeDuration: 0, renderWorldCopies: false,
       // Keep plenty of map pieces in memory so going back never reloads them.
       maxTileCacheSize: 800, cancelPendingTileRequestsWhileZooming: false,
       // iPhones draw at 3x; 1.5x is still crisp for a map and moves much more smoothly.

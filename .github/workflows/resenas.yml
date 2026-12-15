@@ -1,0 +1,37 @@
+# Keeps one share page per review (r/<name>-<id>.html) with its photo and mark, so a shared link
+# shows the review in WhatsApp and the like. Every 10 minutes it reads the public reviews and commits
+# only when something changed, which republishes GitHub Pages. No secrets: it reads app/config.js.
+name: Reseñas para compartir
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: resenas
+  cancel-in-progress: false
+
+jobs:
+  pages:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: Hacer las páginas
+        run: node .github/resenas.mjs
+      - name: Publicar cambios
+        run: |
+          git add r
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -qm 'Reseñas para compartir'
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main

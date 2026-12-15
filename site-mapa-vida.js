@@ -4,6 +4,9 @@
    (vendor/maplibre): si un día cambia por dentro, el mapa se queda liso, como antes. */
 (() => {
   'use strict';
+  // What moves on its own (traffic, trees, water, the way) is drawn some 30 times a second, not at the screen's
+  // 120: it looks the same and costs a quarter. Only while the window is in front; all layers share one timer.
+  const soon = map => { if (map.__soon || document.hidden || !document.hasFocus()) return; map.__soon = setTimeout(() => { map.__soon = 0; map.triggerRepaint(); }, 33); };
   const TREES = 'tiles/arboles/', MOST = 9000, VERSION = '?v=2', N = 2 ** 14;
   const LOOK = {
     dia: {roof: [0.93, 0.80, 0.70], slab: [0.80, 0.83, 0.90], warm: 0, lit: 0, glint: [0.75, 0.93, 0.98], deep: 0.05,
@@ -89,7 +92,7 @@
     let touched = performance.now(), wet = false;
     const look = () => { touched = performance.now(); try { wet = map.getZoom() > 14 && map.queryRenderedFeatures({layers: layers.filter(id => map.getLayer(id))}).length > 0; } catch { wet = false; } };
     map.on('moveend', look); map.once('idle', look);
-    setInterval(() => { if (wet && !document.hidden && !calm() && performance.now() - touched < REST) map.triggerRepaint(); }, 50);
+    setInterval(() => { if (wet && !calm() && performance.now() - touched < REST) soon(map); }, 50);
   }
 
   // --- The trees -------------------------------------------------------------------------------
@@ -221,7 +224,7 @@
         }
         gl.bindVertexArray(null);
         // They keep moving while someone is looking; after a while without touching the map they rest.
-        if (sways && !document.hidden && time - touched < 40000) map.triggerRepaint();
+        if (sways && time - touched < 30000) soon(map);
       },
     };
   }

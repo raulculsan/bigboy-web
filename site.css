@@ -904,3 +904,9 @@ main:has(.plate) + .foot { margin-top: 0; }
 @keyframes bill { from { transform: translateY(-92%); } }
 @keyframes echo { from { opacity: .5; transform: translate(var(--x), var(--y)); filter: blur(2px); } 65% { opacity: .3; } to { opacity: 0; transform: none; filter: blur(0); } }
 @keyframes screen-on { from { clip-path: inset(49.7% 0); filter: brightness(3); } 55% { clip-path: inset(0); filter: brightness(1.8); } to { clip-path: inset(0); filter: none; } }
+
+/* Sharing a review: a quiet text button; it says «Enlace copiado» where the phone has no share sheet. */
+.share-review { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.spot-foot .share-review { min-height: 0; color: var(--ink); }
+.venue-review .share-review { color: var(--tinta); font-size: 14px; }
+.share-review:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }

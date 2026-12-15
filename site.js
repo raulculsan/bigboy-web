@@ -23,10 +23,10 @@
   // calidad, precioEstrellas y servicio: de 1 a 5, con medias (4.5). La nota general es su media.
   // precio: 1 a 4 €, opcional
   const SITIOS = [
-    {nombre: 'Cafetería el Rincón', tipo: 'Bar', zona: 'Ciudad Lineal', direccion: 'C. de José María Cavero, 15', lat: 40.44815, lng: -3.64795, calidad: 4, precioEstrellas: 5, servicio: 4, dice: 'Mejor calidad que los otros bares.', quien: 'Kike', fecha: '2026-07-28', mapa: 'https://maps.app.goo.gl/1tcR2HNsdzG3hmbW8', fotos: ['fotos/sitios/cafeteria-el-rincon-1.jpg', 'fotos/sitios/cafeteria-el-rincon-2.jpg']},
-    {nombre: 'Tierra Burrito', tipo: 'Restaurante', zona: 'Ópera', direccion: 'Plaza de Isabel II, 5', lat: 40.418481, lng: -3.709416, calidad: 4, precioEstrellas: 3.5, servicio: 4, dice: 'Te llena bien, un poco caro para solo un burrito.', quien: 'Raúl', fecha: '2026-11-25', mapa: 'https://www.google.com/maps/search/?api=1&query=Tierra+Burrito+Plaza+de+Isabel+II+5+Madrid', fotos: ['fotos/sitios/tierra-burrito-opera-1.jpg', 'fotos/sitios/tierra-burrito-opera-2.jpg']},
-    {nombre: 'Steakburger', tipo: 'Restaurante', zona: 'Fuencarral', direccion: 'Calle de Fuencarral, 73', lat: 40.42487, lng: -3.70085, calidad: 5, precioEstrellas: 4, servicio: 4.5, dice: 'Buena calidad y servicio.', quien: 'Raúl', fecha: '2026-11-12', mapa: 'https://www.google.com/maps/search/?api=1&query=Steakburger+Calle+de+Fuencarral+73+Madrid', fotos: ['fotos/sitios/steakburger-fuencarral-1.jpg', 'fotos/sitios/steakburger-fuencarral-2.jpg']},
-    {nombre: 'Alright', tipo: 'Restaurante', zona: 'Gregorio Marañón', direccion: 'C. de López de Hoyos, 8', lat: 40.43689, lng: -3.6873, calidad: 4, precioEstrellas: 3, servicio: 4.5, dice: 'Alitas: poca cantidad para el precio. Hamburguesa pequeña para el precio, pero buen sabor.', quien: 'Kike', fecha: '2026-11-27', mapa: 'https://www.google.com/maps/search/?api=1&query=Alright+Calle+de+L%C3%B3pez+de+Hoyos+8+Madrid', fotos: ['fotos/sitios/alright-lopez-de-hoyos-1.jpg']},
+    {nombre: 'Cafetería el Rincón', clave: 'c4f3e1a0', tipo: 'Bar', zona: 'Ciudad Lineal', direccion: 'C. de José María Cavero, 15', lat: 40.44815, lng: -3.64795, calidad: 4, precioEstrellas: 5, servicio: 4, dice: 'Mejor calidad que los otros bares.', quien: 'Kike', fecha: '2026-07-28', mapa: 'https://maps.app.goo.gl/1tcR2HNsdzG3hmbW8', fotos: ['fotos/sitios/cafeteria-el-rincon-1.jpg', 'fotos/sitios/cafeteria-el-rincon-2.jpg']},
+    {nombre: 'Tierra Burrito', clave: 'b7a1e2d9', tipo: 'Restaurante', zona: 'Ópera', direccion: 'Plaza de Isabel II, 5', lat: 40.418481, lng: -3.709416, calidad: 4, precioEstrellas: 3.5, servicio: 4, dice: 'Te llena bien, un poco caro para solo un burrito.', quien: 'Raúl', fecha: '2026-11-25', mapa: 'https://www.google.com/maps/search/?api=1&query=Tierra+Burrito+Plaza+de+Isabel+II+5+Madrid', fotos: ['fotos/sitios/tierra-burrito-opera-1.jpg', 'fotos/sitios/tierra-burrito-opera-2.jpg']},
+    {nombre: 'Steakburger', clave: '5e4b0c27', tipo: 'Restaurante', zona: 'Fuencarral', direccion: 'Calle de Fuencarral, 73', lat: 40.42487, lng: -3.70085, calidad: 5, precioEstrellas: 4, servicio: 4.5, dice: 'Buena calidad y servicio.', quien: 'Raúl', fecha: '2026-11-12', mapa: 'https://www.google.com/maps/search/?api=1&query=Steakburger+Calle+de+Fuencarral+73+Madrid', fotos: ['fotos/sitios/steakburger-fuencarral-1.jpg', 'fotos/sitios/steakburger-fuencarral-2.jpg']},
+    {nombre: 'Alright', clave: 'a11b0f36', tipo: 'Restaurante', zona: 'Gregorio Marañón', direccion: 'C. de López de Hoyos, 8', lat: 40.43689, lng: -3.6873, calidad: 4, precioEstrellas: 3, servicio: 4.5, dice: 'Alitas: poca cantidad para el precio. Hamburguesa pequeña para el precio, pero buen sabor.', quien: 'Kike', fecha: '2026-11-27', mapa: 'https://www.google.com/maps/search/?api=1&query=Alright+Calle+de+L%C3%B3pez+de+Hoyos+8+Madrid', fotos: ['fotos/sitios/alright-lopez-de-hoyos-1.jpg']},
   ];
 
   const average = marks => Math.round(marks.reduce((a, b) => a + b, 0) / marks.length * 100) / 100;
@@ -462,6 +462,7 @@
           s.direccion ? el('span', {textContent: s.direccion}) : null,
           s.mapa ? el('a', {href: s.mapa, target: '_blank', rel: 'noopener', textContent: 'Cómo llegar'}) : null,
           s.lat != null && s.lng != null ? el('a', {href: `mapa.html#sitio-${encodeURIComponent(s.id ?? s.nombre)}`, textContent: 'Ver en el mapa'}) : null,
+          shareButton(s),
           tools(s),
         ]),
       ]),
@@ -491,7 +492,32 @@
     shown = key;
     renderHome(); renderLooks(); renderPlanes(); renderJuegos(); renderFotos(); renderSitios(); window.BBSite.renderMapa?.(); reveal(); markLoaded(); arrive();
   }
-  window.BBSite = {club, renderAll, el, $, $$, stars, average, mark, plataformas: PLATAFORMAS, sitios: allSitios, planes: allPlanes, euros, date, countdown, matchGame, matchGames, cover, carretes: () => [...new Set(allFotos().map(f => f.carrete))], tools: null, who: null};
+  // Sharing a review: its own page (r/<name>-<id>, made by .github/resenas.mjs) shows the photo and the mark
+  // in WhatsApp and the like, and sends whoever opens it to the map with the review open.
+  // The address is made the same way as in resenas.mjs.
+  const shareSlug = r => `${String(r.nombre || 'sitio').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40).replace(/-+$/, '') || 'sitio'}-${String(r.id || r.clave).replace(/-/g, '').slice(0, 8)}`;
+  // Reviews from the database have an id; the ones written into this file, a fixed clave.
+  const shareable = r => /^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(String(r?.id || '')) || /^[0-9a-f]{8}$/.test(String(r?.clave || ''));
+  function shareButton(r) {
+    if (!shareable(r)) return null;
+    const button = el('button', {type: 'button', className: 'share-review', textContent: 'Compartir'});
+    button.addEventListener('click', async () => {
+      const url = `${location.origin}/r/${shareSlug(r)}`, text = `${r.nombre}: ${mark(r.estrellas)}/5 según ${r.quien || r.autor || 'el club'}`;
+      try {
+        if (navigator.share) { await navigator.share({title: r.nombre, text, url}); return; }
+        await navigator.clipboard.writeText(url);
+        button.textContent = 'Enlace copiado';
+        setTimeout(() => { button.textContent = 'Compartir'; }, 2200);
+      } catch (error) {
+        if (error?.name === 'AbortError') return;
+        button.textContent = 'No se pudo compartir';
+        setTimeout(() => { button.textContent = 'Compartir'; }, 2200);
+      }
+    });
+    return button;
+  }
+
+  window.BBSite = {club, renderAll, shareButton, el, $, $$, stars, average, mark, plataformas: PLATAFORMAS, sitios: allSitios, planes: allPlanes, euros, date, countdown, matchGame, matchGames, cover, carretes: () => [...new Set(allFotos().map(f => f.carrete))], tools: null, who: null};
 
   // ---------------------------------------------------------------- cookie notice
   // Only technical storage is used, so this informs rather than asks. Shown once.

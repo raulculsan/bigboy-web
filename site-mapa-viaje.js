@@ -4,6 +4,9 @@
    Es una capa propia de WebGL; los modelos se hacen aquí con unas pocas cajas, sin descargar nada. */
 (() => {
   'use strict';
+  // What moves on its own (traffic, trees, water, the way) is drawn some 30 times a second, not at the screen's
+  // 120: it looks the same and costs a quarter. Only while the window is in front; all layers share one timer.
+  const soon = map => { if (map.__soon || document.hidden || !document.hasFocus()) return; map.__soon = setTimeout(() => { map.__soon = 0; map.triggerRepaint(); }, 33); };
   const CIRCLE = 40075016.686, rad = Math.PI / 180;
   const world = ([lng, lat]) => [(lng + 180) / 360, (1 - Math.log(Math.tan(lat * rad) + 1 / Math.cos(lat * rad)) / Math.PI) / 2];
   const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
@@ -632,7 +635,7 @@
         }
         const wake = () => { touched = performance.now(); map.triggerRepaint(); };
         for (const name of ['move', 'click', 'touchstart']) map.on(name, () => { if (way) wake(); });
-        document.addEventListener('visibilitychange', () => { if (way && !document.hidden) wake(); });
+        document.addEventListener('visibilitychange', () => { if (way && !document.hidden) wake(); }); addEventListener('focus', () => { if (way) wake(); });
       },
       /* `rides`: [{puntos, paradas, linea: {m, c}, desde}], in the order of the trip; `lines`: the metro network to show around, or none. */
       show({rides, lines = []}) {
@@ -809,7 +812,8 @@
         gl.depthFunc(gl.LEQUAL); gl.depthMask(true); lines(false); vehicles(1, false);
         gl.bindVertexArray(null);
         // It rests after a while without anybody touching the map.
-        if (!still && !document.hidden && performance.now() - touched < 90000) map.triggerRepaint();
+        // The film runs at the screen's own pace; a route just left on the map, at the calmer one.
+        if (way?.cine && !document.hidden) map.triggerRepaint(); else if (!still && performance.now() - touched < 90000) soon(map);
       },
     };
     return self;

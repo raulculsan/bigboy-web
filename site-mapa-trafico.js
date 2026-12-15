@@ -3,6 +3,9 @@
    Usa los modelos de cajas de site-mapa-viaje.js; no descarga nada. */
 (() => {
   'use strict';
+  // What moves on its own (traffic, trees, water, the way) is drawn some 30 times a second, not at the screen's
+  // 120: it looks the same and costs a quarter. Only while the window is in front; all layers share one timer.
+  const soon = map => { if (map.__soon || document.hidden || !document.hasFocus()) return; map.__soon = setTimeout(() => { map.__soon = 0; map.triggerRepaint(); }, 33); };
   const V = window.bbrViaje;
   if (!V?.MODELS) return;
   const CIRCLE = 40075016.686, rad = Math.PI / 180;
@@ -16,7 +19,7 @@
   const BUS = [0.13, 0.36, 0.72];
   const GLASS = {dia: [0.16, 0.2, 0.3], tarde: [0.3, 0.28, 0.42], noche: [0.08, 0.08, 0.15]};
   const SHADE = {dia: [0.78, 1.06], tarde: [0.72, 1.02], noche: [0.62, 0.9]};
-  const FROM = 15.2, MOST = 120, REST = 60000;
+  const FROM = 15.2, MOST = 120, REST = 30000;
 
   function layer({moment, light, calm}) {
     let map, program = null, shapes = {}, origin = null, roads = [], cars = [], last = 0, touched = performance.now(), quiet = false;
@@ -105,7 +108,7 @@
         const wake = () => { touched = performance.now(); map.triggerRepaint(); };
         for (const name of ['move', 'click', 'touchstart']) map.on(name, wake);
         map.on('moveend', look); map.once('idle', look);
-        document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); }); addEventListener('focus', wake);
       },
       // While a route is marked, the street is left for it.
       quiet(on) { quiet = on; map?.triggerRepaint(); },
@@ -137,7 +140,7 @@
           gl.bindVertexArray(s.array); gl.drawArrays(gl.TRIANGLES, 0, s.count);
         }
         gl.bindVertexArray(null);
-        if (!still && !document.hidden && now - touched < REST) map.triggerRepaint();
+        if (!still && now - touched < REST) soon(map);
       },
     };
     return self;
