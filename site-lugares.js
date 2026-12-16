@@ -154,7 +154,7 @@
     const nombre = bits.slice(0, at < 0 ? 1 : at).join(', ').split(/\s+[|·–—]\s+|\s+-\s+/)[0].trim().slice(0, 80);
     if (at < 0) return {nombre, direccion: '', zona: ''};
     const rest = bits.slice(at), number = /^\d{1,3}\b/.test(rest[1] || '') ? rest[1].match(/^\d{1,3}/)[0] : '';
-    const after = rest.slice(number ? 2 : 1).filter(b => !/\d|^(España|Spain|Madrid|bajo|local)$/i.test(b));
+    const after = rest.slice(number ? 2 : 1).filter(b => !/\d|^(España|Spain|Madrid|bajo|local|s\/n|sn|sin número|sin numero)$/i.test(b));
     const town = rest.join(', ').match(/\b28\d{3}\s+([^,]+)/)?.[1]?.trim();
     return {nombre, direccion: [rest[0], number].filter(Boolean).join(', ').slice(0, 120), zona: (after[0] || (town && town !== 'Madrid' ? town : '')).slice(0, 40), municipio: town || ''};
   }
@@ -185,8 +185,9 @@
       return {best: own, options: [own]};
     }
     let options = found, best = sure(found) || (vista && found.filter(p => p.full && metres(p, vista) < 400).sort((a, b) => metres(a, vista) - metres(b, vista))[0]) || null;
-    // The street is on the map but not that number: the middle of the street, said as such.
-    if (!best && at && street(direccion).numero) best = {nombre: name || 'Este sitio', lat: at.lat, lng: at.lng, calle: direccion.trim(), zona: at.zona || await quarter(at), aprox: true};
+    // The street is on the map but not that number, or it has none («s/n», as a shopping centre):
+    // the middle of the street, said as such.
+    if (!best && at) best = {nombre: name || 'Este sitio', lat: at.lat, lng: at.lng, calle: direccion.trim(), zona: at.zona || await quarter(at), aprox: true};
     if (!found.length && name.length > 3) options = (await photon(name).catch(() => [])).filter(f => ['amenity', 'shop', 'leisure', 'tourism'].includes(f.osm_key) && f.name && core(name).some(w => core(f.name).some(o => near(w, o))) && core(name).every(w => core([f.name, f.street, f.district].join(' ')).some(o => near(w, o))))
       .map(f => ({nombre: f.name, lat: f.lat, lng: f.lng, calle: [f.street, f.housenumber].filter(Boolean).join(', '), zona: f.district || f.city || '', tipo: {bar: 'Bar', pub: 'Bar', cafe: 'Café'}[f.osm_value] || (f.osm_key === 'amenity' ? 'Restaurante' : f.osm_key === 'shop' ? 'Tienda' : 'Otro'), exact: plain(f.name) === plain(name), full: true, score: 1})).slice(0, 5);
     if (!best && options.length === 1 && options[0].exact) best = options[0];
