@@ -749,7 +749,7 @@ main:has(.plate) + .foot { margin-top: 0; }
 .is-near .venue-name { padding-right: 44px; font-size: 28px; line-height: 1.05; }
 .is-near .venue-others { padding-top: 4px; }
 .is-barrios .venue-name { font-size: 52px; }
-.barrios-tally { display: grid; grid-template-columns: repeat(21, 1fr); gap: 3px; }
+.barrios-tally { display: grid; grid-template-columns: repeat(22, 1fr); gap: 3px; }
 .barrios-tally i { height: 16px; background: #ffffff1f; }
 .barrios-tally .is-ours { background: #ff3d8b; }
 .barrios-rest { display: grid; gap: 6px; padding-top: 12px; border-top: 1px solid #ffffff24; }

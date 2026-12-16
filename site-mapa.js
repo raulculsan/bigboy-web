@@ -1284,9 +1284,9 @@
     seek(pie);
   }
 
-  // ---- Barrios conquistados: a district is ours once we have reviewed a place in it.
+  // ---- Zonas conquistadas: a district of Madrid or a town around it is ours once we have reviewed a place in it.
   let districts = null, conquest = null;
-  fetch('mapa-distritos.json?v=1').then(r => (r.ok ? r.json() : null)).then(d => { if (d) { districts = d.features; paint(); } }).catch(() => {});
+  fetch('mapa-distritos.json?v=2').then(r => (r.ok ? r.json() : null)).then(d => { if (d) { districts = d.features; paint(); } }).catch(() => {});
   const within = ({lng, lat}, {geometry}) => inside([+lng, +lat], geometry.coordinates[0]) && !geometry.coordinates.slice(1).some(hole => inside([+lng, +lat], hole));
   function conquer() {
     if (!districts) return;
@@ -1294,8 +1294,8 @@
     for (const d of districts) { d.properties.sitios = spots.filter(s => within(s, d)).length; d.properties.mio = d.properties.sitios > 0; }
     const ours = districts.filter(d => d.properties.mio).length;
     if (!conquest) { conquest = el('button', {type: 'button', className: 'chip map-key is-barrios', onclick: event => showDistricts(event.currentTarget)}); filters?.append(conquest); }
-    conquest.textContent = `Barrios ${ours}/${districts.length}`;
-    conquest.setAttribute('aria-label', `Barrios conquistados: ${ours} de ${districts.length}`);
+    conquest.textContent = `Zonas ${ours}/${districts.length}`;
+    conquest.setAttribute('aria-label', `Zonas conquistadas: ${ours} de ${districts.length}`);
     if (ready) map.getSource('distritos').setData({type: 'FeatureCollection', features: districts.map(({type, properties, geometry}) => ({type, geometry, properties: {mio: properties.mio}}))});
   }
   const around = d => { const all = new maplibregl.LngLatBounds(); for (const p of d.geometry.coordinates[0]) all.extend(p); return all; };
@@ -1306,17 +1306,21 @@
     const card = el('section', {className: 'venue is-shop is-barrios', tabIndex: -1}, [
       closeButton(),
       el('div', {className: 'venue-scroll'}, [el('div', {className: 'venue-body'}, [
-        el('p', {className: 'venue-kind micro', textContent: 'Barrios conquistados'}),
+        el('p', {className: 'venue-kind micro', textContent: 'Zonas conquistadas'}),
         el('h2', {className: 'venue-name wide', textContent: `${ours.length} de ${districts.length}`}),
         tally,
         ours.length ? el('div', {className: 'venue-others'}, ours.map(d => el('button', {type: 'button', onclick: () => move(around(d), 40)}, [el('span', {textContent: d.properties.nombre}), el('small', {textContent: d.properties.sitios === 1 ? '1 sitio' : `${d.properties.sitios} sitios`})]))) : null,
-        rest.length ? el('div', {className: 'barrios-rest'}, [el('p', {className: 'micro', textContent: 'Por conquistar'}), el('p', {textContent: rest.map(d => d.properties.nombre).join(', ')})]) : null,
-        el('p', {className: 'venue-small', textContent: 'Un distrito es nuestro en cuanto reseñamos un sitio en él.'}),
+        // What is left: the districts of the city, then the towns around it.
+        ...[['distrito', 'Por conquistar en Madrid'], ['municipio', 'Por conquistar alrededor']].map(([kind, title]) => {
+          const left = rest.filter(d => (d.properties.tipo || 'distrito') === kind);
+          return left.length ? el('div', {className: 'barrios-rest'}, [el('p', {className: 'micro', textContent: title}), el('p', {textContent: left.map(d => d.properties.nombre).join(', ')})]) : null;
+        }),
+        el('p', {className: 'venue-small', textContent: 'Una zona es nuestra en cuanto reseñamos un sitio en ella: los 21 distritos de Madrid y los pueblos de alrededor.'}),
       ])]),
     ]);
-    card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', 'Barrios conquistados');
+    card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', 'Zonas conquistadas');
     showCard(card, from);
-    move(new maplibregl.LngLatBounds([-3.8, 40.34], [-3.56, 40.5]), 10);
+    move(new maplibregl.LngLatBounds([-3.92, 40.23], [-3.36, 40.61]), 10);
   }
 
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
