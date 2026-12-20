@@ -928,3 +928,20 @@ main:has(.plate) + .foot { margin-top: 0; }
 .postcard .stars svg { width: 26px; fill: #ffffff2e; }
 .postcard .star-on svg { fill: #f1eef6; }
 .postcard-logo { margin-top: auto; width: 96px; height: auto; opacity: .9; }
+/* ¿Dónde comemos hoy? y la ficha de cada zona (site-mapa.js). */
+.map-key.is-hambre::before { border-radius: 0; background: #f1eef6; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.venue .pick { display: grid; gap: 8px; }
+.venue .pick .micro { margin: 0; color: var(--suave); }
+.venue .pick-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.venue .chip { min-height: 40px; border-color: #ffffff3d; color: var(--tinta); touch-action: manipulation; }
+.venue .chip[aria-pressed="true"] { border-color: var(--tinta); background: var(--tinta); color: var(--fondo); }
+@media (hover: hover) and (pointer: fine) { .venue .chip:hover { border-color: var(--tinta); } }
+.is-hambre .venue-links { padding-top: 6px; }
+.venue.is-zona .venue-name { font-size: 44px; line-height: .95; }
+.zone-score { display: flex; align-items: center; gap: 16px; }
+.zone-mark { margin: 0; font-size: 56px; line-height: .85; }
+.zone-score .venue-small { margin: 6px 0 0; }
+.venue-plain { min-height: 44px; padding: 0; border: 0; background: none; color: var(--tinta); font: 600 1em/1.2 Archivo, sans-serif; text-decoration: underline; text-underline-offset: .25em; cursor: pointer; touch-action: manipulation; }
+@media (max-width: 759px) { .venue.is-zona .venue-name { font-size: 36px; } .zone-mark { font-size: 46px; } }
+.share-ranking { margin: 4px 0 8px; color: var(--ink); font: 600 14px/1 Archivo, sans-serif; }
+.spot-rank { color: var(--ink); font-weight: 700; }

@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; font-src 'self' data:; connect-src 'self' https://nfvggpgeypkkqceivkaq.supabase.co wss://nfvggpgeypkkqceivkaq.supabase.co https://tiles.openfreemap.org https://photon.komoot.io https://api.open-meteo.com; worker-src 'self' blob:; child-src blob:; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://nfvggpgeypkkqceivkaq.supabase.co wss://nfvggpgeypkkqceivkaq.supabase.co https://tiles.openfreemap.org https://photon.komoot.io https://api.open-meteo.com; worker-src 'self' blob:; child-src blob:; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#e4e4e0">
@@ -13,7 +13,7 @@
   <link rel="icon" href="/app/icons/icon-192.png">
   <link rel="preload" href="fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script src="site-boot.js?v=2"></script>
-  <link rel="stylesheet" href="site.css?v=89">
+  <link rel="stylesheet" href="site.css?v=90">
 </head>
 <body class="is-cookies">
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -30,13 +30,13 @@
     <div class="wrap">
       <header class="page-head"><h1 class="wide">Cookies</h1><div class="page-head-row"><p class="lede">Qué guarda esta web en tu dispositivo, y por qué.</p></div></header>
       <article class="legal-text">
-<p class="legal-date">Actualizada el 22 de noviembre de 2026.</p>
+<p class="legal-date">Actualizada el 20 de diciembre de 2026.</p>
 
 <h2>Qué son</h2>
 <p>Las cookies y otros sistemas parecidos, como el almacenamiento local del navegador, son pequeños datos que una web guarda en tu dispositivo para funcionar o para recordar algo de ti.</p>
 
 <h2>Lo que usamos</h2>
-<p>En thebigboyrules.com <strong>no usamos cookies de publicidad, de análisis ni de terceros</strong>. No te seguimos por otras webs ni medimos tus visitas. Solo guardamos lo imprescindible para que la web funcione:</p>
+<p>En thebigboyrules.com <strong>no usamos cookies de publicidad, de análisis ni de terceros</strong>. No te seguimos por otras webs. Sí contamos las visitas, de forma anónima y sin cookies (lo explicamos más abajo). Solo guardamos lo imprescindible para que la web funcione:</p>
 <table>
   <thead><tr><th>Nombre</th><th>Para qué sirve</th><th>Cuánto dura</th></tr></thead>
   <tbody>
@@ -52,7 +52,8 @@
 <p>Si en el mapa pides qué tienes cerca o una ruta, tu navegador te pregunta si quieres dar tu ubicación. Solo se usa en tu dispositivo mientras tienes el mapa abierto: no se guarda ni se envía a nadie.</p>
 <p>Al escribir una reseña puedes tocar «Estoy aquí ahora» para ver los sitios que tienes al lado: tu ubicación se compara en tu dispositivo con nuestra lista. Si eliges uno se publica el punto de ese sitio; si eliges «Otro sitio, justo aquí», se publica el punto donde estás. Si pegas un enlace corto de Google Maps, nuestro servidor le pregunta a Google a qué sitio lleva, sin decirle quién eres.</p>
 <p>Las canciones de algunas fotos son fragmentos de Apple Music. Solo se cargan de los servidores de Apple si pulsas el botón de escuchar, y entonces Apple recibe la dirección IP.</p>
-<p>La web está alojada en GitHub Pages, que recibe datos técnicos de cada visita, como la dirección IP, para servir la página y protegerla.</p>
+<p>La web está alojada en GitHub Pages y pasa por Cloudflare, que reciben datos técnicos de cada visita, como la dirección IP, para servir la página y protegerla.</p>
+<p>Para saber cuánta gente entra y qué páginas se ven, usamos Cloudflare Web Analytics. No pone cookies ni guarda nada en tu dispositivo, no te sigue por otras webs y no nos dice quién eres: solo vemos totales, como cuántas visitas tuvo una página o de qué país llegaron.</p>
 
 <h2>Cómo borrarlas</h2>
 <p>Puedes borrar todo lo que guarda esta web desde los ajustes de tu navegador, en el apartado de privacidad o datos de sitios web. Si lo haces, volverás a ver el aviso y, si eras miembro, tendrás que entrar de nuevo.</p>
@@ -69,7 +70,7 @@
     </div>
     <img class="foot-logo" src="img/bbr-logo-blanco-pie.webp" alt="" width="1081" height="293" loading="lazy">
   </footer>
-  <script src="site.js?v=58"></script>
+  <script src="site.js?v=59"></script>
   <script src="/app/config.js" defer></script>
   <script src="/app/captcha.js?v=1" defer></script>
   <script src="/app/vendor/supabase.js" defer></script>

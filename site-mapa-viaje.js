@@ -6,7 +6,7 @@
   'use strict';
   // What moves on its own (traffic, trees, water, the way) is drawn some 30 times a second, not at the screen's
   // 120: it looks the same and costs a quarter. Only while the window is in front; all layers share one timer.
-  const soon = map => { if (map.__soon || document.hidden || !document.hasFocus()) return; map.__soon = setTimeout(() => { map.__soon = 0; map.triggerRepaint(); }, 33); };
+  const soon = map => { if (map.__soon || document.hidden || !document.hasFocus()) return; map.__soon = setTimeout(() => { map.__soon = 0; map.triggerRepaint(); }, window.bbrRitmo?.paso || 33); };
   const CIRCLE = 40075016.686, rad = Math.PI / 180;
   const world = ([lng, lat]) => [(lng + 180) / 360, (1 - Math.log(Math.tan(lat * rad) + 1 / Math.cos(lat * rad)) / Math.PI) / 2];
   const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));

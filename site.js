@@ -435,14 +435,33 @@
   }
 
   // ---------------------------------------------------------------- sitios
+  let rankingRead = false, rankingButton = null;
+  function rankingShare(types) {
+    if (!rankingButton) {
+      rankingButton = el('button', {type: 'button', className: 'share-review share-ranking', textContent: 'Compartir ranking'});
+      rankingButton.addEventListener('click', async () => {
+        const kind = filters.sitios, url = `${location.origin}${location.pathname}${kind === 'Todos' ? '' : `?tipo=${encodeURIComponent(kind)}`}`;
+        const text = kind === 'Todos' ? 'Los mejores sitios según Big Boy Rules' : `Top ${kind.toLowerCase()} según Big Boy Rules`;
+        const say = word => { rankingButton.textContent = word; setTimeout(() => { rankingButton.textContent = 'Compartir ranking'; }, 2200); };
+        try { if (navigator.share) { await navigator.share({title: 'Big Boy Rules', text, url}); return; } await navigator.clipboard.writeText(url); say('Enlace copiado'); }
+        catch (error) { if (error?.name !== 'AbortError') say('No se pudo compartir'); }
+      });
+    }
+    if (rankingButton.previousElementSibling !== types) types.after(rankingButton);
+  }
   function renderSitios() {
     const spots = $('[data-sitios]'), types = $('[data-tipos]');
     if (!spots || !types) return;
     const all = allSitios();
     if (!all.length) { types.replaceChildren(); spots.replaceChildren(nothing('Todavía no hay reseñas. Entra y añade la primera.', 'li')); return; }
-    chips(types, ['Todos', ...new Set(all.map(s => s.tipo))], 'sitios', renderSitios);
+    // A ranking has its own address (sitios.html?tipo=Hamburguesería), to share it as it is.
+    const kinds = ['Todos', ...new Set(all.map(s => s.tipo))], asked = new URLSearchParams(location.search).get('tipo');
+    if (asked && !rankingRead && kinds.includes(asked)) filters.sitios = asked;
+    rankingRead = true;
+    chips(types, kinds, 'sitios', () => { const url = new URL(location.href); if (filters.sitios === 'Todos') url.searchParams.delete('tipo'); else url.searchParams.set('tipo', filters.sitios); history.replaceState(history.state, '', url); renderSitios(); });
+    rankingShare(types);
     const list = all.filter(s => filters.sitios === 'Todos' || s.tipo === filters.sitios).sort((a, b) => b.estrellas - a.estrellas);
-    spots.replaceChildren(...list.map(s => el('li', {className: 'spot rise'}, [
+    spots.replaceChildren(...list.map((s, i) => el('li', {className: 'spot rise'}, [
       // Score card: the overall mark as a big number over its stars, then one line per rating.
       el('div', {className: 'spot-score'}, [
         el('div', {className: 'score-main'}, [
@@ -453,7 +472,7 @@
           el('div', {}, [el('dt', {className: 'micro', textContent: label}), el('dd', {}, [stars(v), el('span', {className: 'score-part-num', textContent: mark(v)})])]))) : null,
       ]),
       el('h3', {className: 'spot-name wide'}, [s.lat != null && s.lng != null ? el('a', {href: `mapa.html#sitio-${encodeURIComponent(s.id ?? s.nombre)}`, textContent: s.nombre}) : s.nombre]),
-      el('div', {className: 'spot-meta micro'}, [el('span', {textContent: s.tipo}), s.zona ? el('span', {textContent: s.zona}) : null, s.precio ? el('span', {textContent: euros(s.precio)}) : null]),
+      el('div', {className: 'spot-meta micro'}, [el('span', {className: 'spot-rank', textContent: `N.º ${i + 1}`}), el('span', {textContent: s.tipo}), s.zona ? el('span', {textContent: s.zona}) : null, s.precio ? el('span', {textContent: euros(s.precio)}) : null]),
       el('div', {className: 'spot-side'}, [
         (s.fotos || []).length ? el('div', {className: 'spot-photos'}, s.fotos.map(src => el('figure', {className: 'slot spot-photo'}, [el('img', {src, alt: `Foto de ${s.nombre}`, loading: 'lazy', decoding: 'async'})]))) : null,
         el('p', {className: 'spot-says', textContent: s.dice}),

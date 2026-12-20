@@ -5,7 +5,7 @@
   'use strict';
   // What moves on its own (traffic, trees, water, the way) is drawn some 30 times a second, not at the screen's
   // 120: it looks the same and costs a quarter. Only while the window is in front; all layers share one timer.
-  const soon = map => { if (map.__soon || document.hidden || !document.hasFocus()) return; map.__soon = setTimeout(() => { map.__soon = 0; map.triggerRepaint(); }, 33); };
+  const soon = map => { if (map.__soon || document.hidden || !document.hasFocus()) return; map.__soon = setTimeout(() => { map.__soon = 0; map.triggerRepaint(); }, window.bbrRitmo?.paso || 33); };
   const V = window.bbrViaje;
   if (!V?.MODELS) return;
   const CIRCLE = 40075016.686, rad = Math.PI / 180;
@@ -140,7 +140,7 @@
           gl.bindVertexArray(s.array); gl.drawArrays(gl.TRIANGLES, 0, s.count);
         }
         gl.bindVertexArray(null);
-        if (!still && now - touched < REST) soon(map);
+        if (!still && now - touched < (window.bbrRitmo?.descanso || REST)) soon(map);
       },
     };
     return self;

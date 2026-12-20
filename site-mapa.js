@@ -7,6 +7,27 @@
   const site = window.BBSite, box = document.querySelector('[data-mapa]'), maplibregl = window.maplibregl;
   if (!site || !box || !maplibregl) return;
   const {el} = site;
+  // Lighter on the computer, the same 3D. Screens at 120 Hz (MacBooks, iPhones) asked for a frame
+  // every 8 ms while the map moved: never more than 60 a second, which the eye does not tell apart.
+  // After a touch the water, trees and cars move at 24 a second for 20 s and then rest; on a laptop
+  // running on its battery, at 15 for 8 s.
+  window.bbrRitmo = {paso: 42, descanso: 20000};
+  navigator.getBattery?.().then(battery => {
+    const fit = () => { window.bbrRitmo = battery.charging ? {paso: 42, descanso: 20000} : {paso: 66, descanso: 8000}; };
+    fit(); battery.addEventListener('chargingchange', fit);
+  }).catch(() => {});
+  {
+    const frame = window.requestAnimationFrame.bind(window), drop = window.cancelAnimationFrame.bind(window), waiting = new Map();
+    let last = 0, asked = false, next = 1e9; // far from the browser's own numbers
+    const run = now => {
+      if (now - last < 14) { frame(run); return; }
+      last = now; asked = false;
+      const due = [...waiting.values()]; waiting.clear();
+      for (const callback of due) { try { callback(now); } catch (error) { setTimeout(() => { throw error; }); } }
+    };
+    window.requestAnimationFrame = callback => { const id = next++; waiting.set(id, callback); if (!asked) { asked = true; frame(run); } return id; };
+    window.cancelAnimationFrame = id => { if (!waiting.delete(id)) drop(id); };
+  }
   const STYLE = 'https://tiles.openfreemap.org/styles/dark';
   const MADRID = [-3.7038, 40.4168], CENTRO = [-3.7051, 40.4195]; // Callao
   const VISTA = {pitch: 58, bearing: -24};
@@ -388,7 +409,7 @@
       b.setAttribute('aria-pressed', String(filter === key));
       return b;
     }));
-    if (conquest) filters.append(conquest);
+    filters.append(...[hungry(), conquest].filter(Boolean));
   }
   function paint() {
     const list = points();
@@ -1297,6 +1318,7 @@
     conquest.textContent = `Zonas ${ours}/${districts.length}`;
     conquest.setAttribute('aria-label', `Zonas conquistadas: ${ours} de ${districts.length}`);
     if (ready) map.getSource('distritos').setData({type: 'FeatureCollection', features: districts.map(({type, properties, geometry}) => ({type, geometry, properties: {mio: properties.mio}}))});
+    if (ready && wantedZone) { const d = districts.find(x => slugOf(x.properties.nombre) === wantedZone); wantedZone = ''; if (d) showZone(d); }
   }
   const around = d => { const all = new maplibregl.LngLatBounds(); for (const p of d.geometry.coordinates[0]) all.extend(p); return all; };
   function showDistricts(from) {
@@ -1309,7 +1331,7 @@
         el('p', {className: 'venue-kind micro', textContent: 'Zonas conquistadas'}),
         el('h2', {className: 'venue-name wide', textContent: `${ours.length} de ${districts.length}`}),
         tally,
-        ours.length ? el('div', {className: 'venue-others'}, ours.map(d => el('button', {type: 'button', onclick: () => move(around(d), 40)}, [el('span', {textContent: d.properties.nombre}), el('small', {textContent: d.properties.sitios === 1 ? '1 sitio' : `${d.properties.sitios} sitios`})]))) : null,
+        ours.length ? el('div', {className: 'venue-others'}, ours.map(d => el('button', {type: 'button', onclick: () => showZone(d)}, [el('span', {textContent: d.properties.nombre}), el('small', {textContent: d.properties.sitios === 1 ? '1 sitio' : `${d.properties.sitios} sitios`})]))) : null,
         // What is left: the districts of the city, then the towns around it.
         ...[['distrito', 'Por conquistar en Madrid'], ['municipio', 'Por conquistar alrededor']].map(([kind, title]) => {
           const left = rest.filter(d => (d.properties.tipo || 'distrito') === kind);
@@ -1321,6 +1343,79 @@
     card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', 'Zonas conquistadas');
     showCard(card, from);
     move(new maplibregl.LngLatBounds([-3.92, 40.23], [-3.36, 40.61]), 10);
+  }
+
+  // ---- One zone: the places we reviewed in it, best first, and its average.
+  const slugOf = text => plain(text).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  let wantedZone = location.hash.match(/^#zona-([a-z0-9-]+)$/)?.[1] || '';
+  function shareLink(button, url, text) {
+    const said = button.textContent;
+    const done = word => { button.textContent = word; setTimeout(() => { button.textContent = said; }, 2200); };
+    (navigator.share ? navigator.share({title: 'Big Boy Rules', text, url}) : navigator.clipboard.writeText(url).then(() => done('Enlace copiado')))
+      .catch(error => { if (error?.name !== 'AbortError') done('No se pudo compartir'); });
+  }
+  function showZone(d, from = null) {
+    const spots = places().filter(s => within(s, d)).sort((a, b) => b.estrellas - a.estrellas);
+    const town = d.properties.tipo === 'municipio', name = d.properties.nombre, mean = spots.length ? site.average(spots.map(s => +s.estrellas)) : 0;
+    const share = el('button', {type: 'button', className: 'venue-go', textContent: 'Compartir zona'});
+    share.addEventListener('click', () => shareLink(share, `${location.origin}${location.pathname}#zona-${slugOf(name)}`, spots.length ? `${name}: lo mejor según Big Boy Rules` : `${name}, por conquistar`));
+    const card = el('section', {className: 'venue is-shop is-barrios is-zona', tabIndex: -1}, [
+      closeButton(),
+      el('div', {className: 'venue-scroll'}, [el('div', {className: 'venue-body'}, [
+        el('p', {className: 'venue-kind micro', textContent: town ? 'Pueblo' : 'Distrito de Madrid'}),
+        el('h2', {className: 'venue-name wide', textContent: name}),
+        spots.length
+          ? el('div', {className: 'zone-score'}, [el('p', {className: 'zone-mark wide', textContent: site.mark(mean)}), el('div', {}, [site.stars(mean), el('p', {className: 'venue-small', textContent: spots.length === 1 ? 'Conquistada con 1 sitio' : `Conquistada con ${spots.length} sitios`})])])
+          : el('p', {className: 'venue-small', textContent: 'Aún por conquistar: el primer sitio que reseñemos aquí la hace nuestra.'}),
+        spots.length ? el('div', {className: 'venue-others'}, spots.map((s, i) => el('button', {type: 'button', onclick: () => openVenue(s)}, [el('span', {textContent: `${i + 1}. ${s.nombre}`}), el('small', {textContent: [site.mark(+s.estrellas), s.tipo].filter(Boolean).join(' · ')})]))) : null,
+        el('div', {className: 'venue-links'}, [share, el('button', {type: 'button', className: 'venue-plain', textContent: 'Todas las zonas', onclick: () => showDistricts(null)})]),
+      ])]),
+    ]);
+    card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', name);
+    showCard(card, from);
+    frame(around(d), room(40), {tilt: 30, bearing: 0});
+  }
+
+  // ---- ¿Dónde comemos hoy?: one of our places at random among the ones that pass, the better its mark the likelier.
+  const hunger = {tipo: 'Todos', nota: 0};
+  let hungerButton = null, lastPick = '';
+  function hungry() {
+    if (!places().length) return null;
+    hungerButton ||= el('button', {type: 'button', className: 'chip map-key is-hambre', textContent: '¿Dónde comemos?', onclick: event => showHungry(event.currentTarget)});
+    return hungerButton;
+  }
+  function showHungry(from) {
+    const all = places(), pool = () => all.filter(p => (hunger.tipo === 'Todos' || p.tipo === hunger.tipo) && (+p.estrellas || 0) >= hunger.nota);
+    const count = el('p', {className: 'venue-small'}), go = el('button', {type: 'button', className: 'venue-go', textContent: 'Elegir sitio'});
+    const tell = () => { const n = pool().length; count.textContent = n ? (n === 1 ? 'Solo hay 1 sitio así' : `Entre ${n} sitios`) : 'Ningún sitio cumple eso'; go.disabled = !n; };
+    const row = (label, options, key) => {
+      const wrap = el('div', {className: 'pick-row'});
+      const draw = () => wrap.replaceChildren(...options.map(([value, text]) => { const b = el('button', {type: 'button', className: 'chip', textContent: text, onclick: () => { hunger[key] = value; draw(); tell(); }}); b.setAttribute('aria-pressed', String(hunger[key] === value)); return b; }));
+      draw(); wrap.setAttribute('role', 'group'); wrap.setAttribute('aria-label', label);
+      return el('div', {className: 'pick'}, [el('p', {className: 'micro', textContent: label}), wrap]);
+    };
+    go.addEventListener('click', () => {
+      let list = pool(); if (list.length > 1) list = list.filter(p => spot(p) !== lastPick);
+      if (!list.length) return;
+      const weight = p => Math.max(0.2, +p.estrellas || 0) ** 3, total = list.reduce((sum, p) => sum + weight(p), 0);
+      let roll = Math.random() * total, place = list[list.length - 1];
+      for (const p of list) { roll -= weight(p); if (roll <= 0) { place = p; break; } }
+      lastPick = spot(place); openVenue(place);
+    });
+    const kinds = [...new Set(all.map(p => p.tipo).filter(Boolean))];
+    if (hunger.tipo !== 'Todos' && !kinds.includes(hunger.tipo)) hunger.tipo = 'Todos';
+    const card = el('section', {className: 'venue is-shop is-near is-hambre', tabIndex: -1}, [
+      closeButton(),
+      el('div', {className: 'venue-scroll'}, [el('div', {className: 'venue-body'}, [
+        el('p', {className: 'venue-kind micro', textContent: 'Que decida el mapa'}),
+        el('h2', {className: 'venue-name wide', textContent: '¿Dónde comemos hoy?'}),
+        row('Qué apetece', [['Todos', 'Lo que sea'], ...kinds.map(t => [t, t])], 'tipo'),
+        row('Nota mínima', [[0, 'Cualquiera'], [3, '3 o más'], [4, '4 o más'], [4.5, '4,5 o más']], 'nota'),
+        el('div', {className: 'venue-links'}, [go]), count,
+      ])]),
+    ]);
+    card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', '¿Dónde comemos hoy?');
+    tell(); showCard(card, from);
   }
 
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
