@@ -1,7 +1,9 @@
 # Keeps one share page per review (r/<name>-<id>.html) for WhatsApp and the like, with a picture of
 # the review beside its place on the map (r/*.jpg). Every 10 minutes it reads the public reviews,
 # takes the pictures still missing with a headless Chrome over this same site, and commits only when
-# something changed, which republishes GitHub Pages. No secrets: it reads app/config.js.
+# something changed, which republishes GitHub Pages. No secrets: it reads app/config.js. The worker
+# web/worker (Cloudflare) serves the pages at once and takes each picture from the repository as
+# soon as it is committed here.
 name: Reseñas para compartir
 
 on:
@@ -22,7 +24,15 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
+      # Without the app and its card art (most of the repository): only its config is read.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/app/
+            /app/config.js
+            !/icons/
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
